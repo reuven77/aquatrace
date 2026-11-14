@@ -13,7 +13,7 @@
 
   let map = null;
   let baseLayers = {};
-  let currentBasemap = "osm";
+  let currentBasemap = "satellite"; // Default: Tampilan Satelit
 
   // Layer groups
   let layerRiver = null;
@@ -66,7 +66,6 @@
 
     function tick() {
       const now = new Date();
-      // Format WIB (UTC+7)
       const optionsTime = { timeZone: "Asia/Jakarta", hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" };
       const optionsDate = { timeZone: "Asia/Jakarta", year: "numeric", month: "short", day: "numeric" };
       if (clockEl) clockEl.textContent = now.toLocaleTimeString("id-ID", optionsTime) + " WIB";
@@ -78,35 +77,36 @@
 
   // --- Map & Basemap Initialization ---
   function initMap() {
-    // Default center near Cisadane monitoring area (-6.230, 106.638)
+    // Default center near Cisadane monitoring area (-6.235, 106.638)
     map = L.map("map", {
       center: [-6.235, 106.638],
       zoom: 13,
       zoomControl: true,
     });
 
-    // 1. Basemap: OpenStreetMap Standard
+    // 1. Basemap: Google Hybrid Satellite (Satelit Resolusi Tinggi + Label Jalan/Tempat)
+    baseLayers.satellite = L.tileLayer(
+      "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
+      {
+        maxZoom: 20,
+        attribution: '&copy; Google Maps',
+      }
+    );
+
+    // 2. Basemap: OpenStreetMap Standard
     baseLayers.osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors',
     });
 
-    // 2. Basemap: CartoDB Positron (Peta Abu-abu / Light Gray)
+    // 3. Basemap: CartoDB Positron (Peta Abu-abu / Light Gray)
     baseLayers.gray = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
       maxZoom: 19,
       attribution: '&copy; CartoDB',
     });
 
-    // 3. Basemap: Esri World Imagery (Citra Satelit)
-    baseLayers.satellite = L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      {
-        maxZoom: 19,
-        attribution: '&copy; Esri, Maxar, Earthstar Geographics',
-      }
-    );
-
-    baseLayers.osm.addTo(map);
+    // Tambahkan satelit sebagai default
+    baseLayers.satellite.addTo(map);
 
     // Layer groups for features
     layerRiver = L.layerGroup().addTo(map);
@@ -164,24 +164,24 @@
         fetchJson("/gis/stations.geojson"),
       ]);
 
-      // 1. Sungai S1-S5
+      // 1. Sungai S1-S5 (Diberi outline terang agar kontras di atas satelit)
       layerRiver.clearLayers();
       L.geoJSON(riverGeo, {
         style: () => ({
-          color: "#2563eb",
+          color: "#00b4d8",
           weight: 4.5,
-          opacity: 0.9,
+          opacity: 0.95,
         }),
       }).addTo(layerRiver);
 
-      // 2. Sungai Hulu S1 (Garis putus-putus biru)
+      // 2. Sungai Hulu S1 (Garis putus-putus biru/cyan)
       layerRiverUpstream.clearLayers();
       if (upstreamGeo && upstreamGeo.features && upstreamGeo.features.length) {
         L.geoJSON(upstreamGeo, {
           style: () => ({
-            color: "#3b82f6",
+            color: "#90e0ef",
             weight: 3.5,
-            opacity: 0.8,
+            opacity: 0.9,
             dashArray: "6, 6",
           }),
         }).addTo(layerRiverUpstream);
@@ -217,7 +217,6 @@
     const rawStatus = String(latest.system_status || "NORMAL").toUpperCase();
     const hasAnomaly = Boolean(latest.active_anomaly);
 
-    // BMKG alert classification
     let alertClass = "status-normal";
     let alertLabel = "NORMAL";
 
@@ -228,7 +227,6 @@
       alertClass = "status-waspada";
       alertLabel = "WASPADA";
     } else if (hasAnomaly || rawStatus === "ANOMALI") {
-      // Check severity if available in stations or latest
       alertClass = "status-awas";
       alertLabel = "AWAS (ANOMALI)";
     } else {
@@ -244,7 +242,6 @@
     if (stationFirstEl) stationFirstEl.textContent = latest.first_detected_station || "-";
     if (reachEl) reachEl.textContent = latest.candidate_reach || "tidak ada anomali";
 
-    // Consistency score (simulasi)
     const consistencyScore = latest.consistency_score_percent ?? latest.confidence_percent;
     if (consistencyEl) {
       consistencyEl.textContent = consistencyScore !== null && consistencyScore !== undefined ? `${consistencyScore}%` : "-";
@@ -253,7 +250,6 @@
       }
     }
 
-    // Top pipeline timestamp
     const pipelineTsEl = document.getElementById("pipelineTimestamp");
     if (pipelineTsEl) {
       pipelineTsEl.textContent = latest.generated_at ? latest.generated_at.replace("T", " ").substring(0, 19) : "-";
@@ -264,7 +260,6 @@
   function renderStationMarkers(stationStatusList, forecastData) {
     layerStations.clearLayers();
 
-    // Map forecast by station
     const forecastMap = (forecastData && forecastData.latest_by_station) || {};
 
     stationStatusList.forEach((st) => {
@@ -280,7 +275,6 @@
 
       const color = STATUS_COLORS[status] || STATUS_COLORS.NORMAL;
 
-      // Popup Content
       const fc10 = forecastMap[sid] || {};
       const popupHtml = `
         <div class="station-popup-card">
@@ -324,16 +318,14 @@
       `;
 
       if (isAnomaly) {
-        // Pulsing custom DivIcon
         const customIcon = L.divIcon({
           className: "station-pulsing-marker",
-          html: `<div class="station-pulse-ring"></div><div style="width:14px; height:14px; border-radius:50%; background:${color}; border:2px solid #ffffff; box-shadow:0 0 6px rgba(0,0,0,0.5);"></div>`,
+          html: `<div class="station-pulse-ring"></div><div style="width:14px; height:14px; border-radius:50%; background:${color}; border:2px solid #ffffff; box-shadow:0 0 8px rgba(0,0,0,0.8);"></div>`,
           iconSize: [14, 14],
           iconAnchor: [7, 7],
         });
         L.marker([lat, lon], { icon: customIcon }).bindPopup(popupHtml).addTo(layerStations);
       } else {
-        // Standard high-contrast circle marker
         L.circleMarker([lat, lon], {
           radius: 8,
           fillColor: color,
@@ -365,12 +357,12 @@
 
       const rowsHtml = [];
       events.forEach((ev) => {
-        // 1. Gambar polyline oranye langsung dari reach_polyline (tanpa proyeksi)
+        // Gambar polyline oranye langsung dari reach_polyline (menempel pada alur sungai nyata)
         if (ev.reach_polyline && Array.isArray(ev.reach_polyline) && ev.reach_polyline.length >= 2) {
           L.polyline(ev.reach_polyline, {
             color: "#f97316",
             weight: 7,
-            opacity: 0.75,
+            opacity: 0.85,
             lineCap: "round",
             lineJoin: "round",
           }).addTo(layerReach);
@@ -383,12 +375,12 @@
             {
               color: "#f97316",
               weight: 7,
-              opacity: 0.75,
+              opacity: 0.85,
             }
           ).addTo(layerReach);
         }
 
-        // 2. Diamond marker titik sumber
+        // Diamond marker titik sumber
         if (ev.estimated_source_lat != null && ev.estimated_source_lon != null) {
           const diamondIcon = L.divIcon({
             className: "source-diamond-icon",
@@ -452,11 +444,10 @@
         const toSid = pred.to_station || "-";
         const impact = String(pred.predicted_impact_level || "sedang").toLowerCase();
 
-        // Gambar rute hilir antar stasiun di peta
         const fromCoord = coordMap[fromSid];
         const toCoord = coordMap[toSid];
         if (fromCoord && toCoord) {
-          const impactColor = impact === "tinggi" ? "#dc2626" : impact === "sedang" ? "#f97316" : "#3b82f6";
+          const impactColor = impact === "tinggi" ? "#dc2626" : impact === "sedang" ? "#f97316" : "#38bdf8";
           L.polyline(
             [
               [fromCoord.lat, fromCoord.lon],
@@ -466,7 +457,7 @@
               color: impactColor,
               weight: 3.5,
               dashArray: "5, 8",
-              opacity: 0.85,
+              opacity: 0.9,
             }
           )
             .bindPopup(`
@@ -510,10 +501,8 @@
 
       const stations = Array.isArray(latest.station_status) ? latest.station_status : [];
 
-      // Update Station Markers
       renderStationMarkers(stations, cachedForecast);
 
-      // Fill Ringkasan Cards
       const cardStationsOnline = document.getElementById("summaryStationsCount");
       const cardAnomalies = document.getElementById("summaryAnomalyCount");
       const cardMaxZ = document.getElementById("summaryMaxZ");
@@ -533,7 +522,6 @@
         cardVelocity.textContent = latest.propagation_velocity_m_per_s ? `${fmt(latest.propagation_velocity_m_per_s)} m/s` : "-";
       }
 
-      // Fill Station Table in Tab 2
       const tbody = document.getElementById("stationTableBody");
       if (tbody) {
         tbody.innerHTML = stations
@@ -629,7 +617,7 @@
     }
   }
 
-  // --- Timeseries Chart in Dock ---
+  // --- Timeseries Chart in Dock (Perbaikan: Membaca data.labels & data.values) ---
   async function loadTimeseriesChart() {
     const station = document.getElementById("chartStationSelect")?.value || "S1";
     const parameter = document.getElementById("chartParamSelect")?.value || "turbidity";
@@ -639,11 +627,16 @@
 
     try {
       const data = await fetchJson(url);
-      const points = Array.isArray(data.points) ? data.points : [];
+      const labels = data.labels || [];
+      const values = data.values || [];
 
-      const labels = points.map((p) => (p.timestamp ? p.timestamp.substring(11, 19) : ""));
-      const values = points.map((p) => p.value);
-      const anomalies = points.map((p) => p.anomaly_final_flag);
+      // Format label waktu agar ringkas (ambil "HH:MM")
+      const formattedLabels = labels.map((lbl) => {
+        if (lbl && lbl.length >= 16) {
+          return lbl.substring(11, 16);
+        }
+        return lbl;
+      });
 
       const ctx = document.getElementById("timeseriesCanvas")?.getContext("2d");
       if (!ctx) return;
@@ -669,29 +662,30 @@
       chartInstance = new Chart(ctx, {
         type: "line",
         data: {
-          labels: labels,
+          labels: formattedLabels,
           datasets: [
             {
               label: `${station} - ${parameter.toUpperCase()} (${paramUnits[parameter] || ""})`,
               data: values,
               borderColor: currentColor,
-              backgroundColor: currentColor + "15",
+              backgroundColor: currentColor + "20",
               borderWidth: 2,
-              pointRadius: anomalies.map((a) => (a ? 5 : 2)),
-              pointBackgroundColor: anomalies.map((a) => (a ? "#dc2626" : currentColor)),
-              pointBorderColor: anomalies.map((a) => (a ? "#ffffff" : currentColor)),
-              pointBorderWidth: anomalies.map((a) => (a ? 2 : 0)),
-              tension: 0.2,
+              pointRadius: 2,
+              pointHoverRadius: 5,
+              tension: 0.18,
               fill: true,
+              spanGaps: true,
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          animation: false,
           plugins: {
             legend: {
               display: true,
+              position: "top",
               labels: {
                 boxWidth: 12,
                 font: { size: 11, family: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto" },
@@ -753,7 +747,6 @@
     if (toggleBtn) toggleBtn.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
     if (dockHeader) dockHeader.addEventListener("click", toggle);
 
-    // Chart controls change listeners
     ["chartStationSelect", "chartParamSelect", "chartLimitSelect"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("change", loadTimeseriesChart);
