@@ -1,0 +1,26 @@
+{
+  "project": "AQUATRACE",
+  "version": "0.10.0",
+  "phase_completed": 10,
+  "generated_at": "2026-11-14T08:21:48.758905+00:00",
+  "data_source": "synthetic",
+  "disclaimer": "Data sintetis, bukan pengukuran sensor nyata.",
+  "files_used": [
+    "data/processed/baseline.json",
+    "data/processed/anomaly_report.json",
+    "data/processed/events.json",
+    "data/processed/all_stations_processed.csv",
+    "data/processed/forecast.json",
+    "data/processed/source_reach.json",
+    "data/processed/uncertainty.json",
+    "gis/stations.geojson",
+    "gis/river.geojson"
+  ],
+  "missing_files": [],
+  "gis_status": "ready",
+  "notes": [
+    "Output dashboard siap dikonsumsi frontend Leaflet dan Chart.js.",
+    "data_label tidak disertakan pada dashboard produksi.",
+    "Jika GeoJSON belum ada, koordinat stasiun bernilai null."
+  ]
+}

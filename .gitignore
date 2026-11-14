@@ -1,0 +1,51 @@
+# ============================================================
+# AQUATRACE — .gitignore
+# File dan folder yang TIDAK perlu disimpan di Git
+# ============================================================
+
+# Virtual environment Python — jangan pernah di-commit
+.venv/
+venv/
+env/
+
+# File cache Python — dibuat otomatis, tidak perlu disimpan
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# File distribusi Python
+*.egg-info/
+dist/
+build/
+
+# File IDE dan editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# File sistem Windows
+Thumbs.db
+desktop.ini
+*.lnk
+
+# File Jupyter Notebook checkpoint
+.ipynb_checkpoints/
+
+# File log dan output sementara
+*.log
+output/*.png
+output/*.html
+
+# Data mentah yang besar (opsional, uncomment jika perlu)
+# data/raw/*.csv
+
+# File konfigurasi lokal yang sensitif
+.env
+secrets.py
+config_local.py
+
+scratch/
+archive/
+

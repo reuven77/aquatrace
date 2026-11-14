@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "aquatrace_preprocessing_report": true,
+  "data_source_note": "DATA SINTETIS — Bukan pengukuran fisik nyata dari sensor Arduino. Kolom data_label (SYNTHETIC_NORMAL / SYNTHETIC_ANOMALY) hanya untuk evaluasi pengembangan, bukan fitur preprocessing.",
+  "processing_timestamp": "2026-11-14 15:21:37",
+  "row_statistics": {
+    "input_rows": 200,
+    "output_rows": 200,
+    "rows_preserved": true,
+    "assertion": "Jumlah baris output HARUS sama dengan input (tidak ada yang dihapus)"
+  },
+  "quality_flag_summary": {
+    "VALID": 200
+  },
+  "missing_values": {
+    "per_column": {
+      "timestamp": 0,
+      "station_id": 0,
+      "tds": 0,
+      "turbidity": 0,
+      "temperature": 0
+    },
+    "total_rows_affected": 0,
+    "note": "Missing values dilaporkan tapi tidak dihapus atau diinterpolasi secara otomatis. Keputusan penanganan memerlukan pertimbangan konteks ilmiah."
+  },
+  "duplicates": {
+    "duplicate_groups": 0,
+    "rows_affected": 0,
+    "note": "SEMUA baris dalam kelompok duplikat ditandai. Tidak ada baris yang dihapus."
+  },
+  "sensor_validation": {
+    "physically_invalid_rows": 0,
+    "sensor_range_exceeded_rows": 0,
+    "sensor_bounds_status": "PROVISIONAL — belum divalidasi dengan kalibrasi sensor aktual",
+    "distinction": {
+      "PHYSICALLY_INVALID": "Nilai mustahil secara fisika (misal: TDS negatif, suhu > 100°C). Kemungkinan kerusakan sensor serius.",
+      "SENSOR_RANGE_EXCEEDED": "Nilai melebihi rentang operasional sensor yang dikonfigurasi (PROVISIONAL). Secara fisika mungkin terjadi, tapi sensor mungkin saturasi atau butuh kalibrasi."
+    }
+  },
+  "gps_validation": {
+    "bounds_status": "PROVISIONAL — rentang wilayah studi, bukan batas sensor",
+    "per_column": {
+      "station_gps_lat": {
+        "present": true,
+        "null": 0,
+        "valid": 200,
+        "out_of_range": 0
+      },
+      "station_gps_lon": {
+        "present": true,
+        "null": 0,
+        "valid": 200,
+        "out_of_range": 0
+      }
+    },
+    "policy_note": "GPS adalah data cadangan lokasi, bukan identitas stasiun. Nilai kosong (null) tidak ditandai; stasiun virtual dan data dummy memang tidak memiliki GPS fisik. Hanya koordinat yang ada namun di luar rentang wilayah studi yang ditandai GPS_OUT_OF_RANGE. Tidak ada baris yang dihapus."
+  },
+  "time_series": {
+    "irregular_interval_rows": 0,
+    "interval_stats": {
+      "min_minutes": 10.0,
+      "max_minutes": 10.0,
+      "mean_minutes": 10.0,
+      "median_minutes": 10.0,
+      "expected_minutes": 10,
+      "total_intervals_checked": 199
+    },
+    "per_station_summary": {
+      "S1": {
+        "total_rows": 200,
+        "pairs_checked": 199,
+        "irregular_intervals": 0
+      }
+    },
+    "methodology_note": "Interval diperiksa terpisah per station_id. IRREGULAR_INTERVAL ditandai pada baris yang MENGIKUTI gap, bukan pada baris sebelum gap. Tidak ada data pengganti yang dibuat untuk gap yang ditemukan."
+  },
+  "anomaly_preservation": {
+    "policy": "Nilai TDS, turbidity, dan temperature yang tinggi secara statistik TIDAK dihapus dan TIDAK ditandai sebagai error. Anomali lingkungan adalah target utama AQUATRACE.",
+    "data_label_preserved": true,
+    "data_label_usage_restriction": "Kolom data_label (sintetis) TIDAK boleh digunakan sebagai input algoritma deteksi anomali. Hanya untuk evaluasi perbandingan."
+  }
+}

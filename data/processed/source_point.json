@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "phase": "source_point_simple",
+  "module": "source_point",
+  "generated_at": "2026-11-14T08:21:46.546379+00:00",
+  "method": "simple_midpoint_reach_with_velocity_and_confidence",
+  "max_upstream_search_km": 2.0,
+  "event_window_tolerance_minutes": 40.0,
+  "chainage_km": {
+    "S1": 0.0,
+    "S2": 1.0,
+    "S3": 2.5,
+    "S4": 4.0,
+    "S5": 6.0
+  },
+  "events": [
+    {
+      "event_id": "E001",
+      "candidate_reach": "hulu S1",
+      "first_detected_station": "S1",
+      "estimated_source_chainage_km": -1.0,
+      "estimated_source_lat": -6.2552638512324785,
+      "estimated_source_lon": 106.64608955481097,
+      "reach_start_chainage_km": -2.0,
+      "reach_end_chainage_km": 0.0,
+      "reach_start_lat": -6.263138397923132,
+      "reach_start_lon": 106.64842166688028,
+      "reach_end_lat": -6.2465767,
+      "reach_end_lon": 106.6437634,
+      "reach_polyline": [
+        [
+          -6.2631384,
+          106.6484217
+        ],
+        [
+          -6.2615144,
+          106.6490309
+        ],
+        [
+          -6.2609278,
+          106.6491274
+        ],
+        [
+          -6.2603093,
+          106.6490845
+        ],
+        [
+          -6.259936,
+          106.6488914
+        ],
+        [
+          -6.2593388,
+          106.647958
+        ],
+        [
+          -6.2584962,
+          106.6473679
+        ],
+        [
+          -6.2562459,
+          106.6462843
+        ],
+        [
+          -6.2540276,
+          106.6458444
+        ],
+        [
+          -6.2500162,
+          106.6447665
+        ],
+        [
+          -6.2465767,
+          106.6437634
+        ]
+      ],
+      "velocity_m_per_s": 2.8676,
+      "velocity_r_squared": 0.8829,
+      "n_anomalous_stations": 5,
+      "confidence_percent": 85,
+      "anomalous_stations": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "notes": "Estimasi titik tengah ruas kandidat. Bukan koordinat sumber presisi."
+    }
+  ],
+  "data_label_used": false,
+  "notes": [
+    "Titik sumber adalah estimasi probabilistik berupa titik tengah ruas kandidat.",
+    "Velocity diestimasi dari regresi chainage terhadap waktu deteksi pertama.",
+    "Confidence sederhana, belum memakai Monte Carlo pada versi ini.",
+    "data_label tidak dipakai sebagai input estimasi."
+  ]
+}

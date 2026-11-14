@@ -1,0 +1,34 @@
+# ============================================================
+# AQUATRACE — Python Dependencies
+# ============================================================
+# Proyek: Sistem Monitoring dan Nowcasting Kualitas Air Sungai
+# Dibuat : 2026-11-04
+# ============================================================
+
+# ------------------------------------------------------------
+# DEPENDENSI AWAL (Tahap 1-5: Data ingestion & EDA)
+# Install dengan: pip install -r requirements.txt
+# ------------------------------------------------------------
+numpy>=2.0
+pandas>=3.0
+matplotlib>=3.11
+scipy>=1.18
+pyserial>=3.5
+
+# ------------------------------------------------------------
+# DEPENDENSI OPSIONAL — Tahap Lanjutan
+# Uncomment dan install saat tahap terkait dimulai
+# ------------------------------------------------------------
+
+# Tahap 3 — Analisis Statistik & Baseline
+# statsmodels>=0.14
+
+# Tahap 7-8 — Nowcasting & Machine Learning (jika diperlukan)
+# scikit-learn>=1.5
+
+# Tahap Web/API (DIPAKAI web/app.py)
+flask>=3.0
+
+# Tahap Notebook Interaktif
+# jupyter>=1.0
+# ipykernel>=6.0

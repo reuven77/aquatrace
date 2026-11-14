@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "phase": 6,
+  "module": "virtual_stations",
+  "generated_at": "2026-11-14T08:21:41.016410+00:00",
+  "stations_order": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "station_config": {
+    "S1": {
+      "lag_samples": 0,
+      "attenuation": 1.0,
+      "dispersion_window": 1,
+      "type": "physical"
+    },
+    "S2": {
+      "lag_samples": 1,
+      "attenuation": 0.9,
+      "dispersion_window": 1,
+      "type": "virtual"
+    },
+    "S3": {
+      "lag_samples": 2,
+      "attenuation": 0.75,
+      "dispersion_window": 2,
+      "type": "virtual"
+    },
+    "S4": {
+      "lag_samples": 3,
+      "attenuation": 0.6,
+      "dispersion_window": 2,
+      "type": "virtual"
+    },
+    "S5": {
+      "lag_samples": 4,
+      "attenuation": 0.45,
+      "dispersion_window": 3,
+      "type": "virtual"
+    }
+  },
+  "noise_sigma": 0.5,
+  "random_seed_base": 42,
+  "data_origin": "SIMULATED (S2-S5 diturunkan dari S1; bukan pengukuran)",
+  "simulation_assumptions": {
+    "assumed_flow_velocity_m_per_s": 2.5,
+    "sampling_interval_min": 10.0,
+    "chainage_km": {
+      "S1": 0.0,
+      "S2": 1.0,
+      "S3": 2.5,
+      "S4": 4.0,
+      "S5": 6.0
+    },
+    "lag_rule": "lag_samples = round(chainage_m / (velocity * interval_s))",
+    "caution": "Kecepatan rambat yang nanti diestimasi pipeline dari stasiun virtual hanya mengembalikan asumsi ini (uji konsistensi), BUKAN validasi lapangan."
+  },
+  "data_label_used": false,
+  "notes": [
+    "S1 adalah stasiun fisik, tidak diubah.",
+    "S2-S5 adalah stasiun virtual dari S1.",
+    "Virtual station menerapkan delay, atenuasi, dispersi, dan noise kecil.",
+    "Hasil reproducible dengan seed tetap.",
+    "data_label tidak dipakai sebagai input."
+  ]
+}

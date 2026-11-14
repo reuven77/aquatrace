@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "phase": 4,
+  "module": "anomaly_detection",
+  "generated_at": "2026-11-14T08:21:39.719667+00:00",
+  "method": "modified_zscore_median_mad_with_consecutive_rule",
+  "formula": "z = 0.6745 * (x - median) / MAD",
+  "thresholds": {
+    "warning_abs_z": 2.0,
+    "anomaly_abs_z": 3.0,
+    "min_consecutive_anomaly_samples": 2
+  },
+  "exclusion_policy": {
+    "excluded_flags": [
+      "DUPLICATE",
+      "INVALID_FORMAT",
+      "MISSING",
+      "PHYSICALLY_INVALID"
+    ],
+    "retained_flags": [
+      "IRREGULAR_INTERVAL",
+      "SENSOR_RANGE_EXCEEDED"
+    ],
+    "note": "SENSOR_RANGE_EXCEEDED dan IRREGULAR_INTERVAL tetap dipakai tetapi dicatat."
+  },
+  "row_statistics": {
+    "input_rows": 200,
+    "output_rows": 200,
+    "excluded_rows": 0,
+    "candidate_rows": 16,
+    "suspected_rows": 0,
+    "final_anomaly_rows": 16
+  },
+  "status_counts": {
+    "NORMAL": 167,
+    "WARNING": 17,
+    "ANOMALI": 16
+  },
+  "per_station": {
+    "S1": {
+      "rows": 200,
+      "excluded_rows": 0,
+      "candidate_rows": 16,
+      "final_anomaly_rows": 16,
+      "suspected_rows": 0,
+      "max_abs_z": 41.90616615384616,
+      "dominant_parameter": "turbidity"
+    }
+  },
+  "data_label_used": false,
+  "notes": [
+    "data_label tidak dipakai sebagai input deteksi anomali.",
+    "Nilai sensor asli tidak diubah.",
+    "Anomali final membutuhkan minimal beberapa sampel berturut-turut.",
+    "Spike tunggal ditandai sebagai candidate/suspected, bukan anomali final."
+  ]
+}

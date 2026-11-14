@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "phase": 8,
+  "module": "source_reach",
+  "generated_at": "2026-11-14T08:21:45.438767+00:00",
+  "method": "first_anomalous_station_plus_distance_time_regression",
+  "chainage_km": {
+    "S1": 0.0,
+    "S2": 1.0,
+    "S3": 2.5,
+    "S4": 4.0,
+    "S5": 6.0
+  },
+  "stations_order": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "event_window_tolerance_minutes": 40.0,
+  "latest_status": {
+    "record_type": "latest",
+    "event_id": "",
+    "first_detected_station": "",
+    "candidate_reach": "tidak ada anomali",
+    "propagation_velocity_m_per_s": null,
+    "velocity_r_squared": null,
+    "confidence_percent": 0,
+    "station_detection_times": "{}",
+    "notes": "Tidak ada stasiun berstatus ANOMALI pada timestamp terakhir.",
+    "latest_timestamp": "2026-11-02T15:10:00",
+    "station_statuses": {
+      "S1": "NORMAL",
+      "S2": "NORMAL",
+      "S3": "NORMAL",
+      "S4": "NORMAL",
+      "S5": "NORMAL"
+    }
+  },
+  "events": [
+    {
+      "record_type": "event",
+      "event_id": "E001",
+      "first_detected_station": "S1",
+      "candidate_reach": "hulu S1",
+      "propagation_velocity_m_per_s": 2.86764705882353,
+      "velocity_r_squared": 0.8829334365325078,
+      "confidence_percent": 80,
+      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T19:30:00\", \"S3\": \"2026-11-01T19:40:00\", \"S4\": \"2026-11-01T19:50:00\", \"S5\": \"2026-11-01T19:50:00\"}",
+      "notes": "Estimasi berdasarkan waktu deteksi pertama stasiun dalam jendela event.",
+      "event_start_time": "2026-11-01T19:20:00",
+      "event_end_time": "2026-11-01T21:50:00"
+    }
+  ],
+  "records": [
+    {
+      "record_type": "latest",
+      "event_id": "",
+      "first_detected_station": "",
+      "candidate_reach": "tidak ada anomali",
+      "propagation_velocity_m_per_s": null,
+      "velocity_r_squared": null,
+      "confidence_percent": 0,
+      "station_detection_times": "{}",
+      "notes": "Tidak ada stasiun berstatus ANOMALI pada timestamp terakhir.",
+      "latest_timestamp": "2026-11-02T15:10:00",
+      "station_statuses": {
+        "S1": "NORMAL",
+        "S2": "NORMAL",
+        "S3": "NORMAL",
+        "S4": "NORMAL",
+        "S5": "NORMAL"
+      }
+    },
+    {
+      "record_type": "event",
+      "event_id": "E001",
+      "first_detected_station": "S1",
+      "candidate_reach": "hulu S1",
+      "propagation_velocity_m_per_s": 2.86764705882353,
+      "velocity_r_squared": 0.8829334365325078,
+      "confidence_percent": 80,
+      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T19:30:00\", \"S3\": \"2026-11-01T19:40:00\", \"S4\": \"2026-11-01T19:50:00\", \"S5\": \"2026-11-01T19:50:00\"}",
+      "notes": "Estimasi berdasarkan waktu deteksi pertama stasiun dalam jendela event.",
+      "event_start_time": "2026-11-01T19:20:00",
+      "event_end_time": "2026-11-01T21:50:00"
+    }
+  ],
+  "station_detection_times_global": {
+    "S1": "2026-11-01T19:20:00",
+    "S2": "2026-11-01T19:30:00",
+    "S3": "2026-11-01T19:40:00",
+    "S4": "2026-11-01T19:50:00",
+    "S5": "2026-11-01T19:50:00"
+  },
+  "data_label_used": false,
+  "notes": [
+    "Output berupa ruas kandidat, bukan koordinat sumber presisi.",
+    "Velocity diestimasi dari regresi jarak sepanjang sungai terhadap waktu deteksi pertama.",
+    "Confidence bersifat sederhana dan perlu divalidasi dengan data lapangan.",
+    "data_label tidak dipakai sebagai input estimasi."
+  ]
+}

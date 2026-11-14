@@ -1,0 +1,95 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6437634,
+          -6.2465767
+        ]
+      },
+      "properties": {
+        "station_id": "S1",
+        "chainage_km": 0.0,
+        "elevation_m": 8.233,
+        "lon": 106.6437634,
+        "lat": -6.2465767,
+        "note": "Template otomatis. Review sebelum dijadikan stations.geojson final."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.640396,
+          -6.2399007
+        ]
+      },
+      "properties": {
+        "station_id": "S2",
+        "chainage_km": 1.0,
+        "elevation_m": 7.561,
+        "lon": 106.640396,
+        "lat": -6.2399007,
+        "note": "Template otomatis. Review sebelum dijadikan stations.geojson final."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6379912,
+          -6.229531
+        ]
+      },
+      "properties": {
+        "station_id": "S3",
+        "chainage_km": 2.5,
+        "elevation_m": 8.143,
+        "lon": 106.6379912,
+        "lat": -6.229531,
+        "note": "Template otomatis. Review sebelum dijadikan stations.geojson final."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6305269,
+          -6.22098
+        ]
+      },
+      "properties": {
+        "station_id": "S4",
+        "chainage_km": 4.0,
+        "elevation_m": 7.866,
+        "lon": 106.6305269,
+        "lat": -6.22098,
+        "note": "Template otomatis. Review sebelum dijadikan stations.geojson final."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6221834,
+          -6.2111997
+        ]
+      },
+      "properties": {
+        "station_id": "S5",
+        "chainage_km": 6.0,
+        "elevation_m": 7.423,
+        "lon": 106.6221834,
+        "lat": -6.2111997,
+        "note": "Template otomatis. Review sebelum dijadikan stations.geojson final."
+      }
+    }
+  ]
+}

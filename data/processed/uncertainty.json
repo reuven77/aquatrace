@@ -1,0 +1,29 @@
+{
+  "reference_time": "2026-11-02T15:10:00",
+  "method": "monte_carlo_simple",
+  "iterations": 100,
+  "seed": 42,
+  "interval_minutes": 10.0,
+  "base_candidate_reach": "hulu S1",
+  "base_velocity_m_per_s": 2.86764705882353,
+  "candidate_reach_frequency": {
+    "S1-S2": 0.12,
+    "hulu S1": 0.88
+  },
+  "selected_candidate_reach": "hulu S1",
+  "reach_confidence_percent": 88,
+  "velocity_statistics": {
+    "mean_m_per_s": 2.2194389927187657,
+    "std_m_per_s": 0.5868051256460483,
+    "p5_m_per_s": 1.4583333333333337,
+    "p95_m_per_s": 3.336309523809525,
+    "valid_iterations": 100
+  },
+  "data_label_used": false,
+  "notes": [
+    "Monte Carlo menambahkan jitter waktu deteksi dan variasi atenuasi.",
+    "Hasil reproducible dengan seed tetap.",
+    "Confidence didasarkan pada frekuensi ruas terpilih.",
+    "data_label tidak dipakai sebagai input."
+  ]
+}

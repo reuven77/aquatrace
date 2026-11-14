@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "module": "evaluation",
+  "generated_at": "2026-11-14T08:22:09.480443+00:00",
+  "evaluation_type": "synthetic_scenarios_known_truth (BUKAN validasi sungai nyata)",
+  "n_scenarios": 200,
+  "seed": 42,
+  "detection_rate": 1.0,
+  "exact_accuracy": 0.895,
+  "adjacent_accuracy": 0.99,
+  "per_reach_exact_accuracy": {
+    "hulu S1": 0.75,
+    "S1-S2": 0.95,
+    "S2-S3": 0.875,
+    "S3-S4": 0.925,
+    "S4-S5": 0.975
+  },
+  "confusion": {
+    "hulu S1": {
+      "hulu S1": 30,
+      "S1-S2": 9,
+      "S2-S3": 1
+    },
+    "S1-S2": {
+      "S1-S2": 38,
+      "S2-S3": 2
+    },
+    "S2-S3": {
+      "S2-S3": 35,
+      "S3-S4": 5
+    },
+    "S3-S4": {
+      "S3-S4": 37,
+      "S4-S5": 2,
+      "hulu S1": 1
+    },
+    "S4-S5": {
+      "S4-S5": 39,
+      "S3-S4": 1
+    }
+  },
+  "velocity_error_m_per_s": {
+    "n": 146,
+    "mean": -0.509,
+    "mean_abs": 0.831,
+    "note": "kecepatan sebenarnya diacak 1.5-3.5 m/s, tidak sama dengan asumsi aq_config."
+  },
+  "notes": [
+    "Interval sampling 10 menit membatasi resolusi: sumber yang dekat satu stasiun bisa jatuh ke ruas tetangga.",
+    "Akurasi pada data sintetis ideal adalah BATAS ATAS; sungai nyata biasanya lebih buruk.",
+    "data_label tidak dipakai."
+  ]
+}

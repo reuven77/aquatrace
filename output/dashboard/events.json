@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-11-14T08:21:42.239341+00:00",
+  "event_count": 1,
+  "events": [
+    {
+      "event_id": "E001",
+      "station_id": "S1",
+      "start_time": "2026-11-01T19:20:00",
+      "end_time": "2026-11-01T21:50:00",
+      "duration_minutes": 150.0,
+      "n_samples": 16,
+      "peak_tds": 687.32,
+      "peak_turbidity": 109.53,
+      "peak_temperature": 29.14,
+      "max_abs_z": 41.90616615384616,
+      "dominant_parameter": "turbidity",
+      "severity": "tinggi",
+      "related_quality_flags_summary": "VALID"
+    }
+  ],
+  "gap_tolerance_samples": 1,
+  "severity_thresholds": {
+    "rendah": ">3.0 sampai <=4.0",
+    "sedang": ">4.0 sampai <=6.0",
+    "tinggi": ">6.0"
+  },
+  "notes": [
+    "Event dibuat dari anomaly_final_flag == True.",
+    "Gap 1 sampel antar anomali digabung menjadi satu event.",
+    "data_label tidak dipakai sebagai input segmentasi event.",
+    "Peak dihitung hanya dari baris anomali final dalam event."
+  ]
+}
