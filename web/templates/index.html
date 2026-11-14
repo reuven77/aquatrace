@@ -1,1017 +1,380 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AQUATRACE Dashboard Dummy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AQUATRACE — Dashboard Operasional Nowcasting Kualitas Air</title>
 
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""
-  />
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin=""
-  ></script>
-
+  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f3f6f9;
-      color: #1f2937;
-    }
-
-    header {
-      background: #0f3d56;
-      color: white;
-      padding: 16px 20px;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 22px;
-    }
-
-    header p {
-      margin: 6px 0 0;
-      font-size: 13px;
-      opacity: 0.9;
-    }
-
-    #statusBanner {
-      padding: 12px 20px;
-      font-weight: bold;
-      background: #e5e7eb;
-      border-bottom: 1px solid #cbd5e1;
-    }
-
-    .status-normal {
-      background: #dcfce7 !important;
-      color: #14532d;
-    }
-
-    .status-warning {
-      background: #fef9c3 !important;
-      color: #713f12;
-    }
-
-    .status-anomali {
-      background: #fee2e2 !important;
-      color: #7f1d1d;
-    }
-
-    .status-no_data,
-    .status-loading {
-      background: #e5e7eb !important;
-      color: #374151;
-    }
-
-    .container {
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 16px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      padding: 14px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-    }
-
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 16px;
-      color: #0f3d56;
-    }
-
-    #map {
-      height: 380px;
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid #d1d5db;
-      background: #e5e7eb;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      border: 1px solid #e5e7eb;
-      padding: 7px 8px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      background: #f8fafc;
-      color: #334155;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: bold;
-      color: white;
-    }
-
-    .badge-normal { background: #16a34a; }
-    .badge-warning { background: #ca8a04; }
-    .badge-anomali { background: #dc2626; }
-    .badge-no_data { background: #6b7280; }
-    .badge-excluded { background: #7c3aed; }
-        .source-diamond {
-      width: 16px;
-      height: 16px;
-      background: #dc2626;
-      border: 2px solid #7f1d1d;
-      transform: rotate(45deg);
-      border-radius: 2px;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    select, button {
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: white;
-      font-size: 13px;
-    }
-
-    button {
-      cursor: pointer;
-      background: #0f3d56;
-      color: white;
-      border-color: #0f3d56;
-    }
-
-    button:hover {
-      opacity: 0.92;
-    }
-
-    .chart-wrap {
-      height: 260px;
-      position: relative;
-    }
-
-    .small {
-      font-size: 12px;
-      color: #4b5563;
-    }
-
-    .kv {
-      display: grid;
-      grid-template-columns: 170px 1fr;
-      gap: 6px 10px;
-      font-size: 13px;
-    }
-
-    .kv div:nth-child(odd) {
-      font-weight: bold;
-      color: #334155;
-    }
-
-    .full {
-      grid-column: 1 / -1;
-    }
-
-    @media (max-width: 980px) {
-      .container {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <!-- AQUATRACE App CSS -->
+  <link rel="stylesheet" href="/static/css/app.css">
 </head>
 <body>
-  <header>
-    <h1>AQUATRACE — Dashboard Nowcasting Dampak Kualitas Air</h1>
-    <p>Versi dummy lokal. Data berasal dari pipeline sintetis, bukan sensor nyata.</p>
+
+  <!-- ======================================================================
+       1. Top Navbar (BMKG Operational Header Style)
+       ====================================================================== -->
+  <header class="navbar" id="topNavbar">
+    <div class="nav-brand">
+      <!-- Custom SVG Logo: Tetes Air & Alur Sungai (bukan merek BMKG) -->
+      <svg class="brand-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo AQUATRACE">
+        <circle cx="24" cy="24" r="22" fill="#0d3b7a" stroke="#00b4d8" stroke-width="2"/>
+        <!-- Water drop -->
+        <path d="M24 8 C24 8 14 20 14 27 C14 32.5 18.5 37 24 37 C29.5 37 34 32.5 34 27 C34 20 24 8 24 8 Z" fill="#00b4d8" opacity="0.85"/>
+        <!-- River waves -->
+        <path d="M10 27 Q18 32 24 27 T38 27" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M12 32 Q18 37 24 32 T36 32" stroke="#90e0ef" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="brand-text">
+        <h1>AQUA<span>TRACE</span></h1>
+        <p>Sistem Deteksi Anomali &amp; Nowcasting Dampak Kualitas Air Sungai Cisadane</p>
+      </div>
+    </div>
+
+    <div class="nav-meta">
+      <span class="badge-synthetic" title="Data dihasilkan dari pipeline simulasi, bukan sensor fisik nyata">
+        Data Sintetis / Prototipe
+      </span>
+
+      <div class="clock-widget">
+        <div class="clock-time" id="clockWib">--:--:-- WIB</div>
+        <div id="clockDate">-- --- ----</div>
+      </div>
+
+      <div class="pipeline-meta">
+        <div>Data Terakhir: <span id="pipelineTimestamp">-</span></div>
+        <div>Pembaruan: <span id="refreshCountdown">60s</span></div>
+      </div>
+
+      <button class="btn-refresh" id="btnGlobalRefresh" title="Muat ulang seluruh data sekarang">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+        </svg>
+        <span>Perbarui</span>
+      </button>
+    </div>
   </header>
 
-  <div id="statusBanner" class="status-loading">Memuat data...</div>
-
-  <main class="container">
-    <section class="card">
-      <h2>Peta Stasiun dan Sungai</h2>
-      <div id="map"></div>
-      <p class="small" id="gisNote"></p>
-    </section>
-
-    <section class="card">
-      <h2>Status Sistem</h2>
-      <div class="kv" id="systemKv">
-        <div>Generated at</div><div>-</div>
-        <div>Status</div><div>-</div>
-        <div>Anomali aktif</div><div>-</div>
-        <div>Stasiun pertama</div><div>-</div>
-        <div>Kandidat ruas masuk</div><div>-</div>
-        <div>Velocity</div><div>-</div>
-        <div>Confidence</div><div>-</div>
+  <!-- ======================================================================
+       2. Pita Status Operasional (BMKG Alert Warning Ribbon)
+       ====================================================================== -->
+  <div class="status-ribbon status-normal" id="statusRibbon">
+    <div class="status-items">
+      <div class="status-item">
+        <span class="status-dot"></span>
+        <span id="statusAlertText">STATUS SISTEM: NORMAL</span>
       </div>
-    </section>
+      <div class="status-item">
+        <span style="color:var(--text-muted);">Stasiun Deteksi:</span>
+        <strong id="statusFirstStation">-</strong>
+      </div>
+      <div class="status-item">
+        <span style="color:var(--text-muted);">Kandidat Ruas:</span>
+        <strong id="statusCandidateReach">tidak ada anomali</strong>
+      </div>
+    </div>
 
-    <section class="card">
-      <h2>Status Stasiun</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Stasiun</th>
-            <th>Tipe</th>
-            <th>Status</th>
-            <th>TDS</th>
-            <th>Turbidity</th>
-            <th>Suhu</th>
-            <th>Max Z</th>
-          </tr>
-        </thead>
-        <tbody id="stationTable">
-          <tr><td colspan="7">Memuat...</td></tr>
-        </tbody>
-      </table>
-    </section>
+    <div class="status-items">
+      <div class="status-item">
+        <span style="color:var(--text-muted);">Skor Konsistensi (simulasi):</span>
+        <span class="consistency-pill" id="statusConsistency" title="Frekuensi ruas terpilih pada simulasi Monte Carlo; bukan probabilitas terverifikasi">-</span>
+      </div>
+    </div>
+  </div>
 
-    <section class="card">
-      <h2>Nowcasting Dampak</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Stasiun</th>
-            <th>Horizon</th>
-            <th>Prediksi TDS</th>
-            <th>Prediksi Turbidity</th>
-            <th>Prediksi Suhu</th>
-            <th>Dampak</th>
-          </tr>
-        </thead>
-        <tbody id="forecastTable">
-          <tr><td colspan="6">Memuat...</td></tr>
-        </tbody>
-      </table>
-    </section>
+  <!-- ======================================================================
+       3. Viewport Utama: Peta Layar Penuh & Floating Panels
+       ====================================================================== -->
+  <main class="app-viewport">
+    <div id="map"></div>
 
-    <section class="card full">
-      <h2>Grafik Time Series</h2>
-      <div class="controls">
-        <label>
-          Stasiun:
-          <select id="stationSelect">
-            <option value="S1">S1</option>
-            <option value="S2">S2</option>
-            <option value="S3">S3</option>
-            <option value="S4">S4</option>
-            <option value="S5">S5</option>
+    <!-- Panel Melayang Kiri: Lapisan & Basemap -->
+    <aside class="floating-panel panel-layers" id="layerPanel" aria-label="Kontrol Lapisan Peta">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+          Lapisan Peta
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="section-group">
+          <div class="section-subtitle">Fitur Sungai &amp; Anomali</div>
+          <label class="layer-toggle">
+            <span class="layer-label">
+              <span class="layer-icon-swatch" style="background:#2563eb;"></span>
+              Sungai S1–S5
+            </span>
+            <input type="checkbox" id="toggleRiver" checked>
+          </label>
+          <label class="layer-toggle">
+            <span class="layer-label">
+              <span class="layer-icon-swatch" style="border-top:2px dashed #3b82f6; background:transparent;"></span>
+              Sungai Hulu S1 (~5 km)
+            </span>
+            <input type="checkbox" id="toggleRiverUpstream" checked>
+          </label>
+          <label class="layer-toggle">
+            <span class="layer-label">
+              <span class="layer-icon-swatch" style="background:#10b981; border-radius:50%; width:8px; height:8px;"></span>
+              Stasiun S1–S5
+            </span>
+            <input type="checkbox" id="toggleStations" checked>
+          </label>
+          <label class="layer-toggle">
+            <span class="layer-label">
+              <span class="layer-icon-swatch" style="background:#f97316;"></span>
+              Ruas Kandidat
+            </span>
+            <input type="checkbox" id="toggleReach" checked>
+          </label>
+          <label class="layer-toggle">
+            <span class="layer-label">
+              <span class="source-diamond-icon" style="width:10px; height:10px; border-width:1px; display:inline-block;"></span>
+              Titik Estimasi Sumber
+            </span>
+            <input type="checkbox" id="toggleSource" checked>
+          </label>
+          <label class="layer-toggle">
+            <span class="layer-label">
+              <span class="layer-icon-swatch" style="border-top:2px dashed #dc2626; background:transparent;"></span>
+              Rute Dampak Hilir
+            </span>
+            <input type="checkbox" id="toggleDownstream" checked>
+          </label>
+        </div>
+
+        <div class="section-group">
+          <div class="section-subtitle">Pilihan Peta Dasar</div>
+          <div class="basemap-selector">
+            <button class="btn-basemap active" data-basemap="osm">OSM</button>
+            <button class="btn-basemap" data-basemap="gray">Abu-abu</button>
+            <button class="btn-basemap" data-basemap="satellite">Satelit</button>
+          </div>
+        </div>
+
+        <div class="section-group">
+          <div class="section-subtitle">Legenda Status BMKG</div>
+          <div class="legend-list">
+            <div class="legend-item"><span class="legend-badge" style="background:var(--bmkg-normal);"></span> Normal (Aman)</div>
+            <div class="legend-item"><span class="legend-badge" style="background:var(--bmkg-waspada);"></span> Waspada (Warning Z &gt; 2)</div>
+            <div class="legend-item"><span class="legend-badge" style="background:var(--bmkg-siaga);"></span> Siaga (Anomali Ringan/Sedang)</div>
+            <div class="legend-item"><span class="legend-badge" style="background:var(--bmkg-awas);"></span> Awas (Anomali Tinggi Z &gt; 3)</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.65rem; color:#64748b; line-height:1.3; margin-top:0.75rem; border-top:1px solid var(--card-border); padding-top:0.5rem;">
+          * S1: Sensor Fisik (Arduino).<br>
+          * S2–S5: Sensor Simulasi Turunan S1.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Panel Melayang Kanan: Panel Bertab Operasional -->
+    <aside class="floating-panel panel-operations" id="operationPanel" aria-label="Informasi Operasional">
+      <nav class="panel-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tabSummary" role="tab">Ringkasan</button>
+        <button class="tab-btn" data-tab="tabStations" role="tab">Stasiun</button>
+        <button class="tab-btn" data-tab="tabForecast" role="tab">Nowcasting</button>
+        <button class="tab-btn" data-tab="tabEvents" role="tab">Event &amp; Sumber</button>
+        <button class="tab-btn" data-tab="tabDownstream" role="tab">Dampak Hilir</button>
+      </nav>
+
+      <div class="panel-body">
+        <!-- Tab 1: Ringkasan -->
+        <div class="tab-content active" id="tabSummary" role="tabpanel">
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-card-label">Stasiun Aktif</div>
+              <div class="summary-card-val" id="summaryStationsCount">5 / 5</div>
+              <div class="summary-card-sub">1 Fisik (S1), 4 Simulasi</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-card-label">Anomali Terdeteksi</div>
+              <div class="summary-card-val" id="summaryAnomalyCount">0</div>
+              <div class="summary-card-sub">Modified Z-Score &ge; 3.0</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-card-label">Max Absolute Z</div>
+              <div class="summary-card-val" id="summaryMaxZ">-</div>
+              <div class="summary-card-sub">Deviasi thdp baseline</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-card-label">Kecepatan Rambat</div>
+              <div class="summary-card-val" id="summaryVelocity">- m/s</div>
+              <div class="summary-card-sub">Estimasi time-lag regresi</div>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.65rem; font-size:0.72rem; line-height:1.45; color:var(--text-muted);">
+            <strong style="color:var(--text-main);">Catatan Integritas Ilmiah AQUATRACE:</strong><br>
+            • Data saat ini bersumber dari pipeline <em>sintetis/prototipe</em>, bukan pengukuran sensor lapangan langsung.<br>
+            • TDS dan Turbidity mendeteksi anomali fisik-kimia air secara makro, namun tidak dapat mengidentifikasi jenis spesifik zat polutan tanpa uji laboratorium lanjut.
+          </div>
+        </div>
+
+        <!-- Tab 2: Status Stasiun -->
+        <div class="tab-content" id="tabStations" role="tabpanel">
+          <table class="ops-table">
+            <thead>
+              <tr>
+                <th>Stasiun</th>
+                <th>Tipe</th>
+                <th>Status</th>
+                <th>TDS</th>
+                <th>Turbidity</th>
+                <th>Suhu</th>
+                <th>Max Z</th>
+              </tr>
+            </thead>
+            <tbody id="stationTableBody">
+              <tr><td colspan="7" style="text-align:center;">Memuat data stasiun...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab 3: Nowcasting Dampak -->
+        <div class="tab-content" id="tabForecast" role="tabpanel">
+          <table class="ops-table">
+            <thead>
+              <tr>
+                <th>Stasiun</th>
+                <th>Horizon</th>
+                <th>Prediksi TDS</th>
+                <th>Prediksi Turb</th>
+                <th>Prediksi Suhu</th>
+                <th>Level Dampak</th>
+              </tr>
+            </thead>
+            <tbody id="forecastTableBody">
+              <tr><td colspan="6" style="text-align:center;">Memuat data nowcasting...</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:0.68rem; color:#64748b; margin-top:0.5rem; font-style:italic;">
+            * Horizon 10 &amp; 20 menit ke depan berbasis pergerakan tren regresi lokal.
+          </div>
+        </div>
+
+        <!-- Tab 4: Event & Sumber Limbah -->
+        <div class="tab-content" id="tabEvents" role="tabpanel">
+          <div style="font-weight:700; font-size:0.72rem; text-transform:uppercase; color:var(--text-light); margin-bottom:0.35rem;">Event Anomali</div>
+          <table class="ops-table" style="margin-bottom:0.85rem;">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Stn</th>
+                <th>Mulai</th>
+                <th>Durasi</th>
+                <th>Sampel</th>
+                <th>Max Z</th>
+                <th>Dominan</th>
+                <th>Severity</th>
+              </tr>
+            </thead>
+            <tbody id="eventsTableBody">
+              <tr><td colspan="8" style="text-align:center;">Memuat data event...</td></tr>
+            </tbody>
+          </table>
+
+          <div style="font-weight:700; font-size:0.72rem; text-transform:uppercase; color:var(--text-light); margin-bottom:0.35rem;">Titik Estimasi Sumber Limbah</div>
+          <table class="ops-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Ruas</th>
+                <th>Deteksi</th>
+                <th>Chainage</th>
+                <th>Koordinat</th>
+                <th>Kecepatan</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="sourcePointTableBody">
+              <tr><td colspan="7" style="text-align:center;">Memuat data titik sumber...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab 5: Prediksi Dampak Hilir -->
+        <div class="tab-content" id="tabDownstream" role="tabpanel">
+          <table class="ops-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Rute</th>
+                <th>Perkiraan Tiba</th>
+                <th>Puncak TDS</th>
+                <th>Puncak Turb</th>
+                <th>Dampak</th>
+                <th>Selisih Obs</th>
+              </tr>
+            </thead>
+            <tbody id="downstreamTableBody">
+              <tr><td colspan="7" style="text-align:center;">Memuat data prediksi dampak hilir...</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:0.68rem; color:#64748b; margin-top:0.5rem; line-height:1.4;">
+            * Prediksi waktu tiba di stasiun hilir (S2–S5) memakai asumsi kecepatan rambat gelombang anomali (2.5 m/s).
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Dock Melayang Bawah: Grafik Time Series Interaktif -->
+    <section class="chart-dock" id="chartDock" aria-label="Grafik Runtun Waktu Kualitas Air">
+      <div class="chart-dock-header" id="chartDockHeader">
+        <div class="chart-dock-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          Grafik Runtun Waktu Kualitas Air
+        </div>
+
+        <div class="chart-dock-controls" onclick="event.stopPropagation();">
+          <label for="chartStationSelect" style="font-size:0.7rem; color:var(--text-muted);">Stasiun:</label>
+          <select id="chartStationSelect">
+            <option value="S1">S1 (Fisik)</option>
+            <option value="S2">S2 (Simulasi)</option>
+            <option value="S3">S3 (Simulasi)</option>
+            <option value="S4">S4 (Simulasi)</option>
+            <option value="S5">S5 (Simulasi)</option>
           </select>
-        </label>
 
-        <label>
-          Parameter:
-          <select id="parameterSelect">
-            <option value="turbidity">Turbidity</option>
-            <option value="tds">TDS</option>
-            <option value="temperature">Temperature</option>
+          <label for="chartParamSelect" style="font-size:0.7rem; color:var(--text-muted);">Parameter:</label>
+          <select id="chartParamSelect">
+            <option value="turbidity" selected>Turbidity (NTU)</option>
+            <option value="tds">TDS (ppm)</option>
+            <option value="temperature">Suhu (°C)</option>
           </select>
-        </label>
 
-        <label>
-          Titik:
-          <select id="limitSelect">
+          <label for="chartLimitSelect" style="font-size:0.7rem; color:var(--text-muted);">Titik:</label>
+          <select id="chartLimitSelect">
             <option value="60">60</option>
             <option value="120" selected>120</option>
             <option value="200">200</option>
           </select>
-        </label>
 
-        <button id="refreshChartBtn">Refresh Grafik</button>
-        <button id="refreshAllBtn">Refresh Semua</button>
+          <button id="btnRefreshChart" title="Segarkan data grafik">Segarkan</button>
+          <button id="btnToggleDock" style="font-weight:700;">Tutup ▼</button>
+        </div>
       </div>
 
-      <div class="chart-wrap">
-        <canvas id="timeseriesChart"></canvas>
+      <div class="chart-dock-body">
+        <canvas id="timeseriesCanvas"></canvas>
       </div>
-      <p class="small" id="chartNote"></p>
-    </section>
-
-    <section class="card full">
-      <h2>Event Anomali</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Event</th>
-            <th>Stasiun</th>
-            <th>Mulai</th>
-            <th>Selesai</th>
-            <th>Durasi</th>
-            <th>Sampel</th>
-            <th>Max Z</th>
-            <th>Dominan</th>
-            <th>Severity</th>
-          </tr>
-        </thead>
-        <tbody id="eventTable">
-          <tr><td colspan="9">Memuat...</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="card full">
-      <h2>Source Reach</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Tipe</th>
-            <th>Event</th>
-            <th>Stasiun Pertama</th>
-            <th>Kandidat Ruas</th>
-            <th>Velocity m/s</th>
-            <th>Confidence</th>
-            <th>Catatan</th>
-          </tr>
-        </thead>
-        <tbody id="sourceReachTable">
-          <tr><td colspan="7">Memuat...</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-        <section class="card full">
-      <h2>Titik Estimasi Sumber Limbah</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Event</th>
-            <th>Ruas Kandidat</th>
-            <th>Stasiun Pertama</th>
-            <th>Sumber (km)</th>
-            <th>Lat / Lon</th>
-            <th>Velocity</th>
-            <th>Confidence</th>
-          </tr>
-        </thead>
-        <tbody id="sourcePointTable">
-          <tr><td colspan="7">Memuat...</td></tr>
-        </tbody>
-      </table>
-      <p class="small">Diamond merah = titik estimasi sumber. Garis oranye = ruas kandidat masuknya limbah.</p>
-    </section>
-
-    <section class="card full">
-      <h2>Prediksi Dampak Hilir</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Event</th>
-            <th>Dari &rarr; Ke</th>
-            <th>Perkiraan Tiba</th>
-            <th>Puncak TDS</th>
-            <th>Puncak Turbidity</th>
-            <th>Level Dampak</th>
-            <th>Selisih vs Data (mnt)</th>
-          </tr>
-        </thead>
-        <tbody id="downstreamTable">
-          <tr><td colspan="7">Memuat...</td></tr>
-        </tbody>
-      </table>
-      <p class="small" id="downstreamNote">Prediksi memakai asumsi kecepatan aliran &amp; atenuasi (bukan pengukuran). Stasiun S2-S5 adalah simulasi, sehingga selisih hanya uji konsistensi, bukan validasi lapangan.</p>
     </section>
   </main>
 
-  <script>
-    const COLORS = {
-      NORMAL: "#16a34a",
-      WARNING: "#ca8a04",
-      ANOMALI: "#dc2626",
-      NO_DATA: "#6b7280",
-      EXCLUDED: "#7c3aed",
-      DEFAULT: "#2563eb"
-    };
-
-    let map = null;
-    let stationLayer = null;
-    let riverLayer = null;
-    let chart = null;
-    let coordMap = {};
-    let sourceLayer = null;
-    let riverLatLngs = [];
-    let riverCumKm = [];
-
-    function fmt(value, digits = 2) {
-      if (value === null || value === undefined || value === "") return "-";
-      if (typeof value === "number") {
-        if (!Number.isFinite(value)) return "-";
-        return value.toFixed(digits);
-      }
-      return String(value);
-    }
-
-    function statusClass(status) {
-      const s = String(status || "").toUpperCase();
-      if (s === "ANOMALI") return "status-anomali";
-      if (s === "WARNING") return "status-warning";
-      if (s === "NORMAL") return "status-normal";
-      return "status-no_data";
-    }
-
-    function badgeClass(status) {
-      const s = String(status || "").toUpperCase();
-      if (s === "ANOMALI") return "badge-anomali";
-      if (s === "WARNING") return "badge-warning";
-      if (s === "NORMAL") return "badge-normal";
-      if (s === "EXCLUDED") return "badge-excluded";
-      return "badge-no_data";
-    }
-
-    function colorForStatus(status) {
-      const s = String(status || "").toUpperCase();
-      return COLORS[s] || COLORS.DEFAULT;
-    }
-
-    async function fetchJson(url) {
-      const res = await fetch(url);
-      if (!res.ok) {
-        throw new Error(`${url} gagal dimuat: ${res.status}`);
-      }
-      return await res.json();
-    }
-
-    function initMap() {
-      map = L.map("map").setView([-6.1920, 106.6385], 13);
-
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "&copy; OpenStreetMap contributors",
-        maxZoom: 19
-      }).addTo(map);
-
-      stationLayer = L.layerGroup().addTo(map);
-      riverLayer = L.layerGroup().addTo(map);
-      sourceLayer = L.layerGroup().addTo(map);
-    }
-    function _haversineKm(lat1, lon1, lat2, lon2) {
-      const r = 6371.0088;
-      const toRad = (d) => (d * Math.PI) / 180;
-      const dp = toRad(lat2 - lat1);
-      const dl = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dp / 2) ** 2 +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dl / 2) ** 2;
-      return 2 * r * Math.asin(Math.sqrt(a));
-    }
-
-    function extractRiverLatLngs(geo) {
-      let best = null;
-      let bestLen = -1;
-      const feats = (geo && geo.features) || [];
-      for (const f of feats) {
-        const g = f.geometry || {};
-        let lines = [];
-        if (g.type === "LineString") lines = [g.coordinates || []];
-        else if (g.type === "MultiLineString") lines = g.coordinates || [];
-        for (const line of lines) {
-          const pts = [];
-          for (const c of line) {
-            if (Array.isArray(c) && c.length >= 2) {
-              const lon = Number(c[0]);
-              const lat = Number(c[1]);
-              if (isFinite(lat) && isFinite(lon)) pts.push([lat, lon]);
-            }
-          }
-          let len = 0;
-          for (let i = 1; i < pts.length; i++) {
-            len += _haversineKm(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]);
-          }
-          if (pts.length >= 2 && len > bestLen) {
-            bestLen = len;
-            best = pts;
-          }
-        }
-      }
-      return best || [];
-    }
-
-    function buildCumKm(pts) {
-      const cum = [0];
-      for (let i = 1; i < pts.length; i++) {
-        cum.push(cum[i - 1] + _haversineKm(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]));
-      }
-      return cum;
-    }
-
-    function projectToPolyline(lat, lon, pts, cum) {
-      let best = null;
-      let bestD2 = Infinity;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const ay = pts[i][0], ax = pts[i][1];
-        const by = pts[i + 1][0], bx = pts[i + 1][1];
-        const latMid = (ay + by) / 2;
-        const mPerLat = 111320;
-        const mPerLon = (111320 * Math.cos((latMid * Math.PI) / 180)) || 1;
-        const vx = (bx - ax) * mPerLon;
-        const vy = (by - ay) * mPerLat;
-        const wx = (lon - ax) * mPerLon;
-        const wy = (lat - ay) * mPerLat;
-        const vv = vx * vx + vy * vy;
-        let t = vv <= 0 ? 0 : (wx * vx + wy * vy) / vv;
-        t = t < 0 ? 0 : t > 1 ? 1 : t;
-        const pxm = t * vx, pym = t * vy;
-        const dxm = wx - pxm, dym = wy - pym;
-        const d2 = dxm * dxm + dym * dym;
-        if (d2 < bestD2) {
-          bestD2 = d2;
-          best = {
-            segIndex: i,
-            t: t,
-            lat: ay + (by - ay) * t,
-            lon: ax + (bx - ax) * t,
-            chainage: cum[i] + t * (cum[i + 1] - cum[i]),
-          };
-        }
-      }
-      return best;
-    }
-
-    function sliceReachPolyline(sLat, sLon, eLat, eLon) {
-      if (!riverLatLngs || riverLatLngs.length < 2) return null;
-      const ps = projectToPolyline(sLat, sLon, riverLatLngs, riverCumKm);
-      const pe = projectToPolyline(eLat, eLon, riverLatLngs, riverCumKm);
-      if (!ps || !pe) return null;
-      let start = ps, end = pe;
-      if (start.chainage > end.chainage) {
-        const tmp = start; start = end; end = tmp;
-      }
-      const out = [[start.lat, start.lon]];
-      for (let i = start.segIndex + 1; i <= end.segIndex; i++) {
-        out.push(riverLatLngs[i]);
-      }
-      out.push([end.lat, end.lon]);
-      const cleaned = [];
-      for (const p of out) {
-        if (!cleaned.length) { cleaned.push(p); continue; }
-        const q = cleaned[cleaned.length - 1];
-        if (Math.abs(q[0] - p[0]) > 1e-9 || Math.abs(q[1] - p[1]) > 1e-9) cleaned.push(p);
-      }
-      return cleaned;
-    }
-
-
-    async function loadGis() {
-      try {
-        const stations = await fetchJson("/gis/stations.geojson");
-        const river = await fetchJson("/gis/river.geojson");
-
-        riverLayer.clearLayers();
-        stationLayer.clearLayers();
-        coordMap = {};
-
-        riverLatLngs = extractRiverLatLngs(river);
-
-        riverCumKm = buildCumKm(riverLatLngs);
-
-        try {
-          const upstreamRiver = await fetchJson("/gis/river_upstream_s1.geojson");
-          if (upstreamRiver && upstreamRiver.features && upstreamRiver.features.length) {
-            L.geoJSON(upstreamRiver, {
-              style: () => ({
-                color: "#2563eb",
-                weight: 3.5,
-                opacity: 0.7,
-                dashArray: "6, 6"
-              })
-            }).addTo(riverLayer);
-          }
-        } catch (e) {
-          console.warn("Layer sungai hulu S1 tidak dapat dimuat:", e);
-        }
-
-        L.geoJSON(river, {
-          style: () => ({
-            color: "#2563eb",
-            weight: 4,
-            opacity: 0.8
-          })
-        }).addTo(riverLayer);
-
-        L.geoJSON(stations, {
-          pointToLayer: (feature, latlng) => {
-            const stationId = String(feature.properties.station_id || "").toUpperCase();
-            coordMap[stationId] = {
-              lat: latlng.lat,
-              lon: latlng.lng,
-              chainage_km: feature.properties.chainage_km
-            };
-
-            return L.circleMarker(latlng, {
-              radius: 8,
-              color: "#111827",
-              fillColor: COLORS.DEFAULT,
-              fillOpacity: 0.95,
-              weight: 2
-            });
-          },
-          onEachFeature: (feature, layer) => {
-            const p = feature.properties || {};
-            layer.bindPopup(`
-              <b>${p.station_id || "-"}</b><br>
-              Chainage: ${fmt(p.chainage_km)} km
-            `);
-          }
-        }).addTo(stationLayer);
-
-        document.getElementById("gisNote").textContent =
-          "GIS dummy loaded. Koordinat akan diganti setelah QGIS final.";
-      } catch (err) {
-        document.getElementById("gisNote").textContent =
-          "Gagal memuat GIS: " + err.message;
-      }
-    }
-
-    function updateSystemPanel(data) {
-      const banner = document.getElementById("statusBanner");
-      const status = String(data.system_status || "no_data").toUpperCase();
-
-      banner.textContent =
-        `STATUS SISTEM: ${status} | ` +
-        `ANOMALI AKTIF: ${data.active_anomaly ? "YA" : "TIDAK"} | ` +
-        `KANDIDAT RUAS MASUK: ${data.candidate_reach || "-"} | ` +
-        `SKOR KONSISTENSI (simulasi): ${fmt(data.consistency_score_percent ?? data.confidence_percent, 0)}%`;
-
-      banner.className = statusClass(status);
-
-      const kv = document.getElementById("systemKv");
-      kv.innerHTML = `
-        <div>Generated at</div><div>${data.generated_at || "-"}</div>
-        <div>Status</div><div>${status}</div>
-        <div>Anomali aktif</div><div>${data.active_anomaly ? "Ya" : "Tidak"}</div>
-        <div>Stasiun pertama</div><div>${data.first_detected_station || "-"}</div>
-        <div>Kandidat ruas masuk</div><div>${data.candidate_reach || "-"}</div>
-        <div>Velocity</div><div>${fmt(data.propagation_velocity_m_per_s)} m/s</div>
-        <div>R² velocity</div><div>${fmt(data.velocity_r_squared, 3)}</div>
-        <div title="Frekuensi ruas terpilih pada simulasi Monte Carlo; bukan probabilitas terverifikasi">Skor konsistensi (simulasi)</div><div>${fmt(data.consistency_score_percent ?? data.confidence_percent, 0)}%</div>
-      `;
-    }
-
-    function renderStationMarkers(stationStatus) {
-      if (!stationLayer) return;
-
-      stationLayer.clearLayers();
-
-      for (const st of stationStatus) {
-        const stationId = String(st.station_id || "").toUpperCase();
-        const coord = coordMap[stationId] || {};
-        const lat = st.lat ?? coord.lat;
-        const lon = st.lon ?? coord.lon;
-
-        if (lat === null || lat === undefined || lon === null || lon === undefined) {
-          continue;
-        }
-
-        const color = colorForStatus(st.status || st.overall_status);
-
-        const marker = L.circleMarker([lat, lon], {
-          radius: 10,
-          color: "#111827",
-          fillColor: color,
-          fillOpacity: 0.95,
-          weight: 2
-        });
-
-        marker.bindPopup(`
-          <b>${stationId}</b><br>
-          Tipe: ${st.station_type || "-"}<br>
-          Status: ${st.status || st.overall_status || "-"}<br>
-          TDS: ${fmt(st.tds)} ppm<br>
-          Turbidity: ${fmt(st.turbidity)} NTU<br>
-          Suhu: ${fmt(st.temperature)} °C<br>
-          Max Z: ${fmt(st.max_abs_z, 2)}<br>
-          Dominan: ${st.dominant_parameter || "-"}<br>
-          Chainage: ${fmt(st.chainage_km ?? coord.chainage_km)} km
-        `);
-
-        marker.addTo(stationLayer);
-      }
-    }
-
-    async function loadLatest() {
-      const data = await fetchJson("/api/latest");
-      updateSystemPanel(data);
-
-      const stationStatus = Array.isArray(data.station_status) ? data.station_status : [];
-      renderStationMarkers(stationStatus);
-
-      const tbody = document.getElementById("stationTable");
-
-      if (!stationStatus.length) {
-        tbody.innerHTML = `<tr><td colspan="7">Tidak ada data stasiun.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = stationStatus.map(st => {
-        const status = String(st.status || st.overall_status || "NO_DATA").toUpperCase();
-        return `
-          <tr>
-            <td><b>${st.station_id || "-"}</b></td>
-            <td>${st.station_type || "-"}</td>
-            <td><span class="badge ${badgeClass(status)}">${status}</span></td>
-            <td>${fmt(st.tds)}</td>
-            <td>${fmt(st.turbidity)}</td>
-            <td>${fmt(st.temperature)}</td>
-            <td>${fmt(st.max_abs_z, 2)}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    async function loadForecast() {
-      const data = await fetchJson("/api/forecast");
-      const latestByStation = data.latest_by_station || {};
-      const rows = Object.values(latestByStation);
-
-      const tbody = document.getElementById("forecastTable");
-
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="6">Tidak ada data nowcasting.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = rows.map(r => `
-        <tr>
-          <td><b>${r.station_id || "-"}</b></td>
-          <td>${fmt(r.horizon_minutes, 0)} menit</td>
-          <td>${fmt(r.predicted_tds)}</td>
-          <td>${fmt(r.predicted_turbidity)}</td>
-          <td>${fmt(r.predicted_temperature)}</td>
-          <td><span class="badge ${badgeClass(r.impact_level)}">${String(r.impact_level || "-").toUpperCase()}</span></td>
-        </tr>
-      `).join("");
-    }
-
-    async function loadEvents() {
-      const data = await fetchJson("/api/events");
-      const events = Array.isArray(data.events) ? data.events : [];
-      const tbody = document.getElementById("eventTable");
-
-      if (!events.length) {
-        tbody.innerHTML = `<tr><td colspan="9">Tidak ada event anomali.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = events.map(ev => `
-        <tr>
-          <td><b>${ev.event_id || "-"}</b></td>
-          <td>${ev.station_id || "-"}</td>
-          <td>${ev.start_time || "-"}</td>
-          <td>${ev.end_time || "-"}</td>
-          <td>${fmt(ev.duration_minutes, 1)} mnt</td>
-          <td>${fmt(ev.n_samples, 0)}</td>
-          <td>${fmt(ev.max_abs_z, 2)}</td>
-          <td>${ev.dominant_parameter || "-"}</td>
-          <td><span class="badge ${badgeClass(ev.severity)}">${String(ev.severity || "-").toUpperCase()}</span></td>
-        </tr>
-      `).join("");
-    }
-
-    async function loadSourceReach() {
-      const data = await fetchJson("/api/source-reach");
-      const records = Array.isArray(data.records) ? data.records : [];
-      const tbody = document.getElementById("sourceReachTable");
-
-      if (!records.length) {
-        tbody.innerHTML = `<tr><td colspan="7">Tidak ada data source reach.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = records.map(r => `
-        <tr>
-          <td>${r.record_type || "-"}</td>
-          <td>${r.event_id || "-"}</td>
-          <td>${r.first_detected_station || "-"}</td>
-          <td><b>${r.candidate_reach || "-"}</b></td>
-          <td>${fmt(r.propagation_velocity_m_per_s)}</td>
-          <td>${fmt(r.confidence_percent, 0)}%</td>
-          <td>${r.notes || "-"}</td>
-        </tr>
-      `).join("");
-    }
-    function sourceIcon() {
-      return L.divIcon({
-        className: "source-diamond",
-        iconSize: [16, 16],
-        iconAnchor: [8, 8]
-      });
-    }
-
-    async function loadSourcePoint() {
-      const data = await fetchJson("/api/source-point");
-      const events = Array.isArray(data.events) ? data.events : [];
-
-      if (sourceLayer) sourceLayer.clearLayers();
-
-      const tbody = document.getElementById("sourcePointTable");
-
-      if (!events.length) {
-        tbody.innerHTML = `<tr><td colspan="7">Belum ada estimasi titik sumber.</td></tr>`;
-        return;
-      }
-
-      const rows = [];
-      for (const ev of events) {
-                if (ev.reach_polyline && Array.isArray(ev.reach_polyline) && ev.reach_polyline.length >= 2) {
-          L.polyline(ev.reach_polyline, { color: "#f97316", weight: 7, opacity: 0.7 }).addTo(sourceLayer);
-        } else if (ev.reach_start_lat != null && ev.reach_end_lat != null) {
-          const reachPts = sliceReachPolyline(
-            ev.reach_start_lat, ev.reach_start_lon,
-            ev.reach_end_lat, ev.reach_end_lon
-          );
-          if (reachPts && reachPts.length >= 2) {
-            L.polyline(reachPts, { color: "#f97316", weight: 7, opacity: 0.7 }).addTo(sourceLayer);
-          } else {
-            L.polyline(
-              [[ev.reach_start_lat, ev.reach_start_lon], [ev.reach_end_lat, ev.reach_end_lon]],
-              { color: "#f97316", weight: 7, opacity: 0.7 }
-            ).addTo(sourceLayer);
-          }
-        }
-
-        if (ev.estimated_source_lat != null && ev.estimated_source_lon != null) {
-          const m = L.marker([ev.estimated_source_lat, ev.estimated_source_lon], { icon: sourceIcon() });
-          m.bindPopup(`
-            <b>Sumber (estimasi)</b><br>
-            Event: ${ev.event_id || "-"}<br>
-            Ruas kandidat: ${ev.candidate_reach || "-"}<br>
-            Chainage: ${fmt(ev.estimated_source_chainage_km)} km<br>
-            Lat/Lon: ${fmt(ev.estimated_source_lat, 5)} / ${fmt(ev.estimated_source_lon, 5)}<br>
-            Velocity: ${fmt(ev.velocity_m_per_s)} m/s<br>
-            Confidence: ${fmt(ev.confidence_percent, 0)}%
-          `);
-          m.addTo(sourceLayer);
-        }
-
-        rows.push(`
-          <tr>
-            <td><b>${ev.event_id || "-"}</b></td>
-            <td>${ev.candidate_reach || "-"}</td>
-            <td>${ev.first_detected_station || "-"}</td>
-            <td>${fmt(ev.estimated_source_chainage_km)}</td>
-            <td>${fmt(ev.estimated_source_lat, 5)} / ${fmt(ev.estimated_source_lon, 5)}</td>
-            <td>${fmt(ev.velocity_m_per_s)} m/s</td>
-            <td>${fmt(ev.confidence_percent, 0)}%</td>
-          </tr>
-        `);
-      }
-
-      tbody.innerHTML = rows.join("");
-    }
-    async function loadDownstream() {
-      const tbody = document.getElementById("downstreamTable");
-      try {
-        const data = await fetchJson("/api/downstream");
-        const rows = data.predictions || [];
-        if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="7">Tidak ada prediksi dampak hilir.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = rows.map(r => `
-          <tr>
-            <td>${r.event_id}</td>
-            <td>${r.origin_station} &rarr; ${r.station_id}</td>
-            <td>${String(r.predicted_arrival_time || "-").replace("T", " ").slice(0, 16)}</td>
-            <td>${fmt(r.predicted_peak_tds, 0)}</td>
-            <td>${fmt(r.predicted_peak_turbidity, 1)}</td>
-            <td>${r.predicted_impact_level}</td>
-            <td>${r.arrival_error_minutes == null ? "-" : fmt(r.arrival_error_minutes, 1)}</td>
-          </tr>`).join("");
-      } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="7">Gagal memuat prediksi hilir.</td></tr>';
-      }
-    }
-
-    async function loadTimeseries() {
-      const station = document.getElementById("stationSelect").value;
-      const parameter = document.getElementById("parameterSelect").value;
-      const limit = document.getElementById("limitSelect").value;
-
-      const url = `/api/timeseries?station=${encodeURIComponent(station)}&parameter=${encodeURIComponent(parameter)}&limit=${encodeURIComponent(limit)}`;
-
-      try {
-        const data = await fetchJson(url);
-        const labels = data.labels || [];
-        const values = data.values || [];
-
-        document.getElementById("chartNote").textContent =
-          data.note || `Menampilkan ${labels.length} titik untuk ${station} - ${parameter}.`;
-
-        const ctx = document.getElementById("timeseriesChart").getContext("2d");
-
-        if (chart) {
-          chart.destroy();
-        }
-
-        chart = new Chart(ctx, {
-          type: "line",
-          data: {
-            labels: labels,
-            datasets: [{
-              label: `${station} ${parameter}`,
-              data: values,
-              borderColor: "#0f3d56",
-              backgroundColor: "rgba(15, 61, 86, 0.12)",
-              borderWidth: 2,
-              pointRadius: 1.5,
-              tension: 0.18,
-              spanGaps: true
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            animation: false,
-            plugins: {
-              legend: {
-                display: true,
-                position: "top"
-              }
-            },
-            scales: {
-              x: {
-                ticks: {
-                  maxRotation: 45,
-                  minRotation: 45,
-                  autoSkip: true,
-                  maxTicksLimit: 12
-                }
-              },
-              y: {
-                beginAtZero: false
-              }
-            }
-          }
-        });
-      } catch (err) {
-        document.getElementById("chartNote").textContent =
-          "Gagal memuat time series: " + err.message;
-      }
-    }
-
-    async function loadAll() {
-      const banner = document.getElementById("statusBanner");
-      banner.textContent = "Memuat data...";
-      banner.className = "status-loading";
-
-      try {
-        await loadGis();
-        await loadLatest();
-        await loadForecast();
-        await loadEvents();
-        await loadSourceReach();
-        await loadSourcePoint();
-        await loadDownstream();
-        await loadTimeseries();
-      } catch (err) {
-        banner.textContent = "Error: " + err.message;
-        banner.className = "status-anomali";
-        console.error(err);
-      }
-    }
-
-    function bindControls() {
-      document.getElementById("refreshChartBtn").addEventListener("click", loadTimeseries);
-      document.getElementById("refreshAllBtn").addEventListener("click", loadAll);
-
-      document.getElementById("stationSelect").addEventListener("change", loadTimeseries);
-      document.getElementById("parameterSelect").addEventListener("change", loadTimeseries);
-      document.getElementById("limitSelect").addEventListener("change", loadTimeseries);
-    }
-
-    window.addEventListener("DOMContentLoaded", async () => {
-      initMap();
-      bindControls();
-      await loadAll();
-    });
-  </script>
+  <!-- AQUATRACE App Script -->
+  <script src="/static/js/app.js"></script>
 </body>
 </html>

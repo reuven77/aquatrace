@@ -1,0 +1,797 @@
+/* ==========================================================================
+   AQUATRACE Operational Dashboard - BMKG / INA-SIAM Style Theme
+   ========================================================================== */
+
+:root {
+  --primary-navy-dark: #0a2a5e;
+  --primary-navy-mid: #0d3b7a;
+  --primary-navy-light: #164e96;
+  --accent-cyan: #00b4d8;
+  --accent-cyan-light: #90e0ef;
+
+  /* BMKG Alert Warning System */
+  --bmkg-normal: #10b981;
+  --bmkg-normal-bg: #ecfdf5;
+  --bmkg-normal-border: #6ee7b7;
+
+  --bmkg-waspada: #eab308;
+  --bmkg-waspada-bg: #fefce8;
+  --bmkg-waspada-border: #fde047;
+
+  --bmkg-siaga: #f97316;
+  --bmkg-siaga-bg: #fff7ed;
+  --bmkg-siaga-border: #fdba74;
+
+  --bmkg-awas: #dc2626;
+  --bmkg-awas-bg: #fef2f2;
+  --bmkg-awas-border: #fca5a5;
+
+  --bmkg-nodata: #64748b;
+  --bmkg-nodata-bg: #f8fafc;
+  --bmkg-nodata-border: #cbd5e1;
+
+  /* Neutrals */
+  --bg-main: #f1f5f9;
+  --card-bg: rgba(255, 255, 255, 0.96);
+  --card-border: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-light: #64748b;
+
+  --header-height: 62px;
+  --strip-height: 32px;
+  --top-offset: calc(var(--header-height) + var(--strip-height));
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Top Navbar (Navy Gradient)
+   -------------------------------------------------------------------------- */
+.navbar {
+  height: var(--header-height);
+  background: linear-gradient(135deg, var(--primary-navy-dark) 0%, var(--primary-navy-mid) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  position: relative;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-logo-svg {
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.brand-text h1 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.brand-text h1 span {
+  color: var(--accent-cyan);
+}
+
+.brand-text p {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.nav-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.clock-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.72rem;
+  color: #e2e8f0;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  padding-right: 1rem;
+}
+
+.clock-time {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.pipeline-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.pipeline-meta span {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.btn-refresh {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s;
+}
+
+.btn-refresh:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #ffffff;
+}
+
+.badge-synthetic {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Status Ribbon (BMKG Alert Warning Level)
+   -------------------------------------------------------------------------- */
+.status-ribbon {
+  height: var(--strip-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--card-border);
+  transition: all 0.3s;
+  z-index: 999;
+  position: relative;
+}
+
+.status-ribbon.status-normal {
+  background-color: var(--bmkg-normal-bg);
+  color: #065f46;
+  border-color: var(--bmkg-normal-border);
+}
+.status-ribbon.status-waspada {
+  background-color: var(--bmkg-waspada-bg);
+  color: #854d0e;
+  border-color: var(--bmkg-waspada-border);
+}
+.status-ribbon.status-siaga {
+  background-color: var(--bmkg-siaga-bg);
+  color: #9a3412;
+  border-color: var(--bmkg-siaga-border);
+}
+.status-ribbon.status-awas {
+  background-color: var(--bmkg-awas-bg);
+  color: #991b1b;
+  border-color: var(--bmkg-awas-border);
+}
+.status-ribbon.status-nodata {
+  background-color: var(--bmkg-nodata-bg);
+  color: #334155;
+  border-color: var(--bmkg-nodata-border);
+}
+
+.status-items {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-normal .status-dot { background-color: var(--bmkg-normal); }
+.status-waspada .status-dot { background-color: var(--bmkg-waspada); }
+.status-siaga .status-dot { background-color: var(--bmkg-siaga); }
+.status-awas .status-dot { background-color: var(--bmkg-awas); }
+.status-nodata .status-dot { background-color: var(--bmkg-nodata); }
+
+.consistency-pill {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  cursor: help;
+}
+
+/* --------------------------------------------------------------------------
+   App Viewport (Map Container)
+   -------------------------------------------------------------------------- */
+.app-viewport {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--top-offset));
+  overflow: hidden;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background-color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   Floating Panels Common Styles
+   -------------------------------------------------------------------------- */
+.floating-panel {
+  position: absolute;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.panel-header {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(248, 250, 252, 0.85);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.panel-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary-navy-mid);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.panel-body {
+  padding: 0.75rem;
+  overflow-y: auto;
+  max-height: calc(100vh - var(--top-offset) - 60px);
+}
+
+/* --------------------------------------------------------------------------
+   Left Panel: Layer & Basemap Controller
+   -------------------------------------------------------------------------- */
+.panel-layers {
+  top: 14px;
+  left: 14px;
+  width: 250px;
+}
+
+.section-group {
+  margin-bottom: 0.85rem;
+}
+
+.section-group:last-child {
+  margin-bottom: 0;
+}
+
+.section-subtitle {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.45rem;
+  letter-spacing: 0.05em;
+}
+
+.layer-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  font-size: 0.78rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.layer-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-main);
+}
+
+.layer-icon-swatch {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.basemap-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.btn-basemap {
+  background: #f8fafc;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 0.35rem 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.btn-basemap.active, .btn-basemap:hover {
+  background: var(--primary-navy-mid);
+  border-color: var(--primary-navy-mid);
+  color: #ffffff;
+}
+
+.legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Right Panel: Tabbed Operations Information
+   -------------------------------------------------------------------------- */
+.panel-operations {
+  top: 14px;
+  right: 14px;
+  width: 440px;
+  max-width: calc(100vw - 28px);
+}
+
+.panel-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--card-border);
+  background: #f8fafc;
+  overflow-x: auto;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.tab-btn {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.tab-btn.active {
+  color: var(--primary-navy-mid);
+  border-bottom-color: var(--primary-navy-mid);
+  background: #ffffff;
+  font-weight: 700;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Tables in Tab Panels */
+.ops-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.ops-table th {
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ops-table td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: var(--text-main);
+}
+
+.ops-table tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Data Status Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-normal {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+.badge-warning, .badge-waspada {
+  background: #fef9c3;
+  color: #a16207;
+  border: 1px solid #fef08a;
+}
+.badge-siaga {
+  background: #ffedd5;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+.badge-anomali, .badge-awas, .badge-tinggi {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.badge-rendah {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+.badge-sedang {
+  background: #fef9c3;
+  color: #a16207;
+  border: 1px solid #fef08a;
+}
+.badge-simulasi {
+  background: #e0e7ff;
+  color: #4338ca;
+  border: 1px solid #c7d2fe;
+}
+.badge-physical {
+  background: #ccfbf1;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+/* Operational Summary Cards */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.summary-card {
+  background: #f8fafc;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+}
+
+.summary-card-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.summary-card-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary-navy-mid);
+  margin-top: 0.2rem;
+}
+
+.summary-card-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Dock: Collapsible Time Series Chart
+   -------------------------------------------------------------------------- */
+.chart-dock {
+  position: absolute;
+  bottom: 0;
+  left: 278px;
+  right: 468px;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  border-bottom: none;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
+  z-index: 600;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chart-dock.collapsed {
+  transform: translateY(calc(100% - 38px));
+}
+
+.chart-dock-header {
+  height: 38px;
+  padding: 0 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background: rgba(248, 250, 252, 0.9);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  user-select: none;
+}
+
+.chart-dock-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-navy-mid);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.chart-dock-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chart-dock-controls select, .chart-dock-controls button {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.chart-dock-body {
+  height: 220px;
+  padding: 0.5rem 0.75rem 0.75rem 0.75rem;
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   Station Marker Animations & Popup Card
+   -------------------------------------------------------------------------- */
+.station-pulsing-marker {
+  position: relative;
+}
+
+.station-pulse-ring {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(220, 38, 38, 0.4);
+  animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  80%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.source-diamond-icon {
+  width: 16px;
+  height: 16px;
+  background: #dc2626;
+  border: 2px solid #ffffff;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Leaflet Popup Customization */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.25);
+  font-family: var(--font-sans);
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  line-height: 1.4;
+}
+
+.station-popup-card {
+  width: 260px;
+}
+
+.station-popup-header {
+  background: linear-gradient(135deg, var(--primary-navy-dark) 0%, var(--primary-navy-mid) 100%);
+  color: #ffffff;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.station-popup-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.station-popup-body {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.75rem;
+}
+
+.station-param-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+  text-align: center;
+}
+
+.station-param-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 0.3rem 0.1rem;
+}
+
+.station-param-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+}
+
+.station-param-val {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary-navy-mid);
+  margin-top: 0.1rem;
+}
+
+.forecast-mini-box {
+  background: #f1f5f9;
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1280px) {
+  .chart-dock {
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+  }
+  .panel-layers {
+    width: 210px;
+  }
+  .panel-operations {
+    width: 380px;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-brand .brand-text p {
+    display: none;
+  }
+  .clock-widget {
+    display: none;
+  }
+  .panel-layers {
+    display: none; /* Can be toggled on mobile */
+  }
+  .panel-operations {
+    top: auto;
+    bottom: 42px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 48vh;
+  }
+  .chart-dock {
+    display: none;
+  }
+}
