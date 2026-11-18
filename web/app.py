@@ -373,6 +373,25 @@ def gis_river_upstream():
     return jsonify({"type": "FeatureCollection", "features": []})
 
 
+@app.route("/api/sync_sheet", methods=["GET", "POST"])
+def api_sync_sheet():
+    import sys
+    src_dir = str(ROOT / "src")
+    if src_dir not in sys.path:
+        sys.path.insert(0, src_dir)
+    try:
+        import ingest_sheet
+        stats = ingest_sheet.run_ingest_sheet(verbose=False)
+        rc = ingest_sheet.trigger_pipeline(Path(stats["latest_file"]))
+        return jsonify({
+            "status": "ok" if rc == 0 else "pipeline_error",
+            "stats": stats,
+            "pipeline_returncode": rc,
+        })
+    except Exception as exc:
+        return jsonify({"status": "error", "message": str(exc)}), 500
+
+
 @app.route("/health")
 def health():
     return jsonify({

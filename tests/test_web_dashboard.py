@@ -36,6 +36,7 @@ class TestWebDashboardEndpoints(unittest.TestCase):
             'id="tabEvents"',
             'id="tabDownstream"',
             'id="chartDock"',
+            'id="btnSyncSheet"',
             "/static/css/app.css",
             "/static/js/app.js",
         ]

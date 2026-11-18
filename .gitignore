@@ -49,3 +49,5 @@ config_local.py
 scratch/
 archive/
 
+
+*.bak*

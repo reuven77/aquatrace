@@ -805,6 +805,31 @@
 
     startRefreshTimer();
 
+    const syncBtn = document.getElementById("btnSyncSheet");
+    if (syncBtn) {
+      syncBtn.addEventListener("click", async () => {
+        const origHtml = syncBtn.innerHTML;
+        syncBtn.disabled = true;
+        syncBtn.innerHTML = `<span>Menarik...</span>`;
+        try {
+          const resp = await fetch("/api/sync_sheet", { method: "POST" });
+          const res = await resp.json();
+          if (res.status === "ok") {
+            alert(`Sinkronisasi Google Sheets Berhasil!\n\nTotal pembacaan: ${res.stats.valid_readings} baris\nBaris agregasi 10m: ${res.stats.aggregated_rows} baris\nPipeline: 100% Terbarui.`);
+            await refreshAll();
+          } else {
+            alert(`Sinkronisasi: ${res.message || res.status}`);
+            await refreshAll();
+          }
+        } catch (err) {
+          alert(`Gagal menghubungi server untuk sinkronisasi Google Sheets: ${err}`);
+        } finally {
+          syncBtn.disabled = false;
+          syncBtn.innerHTML = origHtml;
+        }
+      });
+    }
+
     const refreshBtn = document.getElementById("btnGlobalRefresh");
     if (refreshBtn) {
       refreshBtn.addEventListener("click", () => {
