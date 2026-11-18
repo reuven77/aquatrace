@@ -289,15 +289,28 @@ def run_ingest_sheet(
 
 
 def trigger_pipeline(csv_file: Path) -> int:
-    """Jalankan pipeline analisis lengkap menggunakan input CSV yang baru."""
+    """Jalankan pipeline analisis operasional menggunakan input CSV yang baru."""
     import subprocess
 
     run_pipeline_script = ROOT / "src" / "run_pipeline.py"
-    cmd = [sys.executable, str(run_pipeline_script), "--input", str(csv_file), "--with-extras"]
-    print(f"\n[Ingest Sheet] Menjalankan pipeline analisis otomatis:")
+    # Jalankan pipeline utama (tanpa evaluasi benchmark 200 skenario sintetis yang berat)
+    cmd = [sys.executable, str(run_pipeline_script), "--input", str(csv_file)]
+    print(f"\n[Ingest Sheet] Memuat modul analisis (Pandas & Pipeline)... Harap tunggu sebentar...")
     print(f"  Command: {' '.join(cmd)}")
-    proc = subprocess.run(cmd, cwd=str(ROOT))
-    return proc.returncode
+    try:
+        proc = subprocess.run(cmd, cwd=str(ROOT))
+        rc = proc.returncode
+    except KeyboardInterrupt:
+        print("\n[Dibatalkan] Proses pipeline dihentikan pengguna (Ctrl+C).")
+        return 130
+
+    if rc == 0:
+        # Jalankan downstream_impact untuk mengisi prediksi hilir jika diperlukan
+        downstream_script = ROOT / "src" / "downstream_impact.py"
+        if downstream_script.exists():
+            subprocess.run([sys.executable, str(downstream_script)], cwd=str(ROOT))
+
+    return rc
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -320,6 +333,9 @@ def main(argv: list[str] | None = None) -> int:
             out_dir=args.out_dir,
             verbose=True,
         )
+    except KeyboardInterrupt:
+        print("\n[Dibatalkan] Pengambilan data dibatalkan pengguna (Ctrl+C).")
+        return 130
     except Exception as exc:
         print(f"[GAGAL] Ingestion Google Sheets: {exc}")
         return 1
@@ -327,12 +343,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.run_pipeline:
         rc = trigger_pipeline(Path(stats["latest_file"]))
         if rc != 0:
+            if rc == 130:
+                return 130
             print(f"[GAGAL] Pipeline berakhir dengan return code {rc}")
             return rc
-        print("[SUKSES] Seluruh pipeline dan dashboard berhasil diperbarui dari data Google Sheets!")
+        print("\n[SUKSES] Seluruh pipeline dan dashboard berhasil diperbarui dari data Google Sheets!")
 
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        print("\n[Dibatalkan] Dihentikan pengguna.")
+        sys.exit(130)
