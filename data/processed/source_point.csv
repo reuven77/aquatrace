@@ -1,2 +1,1 @@
 event_id,candidate_reach,first_detected_station,estimated_source_chainage_km,estimated_source_lat,estimated_source_lon,reach_start_chainage_km,reach_end_chainage_km,reach_start_lat,reach_start_lon,reach_end_lat,reach_end_lon,velocity_m_per_s,velocity_r_squared,n_anomalous_stations,confidence_percent,anomalous_stations,notes
-E001,hulu S1,S1,-1.0,-6.172240292415655,106.62839531567953,-2.0,0.0,-6.180640710731714,106.629093256176,-6.1679085,106.6338562,0.5199,0.9983,5,85,"['S1', 'S2', 'S3', 'S4', 'S5']",Estimasi titik tengah ruas kandidat. Bukan koordinat sumber presisi.

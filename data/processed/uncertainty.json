@@ -1,22 +1,22 @@
 {
-  "reference_time": "2026-11-02T15:10:00",
+  "reference_time": "2026-11-21T13:40:00",
   "method": "monte_carlo_simple",
   "iterations": 100,
   "seed": 42,
   "interval_minutes": 10.0,
-  "base_candidate_reach": "hulu S1",
-  "base_velocity_m_per_s": 0.5199306759098785,
+  "base_candidate_reach": "S2-S3",
+  "base_velocity_m_per_s": null,
   "candidate_reach_frequency": {
-    "hulu S1": 1.0
+    "S2-S3": 1.0
   },
-  "selected_candidate_reach": "hulu S1",
+  "selected_candidate_reach": "S2-S3",
   "reach_confidence_percent": 100,
   "velocity_statistics": {
-    "mean_m_per_s": 0.5192270621333891,
-    "std_m_per_s": 0.029028273797422007,
-    "p5_m_per_s": 0.4792104602980995,
-    "p95_m_per_s": 0.5652217285394562,
-    "valid_iterations": 100
+    "mean_m_per_s": null,
+    "std_m_per_s": null,
+    "p5_m_per_s": null,
+    "p95_m_per_s": null,
+    "valid_iterations": 0
   },
   "data_label_used": false,
   "notes": [

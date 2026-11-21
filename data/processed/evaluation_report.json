@@ -1,37 +1,38 @@
 {
   "schema_version": "1.0",
   "module": "evaluation",
-  "generated_at": "2026-11-18T15:00:01.910600+00:00",
+  "generated_at": "2026-11-21T08:38:10.453969+00:00",
   "evaluation_type": "synthetic_scenarios_known_truth (BUKAN validasi sungai nyata)",
   "n_scenarios": 200,
   "seed": 42,
   "detection_rate": 1.0,
-  "exact_accuracy": 0.895,
-  "adjacent_accuracy": 0.99,
+  "exact_accuracy": 0.885,
+  "adjacent_accuracy": 0.985,
   "per_reach_exact_accuracy": {
-    "hulu S1": 0.75,
-    "S1-S2": 0.95,
+    "hulu S1": 0.825,
+    "S1-S2": 0.85,
     "S2-S3": 0.875,
-    "S3-S4": 0.925,
+    "S3-S4": 0.9,
     "S4-S5": 0.975
   },
   "confusion": {
     "hulu S1": {
-      "hulu S1": 30,
-      "S1-S2": 9,
+      "hulu S1": 33,
+      "S1-S2": 6,
       "S2-S3": 1
     },
     "S1-S2": {
-      "S1-S2": 38,
-      "S2-S3": 2
+      "S1-S2": 34,
+      "S2-S3": 5,
+      "S3-S4": 1
     },
     "S2-S3": {
       "S2-S3": 35,
       "S3-S4": 5
     },
     "S3-S4": {
-      "S3-S4": 37,
-      "S4-S5": 2,
+      "S3-S4": 36,
+      "S4-S5": 3,
       "hulu S1": 1
     },
     "S4-S5": {
@@ -40,9 +41,9 @@
     }
   },
   "velocity_error_m_per_s": {
-    "n": 146,
-    "mean": -0.509,
-    "mean_abs": 0.831,
+    "n": 144,
+    "mean": -0.7,
+    "mean_abs": 0.9,
     "note": "kecepatan sebenarnya diacak 1.5-3.5 m/s, tidak sama dengan asumsi aq_config."
   },
   "notes": [

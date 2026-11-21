@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "module": "downstream_impact",
-  "generated_at": "2026-11-21T06:52:58.897530+00:00",
+  "generated_at": "2026-11-21T08:38:55.060112+00:00",
   "assumed_flow_velocity_m_per_s": 2.5,
   "summary": {
     "n_predictions": 0,

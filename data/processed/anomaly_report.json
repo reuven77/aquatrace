@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": 4,
   "module": "anomaly_detection",
-  "generated_at": "2026-11-21T08:19:56.231154+00:00",
+  "generated_at": "2026-11-21T08:38:54.704113+00:00",
   "method": "modified_zscore_median_mad_with_consecutive_rule",
   "formula": "z = 0.6745 * (x - median) / MAD",
   "thresholds": {
@@ -25,26 +25,25 @@
     "note": "SENSOR_RANGE_EXCEEDED dan IRREGULAR_INTERVAL tetap dipakai tetapi dicatat."
   },
   "row_statistics": {
-    "input_rows": 200,
-    "output_rows": 200,
+    "input_rows": 31,
+    "output_rows": 31,
     "excluded_rows": 0,
-    "candidate_rows": 16,
-    "suspected_rows": 0,
-    "final_anomaly_rows": 16
+    "candidate_rows": 2,
+    "suspected_rows": 2,
+    "final_anomaly_rows": 0
   },
   "status_counts": {
-    "NORMAL": 167,
-    "WARNING": 17,
-    "ANOMALI": 16
+    "NORMAL": 19,
+    "WARNING": 12
   },
   "per_station": {
     "S1": {
-      "rows": 200,
+      "rows": 31,
       "excluded_rows": 0,
-      "candidate_rows": 16,
-      "final_anomaly_rows": 16,
-      "suspected_rows": 0,
-      "max_abs_z": 41.90616615384616,
+      "candidate_rows": 2,
+      "final_anomaly_rows": 0,
+      "suspected_rows": 2,
+      "max_abs_z": 7.34773531331593,
       "dominant_parameter": "turbidity"
     }
   },

@@ -1,23 +1,7 @@
 {
-  "generated_at": "2026-11-21T08:19:58.923410+00:00",
-  "event_count": 1,
-  "events": [
-    {
-      "event_id": "E001",
-      "station_id": "S1",
-      "start_time": "2026-11-01T19:20:00",
-      "end_time": "2026-11-01T21:50:00",
-      "duration_minutes": 150.0,
-      "n_samples": 16,
-      "peak_tds": 687.32,
-      "peak_turbidity": 109.53,
-      "peak_temperature": 29.14,
-      "max_abs_z": 41.90616615384616,
-      "dominant_parameter": "turbidity",
-      "severity": "tinggi",
-      "related_quality_flags_summary": "VALID"
-    }
-  ],
+  "generated_at": "2026-11-21T08:38:54.784528+00:00",
+  "event_count": 0,
+  "events": [],
   "gap_tolerance_samples": 1,
   "severity_thresholds": {
     "rendah": ">3.0 sampai <=4.0",

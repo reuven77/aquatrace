@@ -885,6 +885,69 @@
   }
 
 
+  // --- Auto-Ingest Real-time Status (/api/ingest_status) ---
+  let nextIngestSeconds = 0;
+
+  async function loadIngestStatus() {
+    try {
+      const data = await fetchJson("/api/ingest_status");
+      if (!data) return;
+
+      let metaEl = document.getElementById("autoIngestMeta");
+      if (!metaEl) {
+        const container = document.querySelector(".pipeline-meta");
+        if (container) {
+          metaEl = document.createElement("div");
+          metaEl.id = "autoIngestMeta";
+          metaEl.style.fontSize = "11px";
+          metaEl.style.marginTop = "2px";
+          container.appendChild(metaEl);
+        }
+      }
+
+      nextIngestSeconds = typeof data.next_ingest_in_sec === "number" ? data.next_ingest_in_sec : 0;
+
+      let lastTimeStr = "-";
+      if (data.last_ingest_at) {
+        try {
+          const d = new Date(data.last_ingest_at);
+          lastTimeStr = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+        } catch (_) {
+          lastTimeStr = String(data.last_ingest_at).substring(11, 16);
+        }
+      }
+
+      if (metaEl) {
+        if (data.last_ingest_status === "RUNNING") {
+          metaEl.innerHTML = `<span style="color:#38bdf8;font-weight:600;">&#9679; Auto-ingest: sinkronisasi...</span>`;
+        } else if (data.last_ingest_status === "ERROR") {
+          metaEl.innerHTML = `<span style="color:#f87171;font-weight:600;" title="${sanitize(data.last_ingest_error || '')}">&#9679; Auto-ingest: ERROR (lihat log)</span>`;
+        } else if (data.last_ingest_status === "COMMISSIONING") {
+          metaEl.innerHTML = `<span style="color:#fbbf24;" title="Sensor belum di air">&#9679; Auto-ingest: commissioning (${lastTimeStr}) | Next: <span id="autoIngestCountdown">${nextIngestSeconds}s</span></span>`;
+        } else {
+          metaEl.innerHTML = `<span style="color:#86efac;">&#9679; Auto-ingest: aktif (tiap 10 mnt)</span> | Terakhir: ${lastTimeStr} | Next: <span id="autoIngestCountdown">${nextIngestSeconds}s</span>`;
+        }
+      }
+    } catch (err) {
+      console.warn("Gagal memuat status auto-ingest:", err);
+    }
+  }
+
+  function startIngestCountdown() {
+    setInterval(() => {
+      if (nextIngestSeconds > 0) {
+        nextIngestSeconds--;
+        const countdownEl = document.getElementById("autoIngestCountdown");
+        if (countdownEl) {
+          countdownEl.textContent = `${nextIngestSeconds}s`;
+        }
+      }
+    }, 1000);
+
+    // Polling status ingest tiap 30 detik
+    setInterval(loadIngestStatus, 30000);
+  }
+
   // --- Master Refresh Sequence ---
   async function refreshAll() {
     const refreshBtn = document.getElementById("btnGlobalRefresh");
@@ -899,6 +962,7 @@
         loadDownstreamImpact(),
         loadTimeseriesChart(),
         loadValidationStatus(),
+        loadIngestStatus(),
       ]);
     } catch (e) {
       console.error("Error refreshing data:", e);
@@ -934,6 +998,7 @@
     await refreshAll();
 
     startRefreshTimer();
+    startIngestCountdown();
 
     const syncBtn = document.getElementById("btnSyncSheet");
     if (syncBtn) {
