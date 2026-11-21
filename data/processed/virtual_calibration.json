@@ -9,24 +9,24 @@
   },
   "station_distances_km_from_S1": {
     "S1": 0.0,
-    "S2": 1.0,
-    "S3": 2.5,
-    "S4": 4.0,
+    "S2": 1.5,
+    "S3": 3.0,
+    "S4": 4.5,
     "S5": 6.0
   },
   "interval_seconds": 600,
   "derived_lag_samples": {
     "dry_season": {
-      "S2": 3,
-      "S3": 8,
-      "S4": 13,
+      "S2": 5,
+      "S3": 10,
+      "S4": 15,
       "S5": 20
     },
     "wet_season": {
       "S2": 1,
       "S3": 3,
-      "S4": 4,
-      "S5": 7
+      "S4": 5,
+      "S5": 6
     },
     "formula": "floor(jarak_m / kecepatan / 600), min 1",
     "note": "dry-season jauh lebih besar dari tebakan lama (1,2,3,4); koreksi asumsi 2.5 m/s yang hanya realistis saat banjir"
@@ -34,9 +34,9 @@
   "derived_attenuation": {
     "k_per_km": 0.15,
     "values_dry": {
-      "S2": 0.861,
-      "S3": 0.687,
-      "S4": 0.549,
+      "S2": 0.799,
+      "S3": 0.638,
+      "S4": 0.509,
       "S5": 0.407
     },
     "old_guess": [

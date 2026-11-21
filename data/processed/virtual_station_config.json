@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": 6,
   "module": "virtual_stations",
-  "generated_at": "2026-11-21T07:54:28.270717+00:00",
+  "generated_at": "2026-11-21T08:19:57.575879+00:00",
   "calibration_file": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\virtual_calibration.json",
   "calibration_source": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\virtual_calibration.json",
   "default_scenario": "dry_season",
@@ -32,20 +32,20 @@
       "type": "physical"
     },
     "S2": {
-      "lag_samples": 3,
-      "attenuation": 0.861,
+      "lag_samples": 5,
+      "attenuation": 0.799,
       "dispersion_window": 1,
       "type": "virtual"
     },
     "S3": {
-      "lag_samples": 8,
-      "attenuation": 0.687,
+      "lag_samples": 10,
+      "attenuation": 0.638,
       "dispersion_window": 2,
       "type": "virtual"
     },
     "S4": {
-      "lag_samples": 13,
-      "attenuation": 0.549,
+      "lag_samples": 15,
+      "attenuation": 0.509,
       "dispersion_window": 2,
       "type": "virtual"
     },
@@ -64,9 +64,9 @@
     "sampling_interval_min": 10.0,
     "chainage_km": {
       "S1": 0.0,
-      "S2": 1.0,
-      "S3": 2.5,
-      "S4": 4.0,
+      "S2": 1.5,
+      "S3": 3.0,
+      "S4": 4.5,
       "S5": 6.0
     },
     "lag_rule": "lag_samples = round(chainage_m / (velocity * interval_s))",

@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "phase": 8,
   "module": "source_reach",
-  "generated_at": "2026-11-21T07:54:33.084484+00:00",
+  "generated_at": "2026-11-21T08:20:02.278763+00:00",
   "method": "first_anomalous_station_plus_distance_time_regression",
   "chainage_km": {
     "S1": 0.0,
-    "S2": 1.0,
-    "S3": 2.5,
-    "S4": 4.0,
+    "S2": 1.5,
+    "S3": 3.0,
+    "S4": 4.5,
     "S5": 6.0
   },
   "stations_order": [
@@ -44,10 +44,10 @@
       "event_id": "E001",
       "first_detected_station": "S1",
       "candidate_reach": "hulu S1",
-      "propagation_velocity_m_per_s": 0.5210120068610634,
-      "velocity_r_squared": 0.9995204026360928,
+      "propagation_velocity_m_per_s": 0.5199306759098785,
+      "velocity_r_squared": 0.9982668977469671,
       "confidence_percent": 80,
-      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T19:50:00\", \"S3\": \"2026-11-01T20:40:00\", \"S4\": \"2026-11-01T21:30:00\", \"S5\": \"2026-11-01T22:30:00\"}",
+      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T20:10:00\", \"S3\": \"2026-11-01T21:00:00\", \"S4\": \"2026-11-01T21:50:00\", \"S5\": \"2026-11-01T22:30:00\"}",
       "notes": "Estimasi berdasarkan waktu deteksi pertama stasiun dalam jendela event.",
       "event_start_time": "2026-11-01T19:20:00",
       "event_end_time": "2026-11-01T21:50:00"
@@ -78,10 +78,10 @@
       "event_id": "E001",
       "first_detected_station": "S1",
       "candidate_reach": "hulu S1",
-      "propagation_velocity_m_per_s": 0.5210120068610634,
-      "velocity_r_squared": 0.9995204026360928,
+      "propagation_velocity_m_per_s": 0.5199306759098785,
+      "velocity_r_squared": 0.9982668977469671,
       "confidence_percent": 80,
-      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T19:50:00\", \"S3\": \"2026-11-01T20:40:00\", \"S4\": \"2026-11-01T21:30:00\", \"S5\": \"2026-11-01T22:30:00\"}",
+      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T20:10:00\", \"S3\": \"2026-11-01T21:00:00\", \"S4\": \"2026-11-01T21:50:00\", \"S5\": \"2026-11-01T22:30:00\"}",
       "notes": "Estimasi berdasarkan waktu deteksi pertama stasiun dalam jendela event.",
       "event_start_time": "2026-11-01T19:20:00",
       "event_end_time": "2026-11-01T21:50:00"
@@ -89,9 +89,9 @@
   ],
   "station_detection_times_global": {
     "S1": "2026-11-01T19:20:00",
-    "S2": "2026-11-01T19:50:00",
-    "S3": "2026-11-01T20:40:00",
-    "S4": "2026-11-01T21:30:00",
+    "S2": "2026-11-01T20:10:00",
+    "S3": "2026-11-01T21:00:00",
+    "S4": "2026-11-01T21:50:00",
     "S5": "2026-11-01T22:30:00"
   },
   "data_label_used": false,

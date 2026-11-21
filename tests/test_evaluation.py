@@ -25,7 +25,7 @@ class TestSimulator(unittest.TestCase):
         df, truth = ev.simulate_scenario("S2-S3", rng)
         self.assertEqual(len(df), 5 * ev.N_SAMPLES)
         self.assertNotIn("data_label", df.columns)
-        self.assertTrue(1.0 <= truth["x_km"] <= 2.5)
+        self.assertTrue(1.5 <= truth["x_km"] <= 3.0)
         self.assertTrue(1.5 <= truth["velocity_m_s"] <= 3.5)
         self.assertTrue((df[["tds", "turbidity"]] >= 0).all().all())
 

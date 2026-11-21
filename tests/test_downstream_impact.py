@@ -31,15 +31,15 @@ EVENT = {"event_id": "E001", "station_id": "S1",
 
 class TestPredictDownstream(unittest.TestCase):
     def test_travel_minutes(self):
-        # 1 km pada 2.5 m/s = 400 s
-        self.assertAlmostEqual(di.travel_minutes("S1", "S2", 2.5), 400 / 60, places=6)
+        # 1.5 km pada 2.5 m/s = 600 s
+        self.assertAlmostEqual(di.travel_minutes("S1", "S2", 2.5), 600 / 60, places=6)
 
     def test_arrival_and_peak_attenuation(self):
         rows = di.predict_downstream(EVENT, BASE, 2.5)
         self.assertEqual([r["station_id"] for r in rows], ["S2", "S3", "S4", "S5"])
         s2 = rows[0]
         self.assertEqual(pd.Timestamp(s2["predicted_arrival_time"]),
-                         pd.Timestamp("2026-11-01 19:20") + pd.Timedelta(minutes=400 / 60))
+                         pd.Timestamp("2026-11-01 19:20") + pd.Timedelta(minutes=600 / 60))
         # puncak = median + (puncak - median) * 0.9
         self.assertAlmostEqual(s2["predicted_peak_tds"], 180 + (680 - 180) * 0.9, places=2)
         # makin jauh makin kecil
@@ -87,7 +87,7 @@ class TestCompare(unittest.TestCase):
         out = di.compare_with_observed(preds, self._all_df(10))
         self.assertEqual(out[0]["evaluation_type"], "closure_test_on_simulated_data")
         self.assertTrue(out[0]["observed_detected"])
-        self.assertAlmostEqual(out[0]["arrival_error_minutes"], 10 - 400 / 60, places=1)
+        self.assertAlmostEqual(out[0]["arrival_error_minutes"], 10 - 600 / 60, places=1)
 
     def test_not_detected(self):
         preds = [r for r in di.predict_downstream(EVENT, BASE, 2.5) if r["station_id"] == "S2"]

@@ -16,7 +16,7 @@ import source_point as sp  # noqa: E402
 
 BASE = pd.Timestamp("2026-01-01 00:00:00")
 
-CHAINAGE = {"S1": 0.0, "S2": 1.0, "S3": 2.5, "S4": 4.0, "S5": 6.0}
+CHAINAGE = {"S1": 0.0, "S2": 1.5, "S3": 3.0, "S4": 4.5, "S5": 6.0}
 COORDS = {
     "S1": (-6.900, 107.600),
     "S2": (-6.903, 107.605),
@@ -49,7 +49,7 @@ def ordered_stations():
 
 class TestChainageInterpolation(unittest.TestCase):
     def test_midpoint_between_s1_s2(self):
-        lat, lon = sp.chainage_to_latlon(0.5, ordered_stations())
+        lat, lon = sp.chainage_to_latlon(0.75, ordered_stations())
         self.assertAlmostEqual(lat, -6.9015, places=4)
         self.assertAlmostEqual(lon, 107.6025, places=4)
 
@@ -61,7 +61,7 @@ class TestChainageInterpolation(unittest.TestCase):
         self.assertLess(lon, 107.600)
 
     def test_exact_station_chainage(self):
-        lat, lon = sp.chainage_to_latlon(2.5, ordered_stations())
+        lat, lon = sp.chainage_to_latlon(3.0, ordered_stations())
         self.assertAlmostEqual(lat, -6.906, places=4)
         self.assertAlmostEqual(lon, 107.610, places=4)
 
@@ -123,7 +123,7 @@ class TestEventSource(unittest.TestCase):
         )
         self.assertEqual(res["candidate_reach"], "S1-S2")
         self.assertEqual(res["first_detected_station"], "S2")
-        self.assertAlmostEqual(res["estimated_source_chainage_km"], 0.5, places=3)
+        self.assertAlmostEqual(res["estimated_source_chainage_km"], 0.75, places=3)
 
     def test_intermediate_penalty_applies(self):
         df = make_all_df({"S1": [5, 6], "S3": [7, 8]})

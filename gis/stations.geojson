@@ -6,17 +6,20 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          106.6437634,
-          -6.2465767
+          106.6338562,
+          -6.1679085
         ]
       },
       "properties": {
         "station_id": "S1",
         "chainage_km": 0.0,
-        "elevation_m": 8.233,
-        "lon": 106.6437634,
-        "lat": -6.2465767,
-        "note": "Ditempelkan ke garis river.geojson oleh snap_stations_to_river.py."
+        "station_type": "physical",
+        "station_gps_lat": -6.17077,
+        "station_gps_lon": 106.64607,
+        "elevation_m": 6.757,
+        "lon": 106.6338562,
+        "lat": -6.1679085,
+        "note": "Proyeksi GPS sensor fisik S1 ke centerline sungai Cisadane."
       }
     },
     {
@@ -24,17 +27,20 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          106.640396,
-          -6.2399008
+          106.6259695,
+          -6.1570373
         ]
       },
       "properties": {
         "station_id": "S2",
-        "chainage_km": 1.0,
-        "elevation_m": 7.561,
-        "lon": 106.640396,
-        "lat": -6.2399008,
-        "note": "Ditempelkan ke garis river.geojson oleh snap_stations_to_river.py."
+        "chainage_km": 1.5,
+        "station_type": "virtual",
+        "station_gps_lat": null,
+        "station_gps_lon": null,
+        "elevation_m": 2.458,
+        "lon": 106.6259695,
+        "lat": -6.1570373,
+        "note": "Stasiun virtual pada centerline sungai Cisadane."
       }
     },
     {
@@ -42,17 +48,20 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          106.6379912,
-          -6.229531
+          106.6160445,
+          -6.1585354
         ]
       },
       "properties": {
         "station_id": "S3",
-        "chainage_km": 2.5,
-        "elevation_m": 8.143,
-        "lon": 106.6379912,
-        "lat": -6.229531,
-        "note": "Ditempelkan ke garis river.geojson oleh snap_stations_to_river.py."
+        "chainage_km": 3.0,
+        "station_type": "virtual",
+        "station_gps_lat": null,
+        "station_gps_lon": null,
+        "elevation_m": -0.883,
+        "lon": 106.6160445,
+        "lat": -6.1585354,
+        "note": "Stasiun virtual pada centerline sungai Cisadane."
       }
     },
     {
@@ -60,17 +69,20 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          106.630527,
-          -6.22098
+          106.6134448,
+          -6.1465833
         ]
       },
       "properties": {
         "station_id": "S4",
-        "chainage_km": 4.0,
-        "elevation_m": 7.866,
-        "lon": 106.630527,
-        "lat": -6.22098,
-        "note": "Ditempelkan ke garis river.geojson oleh snap_stations_to_river.py."
+        "chainage_km": 4.5,
+        "station_type": "virtual",
+        "station_gps_lat": null,
+        "station_gps_lon": null,
+        "elevation_m": -0.094,
+        "lon": 106.6134448,
+        "lat": -6.1465833,
+        "note": "Stasiun virtual pada centerline sungai Cisadane."
       }
     },
     {
@@ -78,17 +90,20 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          106.6221834,
-          -6.2111997
+          106.6108975,
+          -6.1361252
         ]
       },
       "properties": {
         "station_id": "S5",
         "chainage_km": 6.0,
-        "elevation_m": 7.423,
-        "lon": 106.6221834,
-        "lat": -6.2111997,
-        "note": "Ditempelkan ke garis river.geojson oleh snap_stations_to_river.py."
+        "station_type": "virtual",
+        "station_gps_lat": null,
+        "station_gps_lon": null,
+        "elevation_m": -0.881,
+        "lon": 106.6108975,
+        "lat": -6.1361252,
+        "note": "Stasiun virtual pada centerline sungai Cisadane."
       }
     }
   ]

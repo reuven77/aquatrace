@@ -41,24 +41,24 @@ class TestVirtualCalibration(unittest.TestCase):
             },
             "derived_lag_samples": {
                 "dry_season": {
-                    "S2": 3,
-                    "S3": 8,
-                    "S4": 13,
+                    "S2": 5,
+                    "S3": 10,
+                    "S4": 15,
                     "S5": 20,
                 },
                 "wet_season": {
                     "S2": 1,
                     "S3": 3,
-                    "S4": 4,
-                    "S5": 7,
+                    "S4": 5,
+                    "S5": 6,
                 },
             },
             "derived_attenuation": {
                 "k_per_km": 0.15,
                 "values_dry": {
-                    "S2": 0.861,
-                    "S3": 0.687,
-                    "S4": 0.549,
+                    "S2": 0.799,
+                    "S3": 0.638,
+                    "S4": 0.509,
                     "S5": 0.407,
                 },
                 "inference_tag": "INFERENCE-PROVISIONAL",
@@ -80,8 +80,8 @@ class TestVirtualCalibration(unittest.TestCase):
         self.assertEqual(int(cfg["S5"]["lag"]), 20)
         self.assertNotEqual(int(cfg["S5"]["lag"]), 4)
 
-        # Lag S2 terkalibrasi adalah 3 sampel
-        self.assertEqual(int(cfg["S2"]["lag"]), 3)
+        # Lag S2 terkalibrasi adalah 5 sampel
+        self.assertEqual(int(cfg["S2"]["lag"]), 5)
 
         # Sumber kalibrasi terisi nama file
         self.assertEqual(source, str(calib_file))

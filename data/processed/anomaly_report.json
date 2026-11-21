@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": 4,
   "module": "anomaly_detection",
-  "generated_at": "2026-11-21T07:54:26.750130+00:00",
+  "generated_at": "2026-11-21T08:19:56.231154+00:00",
   "method": "modified_zscore_median_mad_with_consecutive_rule",
   "formula": "z = 0.6745 * (x - median) / MAD",
   "thresholds": {

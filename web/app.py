@@ -60,7 +60,7 @@ DUMMY_STATIONS_GEOJSON = {
             },
             "properties": {
                 "station_id": "S2",
-                "chainage_km": 1.0,
+                "chainage_km": 1.5,
             },
         },
         {
@@ -71,7 +71,7 @@ DUMMY_STATIONS_GEOJSON = {
             },
             "properties": {
                 "station_id": "S3",
-                "chainage_km": 2.5,
+                "chainage_km": 3.0,
             },
         },
         {
@@ -82,7 +82,7 @@ DUMMY_STATIONS_GEOJSON = {
             },
             "properties": {
                 "station_id": "S4",
-                "chainage_km": 4.0,
+                "chainage_km": 4.5,
             },
         },
         {

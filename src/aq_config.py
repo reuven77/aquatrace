@@ -21,9 +21,9 @@ PHYSICAL_STATIONS = ["S1"]  # selain ini = virtual/simulasi
 # Jarak dari hulu (km) sepanjang sungai (sesuai gis/stations.geojson)
 CHAINAGE_KM = {
     "S1": 0.0,
-    "S2": 1.0,
-    "S3": 2.5,
-    "S4": 4.0,
+    "S2": 1.5,
+    "S3": 3.0,
+    "S4": 4.5,
     "S5": 6.0,
 }
 

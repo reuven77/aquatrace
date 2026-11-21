@@ -13,7 +13,7 @@ ELEV = GIS / "river_elevation.geojson"
 OUT_STATIONS = GIS / "stations.geojson"
 
 # Chainage target S1-S5 dalam km dari hulu.
-DESIRED_CHAINAGES = [0.0, 1.0, 2.5, 4.0, 6.0]
+DESIRED_CHAINAGES = [0.0, 1.5, 3.0, 4.5, 6.0]
 
 # Pembulatan koordinat.
 COORD_DECIMALS = 7
