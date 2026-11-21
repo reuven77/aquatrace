@@ -11,11 +11,14 @@ import pandas as pd
 
 PARAMS = ["tds", "turbidity", "temperature"]
 
+QF_COMMISSIONING = "COMMISSIONING_MODE"
+
 EXCLUSION_FLAGS = {
     "MISSING",
     "INVALID_FORMAT",
     "PHYSICALLY_INVALID",
     "DUPLICATE",
+    QF_COMMISSIONING,
 }
 
 RETAINED_FLAGS = {
@@ -167,6 +170,56 @@ def run_anomaly_detection(
     for param in PARAMS:
         if param not in baseline_params:
             raise ValueError(f"Baseline parameter tidak ada: {param}")
+
+    # Guard data commissioning (sensor belum di air)
+    n_comm = (
+        int(df["quality_flags"].astype(str).str.contains("COMMISSIONING_MODE").sum())
+        if "quality_flags" in df.columns
+        else 0
+    )
+    if len(df) > 0 and (n_comm / len(df)) > 0.5:
+        msg = "Deteksi anomali dilewati: mayoritas data COMMISSIONING (sensor belum di air). Kalibrasi sensor dulu."
+        print(f"\n[DILEWATI] {msg}\n")
+        work = df.copy()
+        for p in PARAMS:
+            work[f"{p}_z"] = float("nan")
+            work[f"{p}_status"] = "EXCLUDED"
+        work["max_abs_z"] = float("nan")
+        work["dominant_parameter"] = None
+        work["anomaly_candidate_flag"] = False
+        work["anomaly_final_flag"] = False
+        work["suspected_flag"] = False
+        work["overall_status"] = "EXCLUDED"
+        work["excluded_flag"] = True
+        work = _reorder_columns(work)
+
+        report = {
+            "schema_version": "1.0",
+            "phase": 4,
+            "module": "anomaly_detection",
+            "generated_at": _now_iso(),
+            "method": "modified_zscore_median_mad_with_consecutive_rule",
+            "status": "SKIPPED_COMMISSIONING_MODE",
+            "note": msg,
+            "thresholds": {
+                "warning_abs_z": WARNING_ABS_Z,
+                "anomaly_abs_z": ANOMALY_ABS_Z,
+                "min_consecutive_anomaly_samples": int(min_consecutive),
+            },
+            "row_statistics": {
+                "input_rows": len(df),
+                "output_rows": len(df),
+                "excluded_rows": len(df),
+                "candidate_rows": 0,
+                "suspected_rows": 0,
+                "final_anomaly_rows": 0,
+            },
+            "status_counts": {"EXCLUDED": len(df)},
+            "per_station": {},
+            "data_label_used": False,
+            "notes": [msg],
+        }
+        return work, report
 
     work = df.copy()
     work["_original_row"] = range(len(work))

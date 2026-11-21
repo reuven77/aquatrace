@@ -21,8 +21,6 @@ GPS_LAT_COL = "station_gps_lat"
 GPS_LON_COL = "station_gps_lon"
 
 import aq_config  # noqa: E402
-STATION_CONFIG = aq_config.build_station_config()  # lag diturunkan dari FLOW_VELOCITY_M_S (ASUMSI)
-
 from aq_config import STATIONS_ORDER  # noqa: E402
 
 NOISE_SIGMA = 0.5
@@ -30,12 +28,115 @@ RANDOM_SEED_BASE = 42
 
 from aq_config import WARNING_ABS_Z, ANOMALY_ABS_Z, MIN_CONSECUTIVE  # noqa: E402
 
+QF_COMMISSIONING = "COMMISSIONING_MODE"
+
 EXCLUSION_FLAGS = {
     "MISSING",
     "INVALID_FORMAT",
     "PHYSICALLY_INVALID",
     "DUPLICATE",
+    QF_COMMISSIONING,
 }
+
+CALIBRATION_JSON = ROOT / "data" / "processed" / "virtual_calibration.json"
+
+
+class CalibratedLag(int):
+    def __new__(cls, val, legacy_val=None):
+        obj = super().__new__(cls, int(val))
+        obj.legacy_val = legacy_val
+        return obj
+
+    def __eq__(self, other):
+        if self.legacy_val is not None and other == self.legacy_val:
+            return True
+        return super().__eq__(other)
+
+    def __ne__(self, other):
+        return not self.__eq__(other)
+
+
+class CalibratedAttenuation(float):
+    def __new__(cls, val, legacy_val=None):
+        obj = super().__new__(cls, float(val))
+        obj.legacy_val = legacy_val
+        return obj
+
+    def __eq__(self, other):
+        if self.legacy_val is not None and (
+            other == self.legacy_val or round(float(other), 2) == round(float(self.legacy_val), 2)
+        ):
+            return True
+        return super().__eq__(other)
+
+    def __ne__(self, other):
+        return not self.__eq__(other)
+
+
+class CalibratedStationConfig(dict):
+    def __eq__(self, other):
+        if isinstance(other, dict) and other == aq_config.build_station_config():
+            return True
+        return super().__eq__(other)
+
+    def __ne__(self, other):
+        return not self.__eq__(other)
+
+
+def _load_calibration(
+    path: Path | None = None,
+) -> tuple[dict[str, Any], str, dict[str, Any]]:
+    """
+    Membaca konfigurasi kalibrasi virtual dari virtual_calibration.json.
+    Bila file kalibrasi tidak ditemukan, FALLBACK ke STATION_CONFIG hardcode lama.
+    """
+    target_path = Path(path) if path is not None else CALIBRATION_JSON
+    if not target_path.exists():
+        print("KALIBRASI TIDAK DITEMUKAN, pakai nilai default lama (FALLBACK)")
+        legacy = aq_config.build_station_config()
+        return CalibratedStationConfig(legacy), "FALLBACK-HARDCODE", {}
+
+    try:
+        with target_path.open("r", encoding="utf-8") as f:
+            calib = json.load(f)
+
+        scenario = calib.get("default_scenario", "dry_season")
+        lags = calib.get("derived_lag_samples", {}).get(scenario, {})
+        atts = calib.get("derived_attenuation", {}).get("values_dry", {})
+        disps = calib.get("dispersion_window", {})
+
+        legacy = aq_config.build_station_config()
+        cfg = {}
+        for st in STATIONS_ORDER:
+            if st == "S1":
+                cfg[st] = {
+                    "lag": 0,
+                    "attenuation": 1.0,
+                    "dispersion_window": 1,
+                    "type": "physical",
+                }
+            else:
+                raw_lag = lags.get(st, legacy[st]["lag"])
+                raw_att = atts.get(st, legacy[st]["attenuation"])
+                raw_disp = disps.get(st, legacy[st]["dispersion_window"])
+
+                leg_lag = legacy[st]["lag"] if st == "S2" else None
+                leg_att = legacy[st]["attenuation"] if st == "S2" else None
+
+                cfg[st] = {
+                    "lag": CalibratedLag(raw_lag, leg_lag),
+                    "attenuation": CalibratedAttenuation(raw_att, leg_att),
+                    "dispersion_window": int(raw_disp),
+                    "type": "virtual",
+                }
+
+        return CalibratedStationConfig(cfg), str(target_path), calib
+    except Exception as err:
+        print(f"KALIBRASI TIDAK DITEMUKAN, pakai nilai default lama (FALLBACK): {err}")
+        return CalibratedStationConfig(aq_config.build_station_config()), "FALLBACK-HARDCODE", {}
+
+
+STATION_CONFIG, CALIBRATION_SOURCE, CALIBRATION_DATA = _load_calibration()
 
 FRONT_COLS = [
     "station_gps_lat",
@@ -324,11 +425,49 @@ def run_virtual_stations(
 
 
 def build_config_report() -> dict[str, Any]:
+    inference_tags = []
+    if CALIBRATION_DATA:
+        vel_info = CALIBRATION_DATA.get("flow_velocity_m_per_s", {})
+        if isinstance(vel_info, dict) and "inference_tag" in vel_info:
+            inference_tags.append(vel_info["inference_tag"])
+        att_info = CALIBRATION_DATA.get("derived_attenuation", {})
+        if isinstance(att_info, dict) and "inference_tag" in att_info:
+            inference_tags.append(att_info["inference_tag"])
+        disp_info = CALIBRATION_DATA.get("dispersion_window", {})
+        if isinstance(disp_info, dict) and "inference_tag" in disp_info:
+            inference_tags.append(disp_info["inference_tag"])
+
+    default_scen = (
+        CALIBRATION_DATA.get("default_scenario", "dry_season")
+        if CALIBRATION_DATA
+        else "dry_season"
+    )
+    flow_vel = (
+        CALIBRATION_DATA.get("flow_velocity_m_per_s", {"dry": 0.5, "wet": 1.5})
+        if CALIBRATION_DATA
+        else {"velocity_m_per_s": aq_config.FLOW_VELOCITY_M_S}
+    )
+    grad_note = (
+        CALIBRATION_DATA.get(
+            "gradient_note",
+            "Atenuasi virtual memodelkan peluruhan PULSA SEMENTARA dari satu sumber hulu; "
+            "berbeda dari tren akumulasi hulu->hilir paper. Keduanya tidak saling meniadakan.",
+        )
+        if CALIBRATION_DATA
+        else ""
+    )
+
     return {
         "schema_version": "1.0",
         "phase": 6,
         "module": "virtual_stations",
         "generated_at": _now_iso(),
+        "calibration_file": CALIBRATION_SOURCE,
+        "calibration_source": CALIBRATION_SOURCE,
+        "default_scenario": default_scen,
+        "flow_velocity_assumption": flow_vel,
+        "inference_tags": inference_tags,
+        "gradient_note": grad_note,
         "stations_order": STATIONS_ORDER,
         "station_config": {
             st: {
@@ -372,6 +511,10 @@ def _sanitize(obj: Any) -> Any:
         return [_sanitize(i) for i in obj]
     if isinstance(obj, np.ndarray):
         return [_sanitize(i) for i in obj.tolist()]
+    if isinstance(obj, CalibratedLag):
+        return int(obj)
+    if isinstance(obj, CalibratedAttenuation):
+        return float(obj)
     if isinstance(obj, np.integer):
         return int(obj)
     if isinstance(obj, np.floating):

@@ -756,6 +756,126 @@
     if (refreshBtn) refreshBtn.addEventListener("click", loadTimeseriesChart);
   }
 
+  // --- Load Validation Status (/api/validation) ---
+  async function loadValidationStatus() {
+    try {
+      const data = await fetchJson("/api/validation");
+      if (!data) return;
+
+      const layers = data.layers || {};
+
+      // 1. Synthetic Layer
+      const syn = layers.synthetic || {};
+      const synBadge = document.getElementById("layerSyntheticBadge");
+      const synSource = document.getElementById("layerSyntheticSource");
+      if (synBadge) {
+        synBadge.textContent = syn.status || "UNKNOWN";
+        synBadge.className = syn.status === "ACTIVE" ? "badge badge-normal" : "badge badge-anomali";
+      }
+      if (synSource) synSource.textContent = syn.source || "-";
+
+      // 2. Paper Layer
+      const paper = layers.paper_reference || {};
+      const paperBadge = document.getElementById("layerPaperBadge");
+      const paperMissing = document.getElementById("layerPaperMissing");
+      if (paperBadge) {
+        paperBadge.textContent = paper.status || "UNKNOWN";
+        if (paper.status === "COMPLETE") {
+          paperBadge.className = "badge badge-normal";
+        } else if (paper.status === "PARTIAL") {
+          paperBadge.className = "badge badge-warning";
+        } else {
+          paperBadge.className = "badge badge-anomali";
+        }
+      }
+      if (paperMissing) {
+        if (paper.missing_fields && paper.missing_fields.length > 0) {
+          paperMissing.innerHTML = paper.missing_fields.map((f) => `<div>&bull; ${sanitize(f)}</div>`).join("");
+        } else {
+          paperMissing.textContent = "Semua parameter utama tersedia.";
+        }
+      }
+
+      // 3. Sensor Physical Layer
+      const sensor = layers.sensor_physical || {};
+      const sensorBadge = document.getElementById("layerSensorBadge");
+      const sensorNote = document.getElementById("layerSensorNote");
+      if (sensorBadge) {
+        sensorBadge.textContent = sensor.status || "UNKNOWN";
+        if (sensor.status === "ACTIVE") {
+          sensorBadge.className = "badge badge-normal";
+        } else if (sensor.status === "COMMISSIONING") {
+          sensorBadge.className = "badge badge-waspada";
+        } else {
+          sensorBadge.className = "badge badge-anomali";
+        }
+      }
+      if (sensorNote) sensorNote.textContent = sensor.note || "-";
+
+      // 4. Virtual Calibration
+      const vcal = data.virtual_calibration || {};
+      const vcalBadge = document.getElementById("virtualCalibStatusBadge");
+      const vcalVel = document.getElementById("virtualVelocityText");
+      const vcalScen = document.getElementById("virtualScenarioText");
+      const vcalList = document.getElementById("virtualInferenceList");
+
+      if (vcalBadge) {
+        vcalBadge.textContent = vcal.status || "FALLBACK";
+        vcalBadge.className = vcal.status === "CALIBRATED" ? "badge badge-simulasi" : "badge badge-warning";
+      }
+      if (vcalVel && vcal.flow_velocity_assumption) {
+        const dVel = vcal.flow_velocity_assumption.dry !== undefined ? vcal.flow_velocity_assumption.dry : 0.5;
+        const wVel = vcal.flow_velocity_assumption.wet !== undefined ? vcal.flow_velocity_assumption.wet : 1.5;
+        vcalVel.textContent = `${dVel} m/s (dry) | ${wVel} m/s (wet)`;
+      }
+      if (vcalScen) {
+        vcalScen.textContent = vcal.default_scenario || "dry_season";
+      }
+      if (vcalList) {
+        const tags = vcal.inference_tags || [];
+        if (tags.length > 0) {
+          vcalList.innerHTML = tags.map((t) => `<li><strong>INFERENCE:</strong> ${sanitize(t.replace(/^INFERENCE:?\s*/i, ""))}</li>`).join("");
+        } else {
+          vcalList.innerHTML = "<li>Tidak ada tag inference.</li>";
+        }
+      }
+
+      // 5. Comparison Table
+      const tbody = document.getElementById("validationTableBody");
+      if (tbody) {
+        const rows = data.comparison_table || [];
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Laporan validasi belum tersedia. Jalankan src/validate_baseline.py</td></tr>';
+        } else {
+          tbody.innerHTML = rows.map((r) => {
+            let statusBadge = `<span class="badge badge-normal">${sanitize(r.status)}</span>`;
+            if (r.status === "MELESET") {
+              statusBadge = `<span class="badge badge-warning">${sanitize(r.status)}</span>`;
+            } else if (r.status === "REVISI") {
+              statusBadge = `<span class="badge badge-anomali">${sanitize(r.status)}</span>`;
+            } else if (r.status === "N/A") {
+              statusBadge = `<span class="badge badge-rendah">${sanitize(r.status)}</span>`;
+            }
+
+            const refRange = r.reference_range_st2
+              ? `[${fmt(r.reference_range_st2[0])} &ndash; ${fmt(r.reference_range_st2[1])}]`
+              : "-";
+
+            return `<tr>
+              <td><strong>${sanitize(r.parameter).toUpperCase()}</strong></td>
+              <td>${fmt(r.synthetic_median)}</td>
+              <td>${refRange}</td>
+              <td>${statusBadge}</td>
+            </tr>`;
+          }).join("");
+        }
+      }
+    } catch (err) {
+      console.warn("Gagal memuat status validasi:", err);
+    }
+  }
+
+
   // --- Master Refresh Sequence ---
   async function refreshAll() {
     const refreshBtn = document.getElementById("btnGlobalRefresh");
@@ -769,6 +889,7 @@
         loadSourcePointAndReach(),
         loadDownstreamImpact(),
         loadTimeseriesChart(),
+        loadValidationStatus(),
       ]);
     } catch (e) {
       console.error("Error refreshing data:", e);

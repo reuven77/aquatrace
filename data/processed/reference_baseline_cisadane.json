@@ -1,0 +1,135 @@
+{
+  "source": "Ramadhawati, D., Wahyono, H. D., & Santoso, A. D. (2021). Pemantauan Kualitas Air Sungai Cisadane Secara Online dan Analisa Status Mutu Air Menggunakan Metode STORET. Jurnal Sains dan Teknologi Lingkungan, 13(2), 76-91.",
+  "verification_status": "ANGKA-PARAMETER-TERVERIFIKASI-SEBAGIAN (St2 lengkap; St3 suhu+turb; St1 null); ELEVASI-VERTEX-TERVERIFIKASI; KECEPATAN+ATENUASI=INFERENCE",
+  "area_match_note": "St2 Bendung Pasar Baru berada di Kota Tangerang, dekat sensor fisik S1 (GPS -6.17077, 106.64607). Gunakan St2 sebagai acuan utama.",
+  "stations": {
+    "St1_Bendung_Empang_Bogor": {
+      "role": "hulu",
+      "period": "Desember 2016",
+      "storet_score": -14,
+      "storet_category": "tercemar sedang",
+      "params_failing_class_II": [
+        "DO",
+        "pH",
+        "nitrat"
+      ],
+      "rainfall_mm": 142.5,
+      "temperature_c": null,
+      "turbidity_ntu": null,
+      "tds_mgl": null,
+      "note_missing": "TIDAK-TERSEDIA-DI-DATA-TERVERIFIKASI (angka harian St1 tidak diekstrak)"
+    },
+    "St2_Bendung_Pasar_Baru_Tangerang": {
+      "role": "tengah_kota_tangerang",
+      "period": "Desember 2016",
+      "storet_score": -18,
+      "storet_category": "tercemar sedang (paling tercemar)",
+      "params_failing_class_II": [
+        "DO",
+        "pH",
+        "nitrat"
+      ],
+      "rainfall_mm": 120.0,
+      "temperature_c": [
+        26.78,
+        29.43
+      ],
+      "turbidity_ntu": [
+        4.63,
+        34.125
+      ],
+      "tds_mgl": [
+        0,
+        100
+      ],
+      "tds_note": "rentang termasuk nilai 0 (mungkin artefak sensor); gunakan median untuk perbandingan",
+      "relevance": "ACUAN UTAMA untuk sensor S1 kita"
+    },
+    "St3_pos_DLH_Tangerang": {
+      "role": "hilir",
+      "period": "Februari-Maret 2020",
+      "storet_score": -13,
+      "storet_category": "tercemar sedang",
+      "params_failing_class_II": [
+        "TDS",
+        "DO",
+        "pH",
+        "nitrat"
+      ],
+      "rainfall_mm": 440.1,
+      "temperature_c": [
+        26.4,
+        29.34
+      ],
+      "turbidity_ntu": [
+        6.63,
+        269.69
+      ],
+      "tds_mgl": null,
+      "note_missing": "TDS St3 TIDAK-TERSEDIA-DI-DATA-TERVERIFIKASI; paper menyebut TDS gagal Kelas II di St3 tapi angka harian tidak diekstrak"
+    }
+  },
+  "qualitative_findings": {
+    "upstream_downstream_gradient": "semakin ke hilir kualitas air semakin menurun (Siahaan et al. 2011, dikutip Ramadhawati 2021)",
+    "most_polluted_station": "St2 (skor -18)",
+    "downstream_severity": "hilir tercemar parah, tidak memenuhi Kelas 2",
+    "rainfall_vs_pollution_insight": "St2 hujan terendah (120 mm) namun storet terburuk (-18) -> pencemaran kawasan Kota Tangerang bukan sedimen hujan melainkan buangan; maka lonjakan turbidity/TDS di S1 lebih patut dicurigai discharge, bukan alamiah."
+  },
+  "elevation_profile_vertex": {
+    "upstream_bogor_m": [
+      350.17,
+      406.99
+    ],
+    "tangerang_segment_m": [
+      -3.05,
+      7.32
+    ],
+    "downstream_mouth_m": -3.05,
+    "total_drop_m": 409.0,
+    "segment_slope_m_per_m": [
+      0.0005,
+      0.0008
+    ],
+    "hydraulic_implication": "Segmen Kota Tangerang MENDATAR (slope < 0.001). Menyiratkan kecepatan kemarau rendah, BUKAN 2.5 m/s.",
+    "inference_tag": "ELEVASI-VERTEX-TERVERIFIKASI; inferensi hidraulik = INFERENCE"
+  },
+  "inference_parameters": {
+    "flow_velocity_m_per_s": {
+      "dry": 0.5,
+      "wet": 1.5,
+      "inference_tag": "INFERENCE-DARI-ELEVASI-VERTEX + FISIKA-UMUM"
+    },
+    "attenuation_k_per_km": 0.15,
+    "attenuation_values": {
+      "S2": 0.861,
+      "S3": 0.687,
+      "S4": 0.549,
+      "S5": 0.407
+    },
+    "lag_samples_dry": {
+      "S2": 3,
+      "S3": 8,
+      "S4": 13,
+      "S5": 20
+    },
+    "lag_samples_wet": {
+      "S2": 1,
+      "S3": 3,
+      "S4": 4,
+      "S5": 7
+    },
+    "dispersion_window": {
+      "S2": 1,
+      "S3": 2,
+      "S4": 2,
+      "S5": 3
+    },
+    "pulse_vs_trend_note": "Atenuasi virtual memodelkan peluruhan PULSA SEMENTARA dari satu sumber hulu; berbeda dari tren akumulasi hulu->hilir yang dilaporkan paper. Keduanya tidak saling meniadakan."
+  },
+  "synthetic_baseline_for_comparison": {
+    "tds_mgl": 180.0,
+    "turbidity_ntu": 8.0,
+    "temperature_c": 27.5,
+    "source": "data/sample/generate_sample.py"
+  }
+}

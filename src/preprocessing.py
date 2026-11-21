@@ -89,6 +89,8 @@ QF_IRREGULAR_INTERVAL = "IRREGULAR_INTERVAL"
 # Baris sebelum gap tidak ditandai.
 
 QF_GPS_OUT_OF_RANGE = "GPS_OUT_OF_RANGE"
+QF_COMMISSIONING    = "COMMISSIONING_MODE"
+# Menandai data uji bangku / sensor belum berada di dalam air.
 # Koordinat GPS di luar rentang wilayah studi (PROVISIONAL).
 # GPS adalah data CADANGAN lokasi, bukan identitas stasiun.
 # Nilai kosong (null) TIDAK ditandai: stasiun virtual & data dummy memang
@@ -669,6 +671,18 @@ def validate_gps(df):
 
     return summary, issues
 
+def validate_commissioning(df):
+    """
+    Menandai baris yang memiliki commissioning_flag=True dengan flag COMMISSIONING_MODE.
+    """
+    issues = {}
+    if "commissioning_flag" in df.columns:
+        for idx, val in df["commissioning_flag"].items():
+            if str(val).strip().lower() in ("true", "1", "yes"):
+                issues[idx] = {QF_COMMISSIONING}
+    return issues
+
+
 # ============================================================
 # FUNGSI 6: VALIDASI TIME SERIES
 # ============================================================
@@ -1174,6 +1188,14 @@ def run_preprocessing(input_path, output_dir):
     print()
 
     # ----------------------------------------------------------
+    # Validasi mode commissioning
+    # ----------------------------------------------------------
+    issues_comm = validate_commissioning(df)
+    n_comm = len(issues_comm)
+    if n_comm > 0:
+        print(f"      [!] Ditemukan {n_comm} baris dengan penanda COMMISSIONING_MODE.")
+
+    # ----------------------------------------------------------
     # Gabungkan semua issues dan assign quality flags
     # ----------------------------------------------------------
     all_issues = merge_issues(
@@ -1183,6 +1205,7 @@ def run_preprocessing(input_path, output_dir):
         issues_sensor,
         issues_gps,
         issues_ts,
+        issues_comm,
     )
     df_processed = assign_quality_flags(df, all_issues)
 

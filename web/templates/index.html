@@ -183,6 +183,85 @@
           * S1: Sensor Fisik (Arduino).<br>
           * S2–S5: Sensor Simulasi Turunan S1.
         </div>
+
+        <!-- Tab 6: Status Validasi Data & Integritas Ilmiah -->
+        <div class="tab-content" id="tabValidation" role="tabpanel">
+          <div style="font-weight:700; font-size:0.75rem; text-transform:uppercase; color:var(--text-light); margin-bottom:0.5rem; display:flex; justify-content:space-between; align-items:center;">
+            <span>Status Validasi Data</span>
+            <span class="badge badge-normal" id="validationOverallBadge" style="font-size:0.6rem;">TERVALIDASI</span>
+          </div>
+
+          <!-- 3 Layer Status Cards -->
+          <div style="display:flex; flex-direction:column; gap:0.45rem; margin-bottom:0.75rem;">
+            <!-- Layer 1: Sintetis -->
+            <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.5rem 0.6rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">1. Layer Sintetis / Prototipe</span>
+                <span id="layerSyntheticBadge" class="badge badge-normal">ACTIVE</span>
+              </div>
+              <div style="font-size:0.68rem; color:var(--text-muted);">Sumber: <code style="font-size:0.65rem;" id="layerSyntheticSource">generate_sample.py + baseline.py</code></div>
+            </div>
+
+            <!-- Layer 2: Referensi Paper -->
+            <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.5rem 0.6rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">2. Referensi Paper Ramadhawati (2021)</span>
+                <span id="layerPaperBadge" class="badge badge-warning">PARTIAL</span>
+              </div>
+              <div style="font-size:0.68rem; color:var(--text-muted); margin-bottom:0.2rem;">St2 Pasar Baru lengkap. Field belum diekstrak:</div>
+              <div id="layerPaperMissing" style="font-size:0.65rem; color:#b45309; background:#fffbeb; padding:0.3rem 0.4rem; border-radius:4px; border:1px dashed #fde68a;">
+                Memuat data referensi...
+              </div>
+            </div>
+
+            <!-- Layer 3: Sensor Fisik S1 -->
+            <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.5rem 0.6rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">3. Sensor Fisik S1 (Arduino)</span>
+                <span id="layerSensorBadge" class="badge badge-waspada">COMMISSIONING</span>
+              </div>
+              <div id="layerSensorNote" style="font-size:0.68rem; color:var(--text-muted); line-height:1.35;">
+                Memuat status sensor...
+              </div>
+            </div>
+          </div>
+
+          <!-- Virtual Calibration Box -->
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:0.55rem; margin-bottom:0.75rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+              <strong style="font-size:0.72rem; color:#1e40af;">Kalibrasi Virtual S2–S5:</strong>
+              <span id="virtualCalibStatusBadge" class="badge badge-simulasi">CALIBRATED</span>
+            </div>
+            <div style="font-size:0.68rem; color:#1e3a8a; margin-bottom:0.3rem;">
+              Asumsi Kecepatan: <strong id="virtualVelocityText">0.5 m/s (dry) | 1.5 m/s (wet)</strong> &bull; Skenario: <code id="virtualScenarioText">dry_season</code>
+            </div>
+            <div style="font-weight:700; font-size:0.65rem; color:#475569; text-transform:uppercase; margin-bottom:0.2rem;">Label INFERENCE Ilmiah:</div>
+            <ul id="virtualInferenceList" style="margin:0; padding-left:1rem; font-size:0.65rem; color:#334155; line-height:1.4;">
+              <li>Memuat tag inference...</li>
+            </ul>
+          </div>
+
+          <!-- Tabel Perbandingan Baseline Sintetis vs Paper St2 -->
+          <div style="font-weight:700; font-size:0.72rem; text-transform:uppercase; color:var(--text-light); margin-bottom:0.35rem;">
+            Perbandingan Baseline Sintetis vs St2 Pasar Baru
+          </div>
+          <table class="ops-table" style="font-size:0.68rem;">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Median Sintetis</th>
+                <th>Rentang St2</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="validationTableBody">
+              <tr><td colspan="4" style="text-align:center;">Memuat tabel validasi...</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:0.65rem; color:#64748b; margin-top:0.4rem; line-height:1.35; font-style:italic;">
+            * Evaluasi otomatis berdasar toleransi: SESUAI (dalam rentang), MELESET (selisih &le;2x rentang), REVISI (&gt;2x rentang).
+          </div>
+        </div>
       </div>
     </aside>
 
@@ -194,6 +273,7 @@
         <button class="tab-btn" data-tab="tabForecast" role="tab">Nowcasting</button>
         <button class="tab-btn" data-tab="tabEvents" role="tab">Event &amp; Sumber</button>
         <button class="tab-btn" data-tab="tabDownstream" role="tab">Dampak Hilir</button>
+        <button class="tab-btn" data-tab="tabValidation" role="tab">Validasi Data</button>
       </nav>
 
       <div class="panel-body">
@@ -331,6 +411,85 @@
           </table>
           <div style="font-size:0.68rem; color:#64748b; margin-top:0.5rem; line-height:1.4;">
             * Prediksi waktu tiba di stasiun hilir (S2–S5) memakai asumsi kecepatan rambat gelombang anomali (2.5 m/s).
+          </div>
+        </div>
+
+        <!-- Tab 6: Status Validasi Data & Integritas Ilmiah -->
+        <div class="tab-content" id="tabValidation" role="tabpanel">
+          <div style="font-weight:700; font-size:0.75rem; text-transform:uppercase; color:var(--text-light); margin-bottom:0.5rem; display:flex; justify-content:space-between; align-items:center;">
+            <span>Status Validasi Data</span>
+            <span class="badge badge-normal" id="validationOverallBadge" style="font-size:0.6rem;">TERVALIDASI</span>
+          </div>
+
+          <!-- 3 Layer Status Cards -->
+          <div style="display:flex; flex-direction:column; gap:0.45rem; margin-bottom:0.75rem;">
+            <!-- Layer 1: Sintetis -->
+            <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.5rem 0.6rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">1. Layer Sintetis / Prototipe</span>
+                <span id="layerSyntheticBadge" class="badge badge-normal">ACTIVE</span>
+              </div>
+              <div style="font-size:0.68rem; color:var(--text-muted);">Sumber: <code style="font-size:0.65rem;" id="layerSyntheticSource">generate_sample.py + baseline.py</code></div>
+            </div>
+
+            <!-- Layer 2: Referensi Paper -->
+            <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.5rem 0.6rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">2. Referensi Paper Ramadhawati (2021)</span>
+                <span id="layerPaperBadge" class="badge badge-warning">PARTIAL</span>
+              </div>
+              <div style="font-size:0.68rem; color:var(--text-muted); margin-bottom:0.2rem;">St2 Pasar Baru lengkap. Field belum diekstrak:</div>
+              <div id="layerPaperMissing" style="font-size:0.65rem; color:#b45309; background:#fffbeb; padding:0.3rem 0.4rem; border-radius:4px; border:1px dashed #fde68a;">
+                Memuat data referensi...
+              </div>
+            </div>
+
+            <!-- Layer 3: Sensor Fisik S1 -->
+            <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.5rem 0.6rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">3. Sensor Fisik S1 (Arduino)</span>
+                <span id="layerSensorBadge" class="badge badge-waspada">COMMISSIONING</span>
+              </div>
+              <div id="layerSensorNote" style="font-size:0.68rem; color:var(--text-muted); line-height:1.35;">
+                Memuat status sensor...
+              </div>
+            </div>
+          </div>
+
+          <!-- Virtual Calibration Box -->
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:0.55rem; margin-bottom:0.75rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+              <strong style="font-size:0.72rem; color:#1e40af;">Kalibrasi Virtual S2–S5:</strong>
+              <span id="virtualCalibStatusBadge" class="badge badge-simulasi">CALIBRATED</span>
+            </div>
+            <div style="font-size:0.68rem; color:#1e3a8a; margin-bottom:0.3rem;">
+              Asumsi Kecepatan: <strong id="virtualVelocityText">0.5 m/s (dry) | 1.5 m/s (wet)</strong> &bull; Skenario: <code id="virtualScenarioText">dry_season</code>
+            </div>
+            <div style="font-weight:700; font-size:0.65rem; color:#475569; text-transform:uppercase; margin-bottom:0.2rem;">Label INFERENCE Ilmiah:</div>
+            <ul id="virtualInferenceList" style="margin:0; padding-left:1rem; font-size:0.65rem; color:#334155; line-height:1.4;">
+              <li>Memuat tag inference...</li>
+            </ul>
+          </div>
+
+          <!-- Tabel Perbandingan Baseline Sintetis vs Paper St2 -->
+          <div style="font-weight:700; font-size:0.72rem; text-transform:uppercase; color:var(--text-light); margin-bottom:0.35rem;">
+            Perbandingan Baseline Sintetis vs St2 Pasar Baru
+          </div>
+          <table class="ops-table" style="font-size:0.68rem;">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Median Sintetis</th>
+                <th>Rentang St2</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="validationTableBody">
+              <tr><td colspan="4" style="text-align:center;">Memuat tabel validasi...</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:0.65rem; color:#64748b; margin-top:0.4rem; line-height:1.35; font-style:italic;">
+            * Evaluasi otomatis berdasar toleransi: SESUAI (dalam rentang), MELESET (selisih &le;2x rentang), REVISI (&gt;2x rentang).
           </div>
         </div>
       </div>

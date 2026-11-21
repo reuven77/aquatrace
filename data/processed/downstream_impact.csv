@@ -1,5 +1,1 @@
-event_id,origin_station,station_id,distance_km,assumed_velocity_m_per_s,predicted_travel_minutes,predicted_arrival_time,predicted_end_time,predicted_peak_tds,predicted_peak_turbidity,predicted_peak_temperature,predicted_impact_level,evaluation_type,observed_arrival_time,arrival_error_minutes,observed_detected,observed_peak_tds,peak_error_pct_tds,observed_peak_turbidity,peak_error_pct_turbidity
-E001,S1,S2,1.0,2.5,6.67,2026-11-01T19:26:40,2026-11-01T21:56:40,636.861,99.434,28.996,tinggi,closure_test_on_simulated_data,2026-11-01T19:30:00,3.33,True,635.814,0.2,98.943,0.5
-E001,S1,S3,2.5,2.5,16.67,2026-11-01T19:36:40,2026-11-01T22:06:40,561.174,84.29,28.78,tinggi,closure_test_on_simulated_data,2026-11-01T19:40:00,3.33,True,556.686,0.8,79.478,6.1
-E001,S1,S4,4.0,2.5,26.67,2026-11-01T19:46:40,2026-11-01T22:16:40,485.486,69.146,28.564,tinggi,closure_test_on_simulated_data,2026-11-01T19:50:00,3.33,True,481.622,0.8,64.693,6.9
-E001,S1,S5,6.0,2.5,40.0,2026-11-01T20:00:00,2026-11-01T22:30:00,409.798,54.002,28.348,tinggi,closure_test_on_simulated_data,2026-11-01T19:50:00,-10.0,True,391.453,4.7,51.604,4.6
+

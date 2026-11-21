@@ -2,7 +2,21 @@
   "schema_version": "1.0",
   "phase": 6,
   "module": "virtual_stations",
-  "generated_at": "2026-11-14T08:21:41.016410+00:00",
+  "generated_at": "2026-11-21T07:54:28.270717+00:00",
+  "calibration_file": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\virtual_calibration.json",
+  "calibration_source": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\virtual_calibration.json",
+  "default_scenario": "dry_season",
+  "flow_velocity_assumption": {
+    "dry": 0.5,
+    "wet": 1.5,
+    "inference_tag": "INFERENCE-DARI-ELEVASI-VERTEX + FISIKA-UMUM; bukan angkaMeasured Cisadane; validasi BBWS/PUPR jika tersedia"
+  },
+  "inference_tags": [
+    "INFERENCE-DARI-ELEVASI-VERTEX + FISIKA-UMUM; bukan angkaMeasured Cisadane; validasi BBWS/PUPR jika tersedia",
+    "INFERENCE-PROVISIONAL; tidak ada koefisien peluruhan eksplisit di paper; asumsi fisika umum",
+    "ASUMSI-FISIKA-UMUM"
+  ],
+  "gradient_note": "Atenuasi virtual memodelkan peluruhan PULSA SEMENTARA dari satu sumber hulu; berbeda dari tren akumulasi hulu->hilir paper. Keduanya tidak saling meniadakan.",
   "stations_order": [
     "S1",
     "S2",
@@ -18,26 +32,26 @@
       "type": "physical"
     },
     "S2": {
-      "lag_samples": 1,
-      "attenuation": 0.9,
+      "lag_samples": 3,
+      "attenuation": 0.861,
       "dispersion_window": 1,
       "type": "virtual"
     },
     "S3": {
-      "lag_samples": 2,
-      "attenuation": 0.75,
+      "lag_samples": 8,
+      "attenuation": 0.687,
       "dispersion_window": 2,
       "type": "virtual"
     },
     "S4": {
-      "lag_samples": 3,
-      "attenuation": 0.6,
+      "lag_samples": 13,
+      "attenuation": 0.549,
       "dispersion_window": 2,
       "type": "virtual"
     },
     "S5": {
-      "lag_samples": 4,
-      "attenuation": 0.45,
+      "lag_samples": 20,
+      "attenuation": 0.407,
       "dispersion_window": 3,
       "type": "virtual"
     }

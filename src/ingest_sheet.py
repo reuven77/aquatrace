@@ -60,7 +60,37 @@ CSV_HEADER = [
     "temperature",
     "station_gps_lat",
     "station_gps_lon",
+    "commissioning_flag",
 ]
+
+
+def _detect_commissioning_mode(data: list[dict[str, Any]] | Any) -> bool:
+    """
+    Deteksi mode commissioning (sensor belum di air / fase uji bangku lab):
+    True jika:
+      - suhu ~ 0 konstan (> 90% baris valid) ATAU
+      - turbidity negatif (> 90% baris valid) ATAU
+      - TDS ~ 0 konstan (> 90% baris valid)
+    """
+    if data is None:
+        return False
+    if isinstance(data, list):
+        if not data:
+            return False
+        n = len(data)
+        zero_temp = sum(1 for r in data if abs(float(r.get("temperature", 0.0))) < 1.0)
+        neg_turb = sum(1 for r in data if float(r.get("turbidity", 0.0)) < 0.0)
+        zero_tds = sum(1 for r in data if abs(float(r.get("tds", 0.0))) < 1.0)
+        return (zero_temp / n > 0.90) or (neg_turb / n > 0.90) or (zero_tds / n > 0.90)
+    if hasattr(data, "columns"):
+        n = len(data)
+        if n == 0:
+            return False
+        zero_temp = (data["temperature"].abs() < 1.0).sum() if "temperature" in data.columns else 0
+        neg_turb = (data["turbidity"] < 0.0).sum() if "turbidity" in data.columns else 0
+        zero_tds = (data["tds"].abs() < 1.0).sum() if "tds" in data.columns else 0
+        return bool((zero_temp / n > 0.90) or (neg_turb / n > 0.90) or (zero_tds / n > 0.90))
+    return False
 
 DATETIME_PATTERN = re.compile(r"^(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})")
 
@@ -160,6 +190,10 @@ def aggregate_sheet_records(
     if not records:
         return []
 
+    is_comm = _detect_commissioning_mode(records)
+    if is_comm:
+        print("MODE COMMISSIONING DETEKSI: data tidak valid untuk deteksi anomali; pakai hanya untuk uji konektivitas parser.")
+
     # Urutkan berdasarkan waktu pembacaan sensor
     sorted_records = sorted(records, key=lambda r: r["datetime"])
 
@@ -191,6 +225,7 @@ def aggregate_sheet_records(
             "temperature": med_temp,
             "station_gps_lat": med_lat if med_lat is not None else "",
             "station_gps_lon": med_lon if med_lon is not None else "",
+            "commissioning_flag": is_comm,
         }
         aggregated_rows.append(row)
 

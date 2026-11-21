@@ -15,7 +15,8 @@ from datetime import datetime
 
 # Baris dengan flag berikut dikecualikan dari perhitungan baseline.
 # SENSOR_RANGE_EXCEEDED TIDAK dikecualikan — lihat catatan di output JSON.
-EXCLUDE_FLAGS = {"MISSING", "INVALID_FORMAT", "PHYSICALLY_INVALID", "DUPLICATE"}
+QF_COMMISSIONING = "COMMISSIONING_MODE"
+EXCLUDE_FLAGS = {"MISSING", "INVALID_FORMAT", "PHYSICALLY_INVALID", "DUPLICATE", QF_COMMISSIONING}
 
 NUMERIC_COLUMNS = ["tds", "turbidity", "temperature"]
 
@@ -158,6 +159,14 @@ def run_baseline(input_path, output_path):
     print("=" * 55)
 
     df = load_processed_data(input_path)
+
+    # Guard data commissioning (sensor belum di air)
+    n_comm = int(df["quality_flags"].astype(str).str.contains("COMMISSIONING_MODE").sum())
+    if len(df) > 0 and (n_comm / len(df)) > 0.5:
+        msg = "Baseline tidak dapat dihitung: mayoritas data COMMISSIONING (sensor belum di air). Kalibrasi sensor dulu."
+        print(f"\n[DITOLAK] {msg}\n")
+        raise ValueError(msg)
+
     df_valid, df_excluded, n_sensor_range = filter_valid_rows(df)
     parameters = compute_baseline(df_valid)
 

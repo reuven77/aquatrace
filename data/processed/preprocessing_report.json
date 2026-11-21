@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "aquatrace_preprocessing_report": true,
   "data_source_note": "DATA SINTETIS — Bukan pengukuran fisik nyata dari sensor Arduino. Kolom data_label (SYNTHETIC_NORMAL / SYNTHETIC_ANOMALY) hanya untuk evaluasi pengembangan, bukan fitur preprocessing.",
-  "processing_timestamp": "2026-11-14 15:21:37",
+  "processing_timestamp": "2026-11-21 14:54:24",
   "row_statistics": {
     "input_rows": 200,
     "output_rows": 200,

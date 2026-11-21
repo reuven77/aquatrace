@@ -29,6 +29,15 @@ STATIONS_GEOJSON = GIS_DIR / "stations.geojson"
 RIVER_GEOJSON = GIS_DIR / "river.geojson"
 RIVER_UPSTREAM_GEOJSON = GIS_DIR / "river_upstream_s1.geojson"
 
+BASELINE_JSON = PROCESSED_DIR / "baseline.json"
+BASELINE_VALIDATION_REPORT_JSON = PROCESSED_DIR / "baseline_validation_report.json"
+VIRTUAL_CALIBRATION_JSON = PROCESSED_DIR / "virtual_calibration.json"
+REFERENCE_BASELINE_JSON = PROCESSED_DIR / "reference_baseline_cisadane.json"
+RAW_DIR = ROOT / "data" / "raw"
+WATER_QUALITY_RAW_SHEETS_LATEST = RAW_DIR / "water_quality_raw_sheets_latest.csv"
+WATER_QUALITY_RAW_CSV = RAW_DIR / "water_quality_raw.csv"
+
+
 DUMMY_STATIONS_GEOJSON = {
     "type": "FeatureCollection",
     "features": [
@@ -390,6 +399,163 @@ def api_sync_sheet():
         })
     except Exception as exc:
         return jsonify({"status": "error", "message": str(exc)}), 500
+
+
+
+
+@app.route("/api/validation")
+def api_validation():
+    """Menyajikan status validasi data 3 layer & kalibrasi virtual untuk UI web (read-only)."""
+    try:
+        # 1. Layer Sintetis
+        synthetic_status = "ACTIVE" if BASELINE_JSON.exists() else "NOT-READY"
+        synthetic_info = {
+            "status": synthetic_status,
+            "source": "generate_sample.py + baseline.py",
+        }
+
+        # 2. Layer Referensi Paper Ramadhawati et al. (2021)
+        ref_data = _read_json(REFERENCE_BASELINE_JSON, None)
+        if ref_data is None:
+            paper_info = {
+                "status": "NOT-READY",
+                "source": "Ramadhawati et al. 2021",
+                "missing_fields": [],
+            }
+        else:
+            missing_fields = []
+            stations = ref_data.get("stations", {})
+            for st_id, st_data in stations.items():
+                short_name = st_id.split("_")[0]
+                param_checks = [
+                    ("suhu_c", st_data.get("suhu_c") or st_data.get("temperature_c")),
+                    ("turbidity_ntu", st_data.get("turbidity_ntu")),
+                    ("tds_mgl", st_data.get("tds_mgl")),
+                ]
+                for param, val in param_checks:
+                    if val is None or val == "null":
+                        missing_fields.append(f"{short_name}: {param} (perlu ekstrak)")
+
+            paper_status = "PARTIAL" if missing_fields else "COMPLETE"
+            paper_info = {
+                "status": paper_status,
+                "source": "Ramadhawati et al. 2021",
+                "missing_fields": missing_fields,
+            }
+
+        # 3. Layer Sensor Fisik (Commissioning Guard Check)
+        sensor_status = "NOT-STARTED"
+        sensor_note = "Data sensor fisik belum terdeteksi."
+        raw_target = None
+        if WATER_QUALITY_RAW_SHEETS_LATEST.exists():
+            raw_target = WATER_QUALITY_RAW_SHEETS_LATEST
+        elif WATER_QUALITY_RAW_CSV.exists():
+            raw_target = WATER_QUALITY_RAW_CSV
+
+        if raw_target is not None:
+            try:
+                df_raw = pd.read_csv(raw_target, nrows=100)
+                is_commissioning = False
+                n_rows = len(df_raw)
+                if n_rows > 0:
+                    if "temperature" in df_raw.columns:
+                        zero_temp = (df_raw["temperature"] == 0).sum() / n_rows
+                        if zero_temp > 0.5:
+                            is_commissioning = True
+                    if "turbidity" in df_raw.columns:
+                        neg_turb = (df_raw["turbidity"] < 0).sum() / n_rows
+                        if neg_turb > 0.5:
+                            is_commissioning = True
+                    if "tds" in df_raw.columns:
+                        zero_tds = (df_raw["tds"] == 0).sum() / n_rows
+                        if zero_tds > 0.5:
+                            is_commissioning = True
+
+                if is_commissioning:
+                    sensor_status = "COMMISSIONING"
+                    sensor_note = "Sensor belum di air (suhu=0, turbidity negatif, TDS=0). Kalibrasi dan celupkan sensor terlebih dahulu."
+                else:
+                    sensor_status = "ACTIVE"
+                    sensor_note = "Sensor fisik S1 aktif dan mengirimkan data valid."
+            except Exception:
+                sensor_status = "COMMISSIONING"
+                sensor_note = "Sensor belum di air (suhu=0, turbidity negatif, TDS=0). Kalibrasi dan celupkan sensor terlebih dahulu."
+
+        sensor_info = {
+            "status": sensor_status,
+            "note": sensor_note,
+        }
+
+        # 4. Virtual Calibration Info
+        calib_data = _read_json(VIRTUAL_CALIBRATION_JSON, None)
+        if calib_data is None:
+            virtual_calib_info = {
+                "status": "FALLBACK",
+                "inference_tags": [],
+                "flow_velocity_assumption": {},
+                "default_scenario": "dry_season",
+            }
+        else:
+            flow_vel = calib_data.get("flow_velocity_m_per_s", {})
+            inf_tags = []
+            if "inference_tag" in flow_vel:
+                inf_tags.append(f"INFERENCE Kecepatan: {flow_vel['inference_tag']}")
+            derived_att = calib_data.get("derived_attenuation", {})
+            if "inference_tag" in derived_att:
+                inf_tags.append(f"INFERENCE Atenuasi: {derived_att['inference_tag']}")
+            disp_win = calib_data.get("dispersion_window", {})
+            if "inference_tag" in disp_win:
+                inf_tags.append(f"INFERENCE Dispersi: {disp_win['inference_tag']}")
+            if not inf_tags:
+                inf_tags = [
+                    "INFERENCE: Kecepatan aliran dry=0.5 m/s, wet=1.5 m/s dari elevasi vertex GIS + fisika umum",
+                    "INFERENCE: Atenuasi k=0.15/km adalah asumsi fisika umum peluruhan pulsa",
+                    "INFERENCE: Jendela dispersi (1-3 sampel) adalah asumsi dispersi adveksi",
+                ]
+
+            virtual_calib_info = {
+                "status": "CALIBRATED",
+                "inference_tags": inf_tags,
+                "flow_velocity_assumption": {
+                    "dry": flow_vel.get("dry", 0.5),
+                    "wet": flow_vel.get("wet", 1.5),
+                    "unit": "m/s",
+                },
+                "default_scenario": calib_data.get("default_scenario", "dry_season"),
+            }
+
+        # 5. Tabel Perbandingan
+        rep_data = _read_json(BASELINE_VALIDATION_REPORT_JSON, None)
+        comparison_table = []
+        if rep_data and "comparison_table" in rep_data:
+            comparison_table = rep_data["comparison_table"]
+        elif ref_data and "comparison_baseline" in ref_data:
+            comparison_table = ref_data.get("comparison_baseline", {}).get("table", [])
+
+        return jsonify({
+            "layers": {
+                "synthetic": synthetic_info,
+                "paper_reference": paper_info,
+                "sensor_physical": sensor_info,
+            },
+            "virtual_calibration": virtual_calib_info,
+            "comparison_table": comparison_table,
+        })
+    except Exception as exc:
+        return jsonify({
+            "layers": {
+                "synthetic": {"status": "NOT-READY", "source": "generate_sample.py + baseline.py"},
+                "paper_reference": {"status": "NOT-READY", "source": "Ramadhawati et al. 2021", "missing_fields": []},
+                "sensor_physical": {"status": "NOT-STARTED", "note": str(exc)},
+            },
+            "virtual_calibration": {
+                "status": "FALLBACK",
+                "inference_tags": [],
+                "flow_velocity_assumption": {},
+                "default_scenario": "dry_season",
+            },
+            "comparison_table": [],
+        })
 
 
 @app.route("/health")

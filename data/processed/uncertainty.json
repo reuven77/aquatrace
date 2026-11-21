@@ -5,18 +5,17 @@
   "seed": 42,
   "interval_minutes": 10.0,
   "base_candidate_reach": "hulu S1",
-  "base_velocity_m_per_s": 2.86764705882353,
+  "base_velocity_m_per_s": 0.5210120068610634,
   "candidate_reach_frequency": {
-    "S1-S2": 0.12,
-    "hulu S1": 0.88
+    "hulu S1": 1.0
   },
   "selected_candidate_reach": "hulu S1",
-  "reach_confidence_percent": 88,
+  "reach_confidence_percent": 100,
   "velocity_statistics": {
-    "mean_m_per_s": 2.2194389927187657,
-    "std_m_per_s": 0.5868051256460483,
-    "p5_m_per_s": 1.4583333333333337,
-    "p95_m_per_s": 3.336309523809525,
+    "mean_m_per_s": 0.520883688542118,
+    "std_m_per_s": 0.02919494720985416,
+    "p5_m_per_s": 0.4808286934716084,
+    "p95_m_per_s": 0.5690206607631788,
     "valid_iterations": 100
   },
   "data_label_used": false,

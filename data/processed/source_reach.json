@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": 8,
   "module": "source_reach",
-  "generated_at": "2026-11-14T08:21:45.438767+00:00",
+  "generated_at": "2026-11-21T07:54:33.084484+00:00",
   "method": "first_anomalous_station_plus_distance_time_regression",
   "chainage_km": {
     "S1": 0.0,
@@ -44,10 +44,10 @@
       "event_id": "E001",
       "first_detected_station": "S1",
       "candidate_reach": "hulu S1",
-      "propagation_velocity_m_per_s": 2.86764705882353,
-      "velocity_r_squared": 0.8829334365325078,
+      "propagation_velocity_m_per_s": 0.5210120068610634,
+      "velocity_r_squared": 0.9995204026360928,
       "confidence_percent": 80,
-      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T19:30:00\", \"S3\": \"2026-11-01T19:40:00\", \"S4\": \"2026-11-01T19:50:00\", \"S5\": \"2026-11-01T19:50:00\"}",
+      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T19:50:00\", \"S3\": \"2026-11-01T20:40:00\", \"S4\": \"2026-11-01T21:30:00\", \"S5\": \"2026-11-01T22:30:00\"}",
       "notes": "Estimasi berdasarkan waktu deteksi pertama stasiun dalam jendela event.",
       "event_start_time": "2026-11-01T19:20:00",
       "event_end_time": "2026-11-01T21:50:00"
@@ -78,10 +78,10 @@
       "event_id": "E001",
       "first_detected_station": "S1",
       "candidate_reach": "hulu S1",
-      "propagation_velocity_m_per_s": 2.86764705882353,
-      "velocity_r_squared": 0.8829334365325078,
+      "propagation_velocity_m_per_s": 0.5210120068610634,
+      "velocity_r_squared": 0.9995204026360928,
       "confidence_percent": 80,
-      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T19:30:00\", \"S3\": \"2026-11-01T19:40:00\", \"S4\": \"2026-11-01T19:50:00\", \"S5\": \"2026-11-01T19:50:00\"}",
+      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T19:50:00\", \"S3\": \"2026-11-01T20:40:00\", \"S4\": \"2026-11-01T21:30:00\", \"S5\": \"2026-11-01T22:30:00\"}",
       "notes": "Estimasi berdasarkan waktu deteksi pertama stasiun dalam jendela event.",
       "event_start_time": "2026-11-01T19:20:00",
       "event_end_time": "2026-11-01T21:50:00"
@@ -89,10 +89,10 @@
   ],
   "station_detection_times_global": {
     "S1": "2026-11-01T19:20:00",
-    "S2": "2026-11-01T19:30:00",
-    "S3": "2026-11-01T19:40:00",
-    "S4": "2026-11-01T19:50:00",
-    "S5": "2026-11-01T19:50:00"
+    "S2": "2026-11-01T19:50:00",
+    "S3": "2026-11-01T20:40:00",
+    "S4": "2026-11-01T21:30:00",
+    "S5": "2026-11-01T22:30:00"
   },
   "data_label_used": false,
   "notes": [
