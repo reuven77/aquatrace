@@ -2,8 +2,10 @@
   "schema_version": "1.0",
   "phase": 7,
   "module": "nowcasting",
-  "generated_at": "2026-11-21T08:38:54.954704+00:00",
+  "generated_at": "2026-11-21T09:06:21.815998+00:00",
   "input_file": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\all_stations_processed.csv",
+  "nowcasting_status": "ACTIVE",
+  "valid_input_ratio": 1.0,
   "method": "local_linear_trend_nowcasting",
   "window_size": 6,
   "horizons_minutes": [
@@ -3501,6 +3503,7 @@
     "TDS dan turbidity di-clamp agar tidak negatif.",
     "data_label tidak dipakai sebagai input.",
     "Level dampak bersifat provisional dan perlu disesuaikan kalibrasi sensor nyata.",
-    "Acuan suhu = median per jam dari baseline (fallback: median global) agar siklus harian normal tidak memicu level dampak."
+    "Acuan suhu = median per jam dari baseline (fallback: median global) agar siklus harian normal tidak memicu level dampak.",
+    "Level dampak memakai ambang NILAI ABSOLUT (keparahan domain), valid hanya setelah kalibrasi sensor; selama commissioning nowcasting dilewati agar tidak menampilkan artefak sebagai peringatan."
   ]
 }

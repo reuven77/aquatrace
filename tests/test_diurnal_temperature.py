@@ -61,7 +61,7 @@ class TestNowcastingDiurnalReference(unittest.TestCase):
             "tds": [180.0] * n, "turbidity": [8.0] * n, "temperature": [29.0] * n,
             "overall_status": "NORMAL", "anomaly_final_flag": False,
         })
-        return nc.generate_forecasts(df, baseline)
+        return nc.generate_forecasts(df, baseline)[0]
 
     def test_normal_afternoon_warmth_not_flagged_when_diurnal_known(self):
         base_global = {"parameters": {
@@ -85,7 +85,7 @@ class TestNowcastingDiurnalReference(unittest.TestCase):
             "timestamp": pd.date_range("2026-11-01 14:00", periods=n, freq="10min"),
             "station_id": "S1", "tds": [180.0] * n, "turbidity": [8.0] * n,
             "temperature": [31.0] * n, "overall_status": "NORMAL", "anomaly_final_flag": False})
-        res = nc.generate_forecasts(df, base)
+        res, *_ = nc.generate_forecasts(df, base)
         self.assertIn("tinggi", set(res["impact_level"]))
 
 

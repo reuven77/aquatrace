@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": 5,
   "module": "event_segmentation",
-  "generated_at": "2026-11-21T08:38:54.784528+00:00",
+  "generated_at": "2026-11-21T09:00:46.616199+00:00",
   "input_file": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\anomaly_detected.csv",
   "gap_tolerance_samples": 1,
   "severity_thresholds": {

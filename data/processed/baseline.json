@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": "Phase 3 -- Statistical Baseline",
   "method": "Median + Median Absolute Deviation (MAD)",
-  "computed_at": "2026-11-21 15:38:54",
+  "computed_at": "2026-11-21 16:00:46",
   "data_source": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\water_quality_processed.csv",
   "exclusion_policy": {
     "excluded_flags": [

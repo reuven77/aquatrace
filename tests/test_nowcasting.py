@@ -56,7 +56,7 @@ class TestLinearTrendDirection(unittest.TestCase):
         df = make_df([180.0, 190.0, 200.0, 210.0, 220.0, 230.0])
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
         last_row = forecast.iloc[-1]
 
         self.assertGreater(last_row["predicted_tds"], 230.0)
@@ -65,7 +65,7 @@ class TestLinearTrendDirection(unittest.TestCase):
         df = make_df([230.0, 220.0, 210.0, 200.0, 190.0, 180.0])
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
         last_row = forecast.iloc[-1]
 
         self.assertLess(last_row["predicted_tds"], 180.0)
@@ -74,7 +74,7 @@ class TestLinearTrendDirection(unittest.TestCase):
         df = make_df([180.0, 180.0, 180.0, 180.0, 180.0, 180.0])
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
         last_row = forecast.iloc[-1]
 
         self.assertAlmostEqual(last_row["predicted_tds"], 180.0, places=3)
@@ -85,7 +85,7 @@ class TestClamping(unittest.TestCase):
         df = make_df([100.0, 50.0, 0.0, -50.0, -100.0, -150.0])
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10, 20])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10, 20])
 
         self.assertTrue((forecast["predicted_tds"] >= 0.0).all())
         self.assertTrue((forecast["predicted_turbidity"] >= 0.0).all())
@@ -96,35 +96,35 @@ class TestImpactLevel(unittest.TestCase):
         df = make_df([350.0] * 6)
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
         self.assertEqual(forecast.iloc[-1]["impact_level"], "sedang")
 
     def test_tds_tinggi(self):
         df = make_df([600.0] * 6)
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
         self.assertEqual(forecast.iloc[-1]["impact_level"], "tinggi")
 
     def test_turbidity_tinggi(self):
         df = make_df([180.0] * 6, turbidity_values=[60.0] * 6)
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
         self.assertEqual(forecast.iloc[-1]["impact_level"], "tinggi")
 
     def test_temperature_delta_sedang(self):
         df = make_df([180.0] * 6, temperature_values=[28.5] * 6)
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
         self.assertEqual(forecast.iloc[-1]["impact_level"], "sedang")
 
     def test_all_low(self):
         df = make_df([180.0] * 6, turbidity_values=[8.0] * 6, temperature_values=[27.0] * 6)
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
         self.assertEqual(forecast.iloc[-1]["impact_level"], "rendah")
         self.assertIsNone(forecast.iloc[-1]["dominant_risk_parameter"])
 
@@ -135,11 +135,11 @@ class TestNoDataLeakage(unittest.TestCase):
         df = make_df(tds)
         baseline = make_baseline()
 
-        full_forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        full_forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
 
         cut_idx = 5
         truncated = df.iloc[: cut_idx + 1].reset_index(drop=True)
-        trunc_forecast = nc.generate_forecasts(truncated, baseline, horizons_minutes=[10])
+        trunc_forecast, *_ = nc.generate_forecasts(truncated, baseline, horizons_minutes=[10])
 
         target_time = df.loc[cut_idx, "timestamp"]
 
@@ -166,8 +166,8 @@ class TestDataLabelNotUsed(unittest.TestCase):
 
         baseline = make_baseline()
 
-        f1 = nc.generate_forecasts(df_normal, baseline, horizons_minutes=[10])
-        f2 = nc.generate_forecasts(df_anomaly_label, baseline, horizons_minutes=[10])
+        f1, *_ = nc.generate_forecasts(df_normal, baseline, horizons_minutes=[10])
+        f2, *_ = nc.generate_forecasts(df_anomaly_label, baseline, horizons_minutes=[10])
 
         pd.testing.assert_frame_equal(f1, f2)
 
@@ -184,7 +184,7 @@ class TestMultipleStations(unittest.TestCase):
         df = pd.concat(frames, ignore_index=True)
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10, 20])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10, 20])
         stations = set(forecast["station_id"].unique())
 
         self.assertEqual(stations, {"S1", "S2", "S3", "S4", "S5"})
@@ -196,7 +196,7 @@ class TestShortHistory(unittest.TestCase):
         df = make_df([180.0, 190.0])
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
 
         self.assertFalse(forecast.empty)
         self.assertEqual(forecast.iloc[-1]["confidence_note"], "LOW_HISTORY")
@@ -207,7 +207,7 @@ class TestOutputReport(unittest.TestCase):
         df = make_df([180.0] * 6)
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10, 20])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10, 20])
         report = nc.build_forecast_report(forecast, baseline)
 
         self.assertIn("forecasts", report)
@@ -220,7 +220,7 @@ class TestOutputReport(unittest.TestCase):
         df = make_df([180.0] * 6)
         baseline = make_baseline()
 
-        forecast = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
+        forecast, *_ = nc.generate_forecasts(df, baseline, horizons_minutes=[10])
         report = nc.build_forecast_report(forecast, baseline)
         sanitized = nc._sanitize(report)
 
