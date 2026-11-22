@@ -155,11 +155,11 @@ def _load_stitched_extended():
     # S1 = titik pertama river.geojson
     s1_lon, s1_lat = river_pts[0]
 
-    # Cari S1 di stitched
+    # Cari S1 di stitched (toleransi 150 m karena jarak antar-vertex stitched Cisadane mencapai ~145 m)
     s1_idx, s1_dist = _find_nearest_vertex(full_pts, s1_lon, s1_lat)
-    if s1_dist > 0.05:  # > 50 m berarti file stitched mungkin salah
+    if s1_dist > 0.15:  # > 150 m berarti file stitched mungkin salah
         warnings.warn(
-            f"S1 ({s1_lat}, {s1_lon}) berjarak {s1_dist:.0f} m dari vertex terdekat stitched. "
+            f"S1 ({s1_lat}, {s1_lon}) berjarak {s1_dist * 1000:.0f} m dari vertex terdekat stitched. "
             f"Fallback ke river.geojson saja."
         )
         _CACHE[cache_key] = (None, None)

@@ -6,12 +6,300 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          106.6287991,
+          -6.1752602
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.0,
+        "elevation_m": 5.817,
+        "lon": 106.6287991,
+        "lat": -6.1752602
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6287844,
+          -6.1748424
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.0465,
+        "elevation_m": 5.734,
+        "lon": 106.6287844,
+        "lat": -6.1748424
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6283264,
+          -6.1717794
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.3908,
+        "elevation_m": 6.02,
+        "lon": 106.6283264,
+        "lat": -6.1717794
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6282007,
+          -6.1708102
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.4995,
+        "elevation_m": 6.336,
+        "lon": 106.6282007,
+        "lat": -6.1708102
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6281866,
+          -6.17004
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.5851,
+        "elevation_m": 6.542,
+        "lon": 106.6281866,
+        "lat": -6.17004
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6281955,
+          -6.1696168
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.6322,
+        "elevation_m": 6.599,
+        "lon": 106.6281955,
+        "lat": -6.1696168
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6283341,
+          -6.1692977
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.6709,
+        "elevation_m": 6.648,
+        "lon": 106.6283341,
+        "lat": -6.1692977
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6286004,
+          -6.1690481
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.7113,
+        "elevation_m": 6.664,
+        "lon": 106.6286004,
+        "lat": -6.1690481
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6288574,
+          -6.1688469
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.7475,
+        "elevation_m": 6.803,
+        "lon": 106.6288574,
+        "lat": -6.1688469
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6292514,
+          -6.1686656
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.7955,
+        "elevation_m": 6.474,
+        "lon": 106.6292514,
+        "lat": -6.1686656
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6298333,
+          -6.1686274
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.8599,
+        "elevation_m": 6.125,
+        "lon": 106.6298333,
+        "lat": -6.1686274
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6305434,
+          -6.1687456
+        ]
+      },
+      "properties": {
+        "chainage_km": 0.9395,
+        "elevation_m": 5.799,
+        "lon": 106.6305434,
+        "lat": -6.1687456
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6312041,
+          -6.1688096
+        ]
+      },
+      "properties": {
+        "chainage_km": 1.0129,
+        "elevation_m": 6.32,
+        "lon": 106.6312041,
+        "lat": -6.1688096
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6317778,
+          -6.1688109
+        ]
+      },
+      "properties": {
+        "chainage_km": 1.0763,
+        "elevation_m": 6.848,
+        "lon": 106.6317778,
+        "lat": -6.1688109
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6322446,
+          -6.1687834
+        ]
+      },
+      "properties": {
+        "chainage_km": 1.128,
+        "elevation_m": 7.117,
+        "lon": 106.6322446,
+        "lat": -6.1687834
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6325805,
+          -6.1687045
+        ]
+      },
+      "properties": {
+        "chainage_km": 1.1662,
+        "elevation_m": 6.906,
+        "lon": 106.6325805,
+        "lat": -6.1687045
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6336261,
+          -6.1682523
+        ]
+      },
+      "properties": {
+        "chainage_km": 1.2923,
+        "elevation_m": 6.46,
+        "lon": 106.6336261,
+        "lat": -6.1682523
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.633768,
+          -6.1681114
+        ]
+      },
+      "properties": {
+        "chainage_km": 1.3144,
+        "elevation_m": 6.691,
+        "lon": 106.633768,
+        "lat": -6.1681114
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           106.6338562,
           -6.1679085
         ]
       },
       "properties": {
-        "chainage_km": 0.0,
+        "chainage_km": 1.339,
         "elevation_m": 6.757,
         "lon": 106.6338562,
         "lat": -6.1679085
@@ -27,7 +315,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 0.0221,
+        "chainage_km": 1.3611,
         "elevation_m": 6.845,
         "lon": 106.6338327,
         "lat": -6.1677109
@@ -43,7 +331,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 0.067,
+        "chainage_km": 1.406,
         "elevation_m": 6.448,
         "lon": 106.6336787,
         "lat": -6.1673372
@@ -59,7 +347,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 0.1134,
+        "chainage_km": 1.4524,
         "elevation_m": 6.624,
         "lon": 106.6335667,
         "lat": -6.1669351
@@ -75,7 +363,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 0.1387,
+        "chainage_km": 1.4777,
         "elevation_m": 6.798,
         "lon": 106.6334491,
         "lat": -6.1667403
@@ -91,7 +379,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 0.6584,
+        "chainage_km": 1.9974,
         "elevation_m": 3.911,
         "lon": 106.630614,
         "lat": -6.1630121
@@ -107,7 +395,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 0.747,
+        "chainage_km": 2.086,
         "elevation_m": 4.029,
         "lon": 106.6301084,
         "lat": -6.162394
@@ -123,7 +411,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 0.8036,
+        "chainage_km": 2.1426,
         "elevation_m": 4.058,
         "lon": 106.6298002,
         "lat": -6.1619879
@@ -139,7 +427,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 0.9151,
+        "chainage_km": 2.2541,
         "elevation_m": 3.163,
         "lon": 106.6291301,
         "lat": -6.1612375
@@ -155,7 +443,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 1.0629,
+        "chainage_km": 2.4019,
         "elevation_m": 3.428,
         "lon": 106.6282309,
         "lat": -6.1602541
@@ -171,7 +459,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 1.105,
+        "chainage_km": 2.444,
         "elevation_m": 3.541,
         "lon": 106.6280115,
         "lat": -6.1599449
@@ -187,7 +475,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 1.1215,
+        "chainage_km": 2.4605,
         "elevation_m": 3.608,
         "lon": 106.627931,
         "lat": -6.1598195
@@ -203,7 +491,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 1.2167,
+        "chainage_km": 2.5557,
         "elevation_m": 3.771,
         "lon": 106.6275117,
         "lat": -6.1590723
@@ -219,7 +507,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 1.8129,
+        "chainage_km": 3.1519,
         "elevation_m": 1.007,
         "lon": 106.6242662,
         "lat": -6.1547897
@@ -235,7 +523,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 1.9063,
+        "chainage_km": 3.2453,
         "elevation_m": 1.331,
         "lon": 106.6236644,
         "lat": -6.1542004
@@ -251,7 +539,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 1.9358,
+        "chainage_km": 3.2748,
         "elevation_m": 0.974,
         "lon": 106.6234425,
         "lat": -6.1540535
@@ -267,7 +555,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 1.9645,
+        "chainage_km": 3.3035,
         "elevation_m": 0.827,
         "lon": 106.6231862,
         "lat": -6.15401
@@ -283,7 +571,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 1.9995,
+        "chainage_km": 3.3385,
         "elevation_m": 0.411,
         "lon": 106.6228695,
         "lat": -6.1540154
@@ -299,7 +587,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 2.1009,
+        "chainage_km": 3.4399,
         "elevation_m": -0.68,
         "lon": 106.6220318,
         "lat": -6.1543857
@@ -315,7 +603,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 2.3077,
+        "chainage_km": 3.6467,
         "elevation_m": -0.547,
         "lon": 106.620657,
         "lat": -6.1556473
@@ -331,7 +619,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 2.3703,
+        "chainage_km": 3.7093,
         "elevation_m": -0.503,
         "lon": 106.6203171,
         "lat": -6.1560974
@@ -347,7 +635,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 2.3991,
+        "chainage_km": 3.7381,
         "elevation_m": -0.26,
         "lon": 106.6202206,
         "lat": -6.1563377
@@ -363,7 +651,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 2.564,
+        "chainage_km": 3.9031,
         "elevation_m": 0.01,
         "lon": 106.6196014,
         "lat": -6.1576875
@@ -379,7 +667,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 2.831,
+        "chainage_km": 4.17,
         "elevation_m": -0.918,
         "lon": 106.6174842,
         "lat": -6.1588415
@@ -395,7 +683,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 2.8917,
+        "chainage_km": 4.2307,
         "elevation_m": -0.332,
         "lon": 106.6169402,
         "lat": -6.1589146
@@ -411,7 +699,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 2.9559,
+        "chainage_km": 4.2949,
         "elevation_m": -1.009,
         "lon": 106.6163863,
         "lat": -6.1587394
@@ -427,7 +715,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.0173,
+        "chainage_km": 4.3563,
         "elevation_m": -0.833,
         "lon": 106.6159107,
         "lat": -6.1584555
@@ -443,7 +731,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.2547,
+        "chainage_km": 4.5937,
         "elevation_m": 0.236,
         "lon": 106.6143361,
         "lat": -6.1570031
@@ -459,7 +747,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.3447,
+        "chainage_km": 4.6838,
         "elevation_m": 0.373,
         "lon": 106.6138082,
         "lat": -6.1563865
@@ -475,7 +763,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.4355,
+        "chainage_km": 4.7745,
         "elevation_m": -0.187,
         "lon": 106.6133255,
         "lat": -6.155726
@@ -491,7 +779,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.4681,
+        "chainage_km": 4.8071,
         "elevation_m": -0.24,
         "lon": 106.61321,
         "lat": -6.1554569
@@ -507,7 +795,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.5069,
+        "chainage_km": 4.8459,
         "elevation_m": -0.028,
         "lon": 106.6132383,
         "lat": -6.155109
@@ -523,7 +811,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.5775,
+        "chainage_km": 4.9165,
         "elevation_m": 0.678,
         "lon": 106.6131374,
         "lat": -6.1544818
@@ -539,7 +827,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.6247,
+        "chainage_km": 4.9637,
         "elevation_m": 1.137,
         "lon": 106.6130048,
         "lat": -6.1540781
@@ -555,7 +843,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.6892,
+        "chainage_km": 5.0282,
         "elevation_m": 0.301,
         "lon": 106.6128452,
         "lat": -6.1535206
@@ -571,7 +859,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.7168,
+        "chainage_km": 5.0558,
         "elevation_m": 0.409,
         "lon": 106.6127527,
         "lat": -6.1532898
@@ -587,7 +875,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.7541,
+        "chainage_km": 5.0931,
         "elevation_m": 0.555,
         "lon": 106.6125666,
         "lat": -6.1530101
@@ -603,7 +891,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.7938,
+        "chainage_km": 5.1328,
         "elevation_m": 0.635,
         "lon": 106.612381,
         "lat": -6.1527048
@@ -619,7 +907,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 3.9157,
+        "chainage_km": 5.2547,
         "elevation_m": 2.038,
         "lon": 106.6122707,
         "lat": -6.1516133
@@ -635,7 +923,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 4.0315,
+        "chainage_km": 5.3705,
         "elevation_m": -0.437,
         "lon": 106.6123289,
         "lat": -6.150574
@@ -651,7 +939,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 4.1002,
+        "chainage_km": 5.4392,
         "elevation_m": -1.496,
         "lon": 106.6124541,
         "lat": -6.1499684
@@ -667,7 +955,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 4.1398,
+        "chainage_km": 5.4788,
         "elevation_m": -1.849,
         "lon": 106.6125683,
         "lat": -6.1496309
@@ -683,7 +971,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 4.2435,
+        "chainage_km": 5.5825,
         "elevation_m": -1.48,
         "lon": 106.6130086,
         "lat": -6.1488076
@@ -699,7 +987,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 4.33,
+        "chainage_km": 5.669,
         "elevation_m": -0.145,
         "lon": 106.6133337,
         "lat": -6.1481005
@@ -715,7 +1003,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 4.3757,
+        "chainage_km": 5.7147,
         "elevation_m": 0.594,
         "lon": 106.6134323,
         "lat": -6.1477008
@@ -731,7 +1019,7 @@
         ]
       },
       "properties": {
-        "chainage_km": 4.5669,
+        "chainage_km": 5.9059,
         "elevation_m": -0.464,
         "lon": 106.6134515,
         "lat": -6.1459814
@@ -742,335 +1030,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          106.6139804,
-          -6.1443831
-        ]
-      },
-      "properties": {
-        "chainage_km": 4.754,
-        "elevation_m": -0.436,
-        "lon": 106.6139804,
-        "lat": -6.1443831
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6142063,
-          -6.1439567
-        ]
-      },
-      "properties": {
-        "chainage_km": 4.8076,
-        "elevation_m": -0.016,
-        "lon": 106.6142063,
-        "lat": -6.1439567
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6146471,
-          -6.1433908
-        ]
-      },
-      "properties": {
-        "chainage_km": 4.8872,
-        "elevation_m": 0.37,
-        "lon": 106.6146471,
-        "lat": -6.1433908
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6149455,
-          -6.1429121
-        ]
-      },
-      "properties": {
-        "chainage_km": 4.9498,
-        "elevation_m": -0.122,
-        "lon": 106.6149455,
-        "lat": -6.1429121
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6150946,
-          -6.1424955
-        ]
-      },
-      "properties": {
-        "chainage_km": 4.999,
-        "elevation_m": -1.348,
-        "lon": 106.6150946,
-        "lat": -6.1424955
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6155807,
-          -6.1417047
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.102,
-        "elevation_m": -0.759,
-        "lon": 106.6155807,
-        "lat": -6.1417047
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6158455,
-          -6.1411119
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.1742,
-        "elevation_m": 0.412,
-        "lon": 106.6158455,
-        "lat": -6.1411119
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.615844,
-          -6.1407049
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.2194,
-        "elevation_m": 1.139,
-        "lon": 106.615844,
-        "lat": -6.1407049
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6156074,
-          -6.1402203
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.2793,
-        "elevation_m": 1.855,
-        "lon": 106.6156074,
-        "lat": -6.1402203
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6152296,
-          -6.139722
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.3487,
-        "elevation_m": 2.919,
-        "lon": 106.6152296,
-        "lat": -6.139722
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6148283,
-          -6.1394139
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.4048,
-        "elevation_m": 2.992,
-        "lon": 106.6148283,
-        "lat": -6.1394139
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6141805,
-          -6.139372
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.4765,
-        "elevation_m": 1.961,
-        "lon": 106.6141805,
-        "lat": -6.139372
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6138784,
-          -6.1392965
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.511,
-        "elevation_m": 1.787,
-        "lon": 106.6138784,
-        "lat": -6.1392965
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6135463,
-          -6.1390886
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.5544,
-        "elevation_m": 1.151,
-        "lon": 106.6135463,
-        "lat": -6.1390886
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6132551,
-          -6.138856
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.5957,
-        "elevation_m": 0.023,
-        "lon": 106.6132551,
-        "lat": -6.138856
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6128426,
-          -6.1383339
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.6695,
-        "elevation_m": -0.883,
-        "lon": 106.6128426,
-        "lat": -6.1383339
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6123114,
-          -6.1378171
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.7517,
-        "elevation_m": -1.127,
-        "lon": 106.6123114,
-        "lat": -6.1378171
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6115608,
-          -6.1371792
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.8608,
-        "elevation_m": -1.036,
-        "lon": 106.6115608,
-        "lat": -6.1371792
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6110582,
-          -6.1365061
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.954,
-        "elevation_m": -0.87,
-        "lon": 106.6110582,
-        "lat": -6.1365061
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6108996,
-          -6.1361369
-        ]
-      },
-      "properties": {
-        "chainage_km": 5.9987,
-        "elevation_m": -0.884,
-        "lon": 106.6108996,
-        "lat": -6.1361369
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          106.6108975,
-          -6.1361252
+          106.6137174,
+          -6.1451778
         ]
       },
       "properties": {
         "chainage_km": 6.0,
-        "elevation_m": -0.881,
-        "lon": 106.6108975,
-        "lat": -6.1361252
+        "elevation_m": -0.45,
+        "lon": 106.6137174,
+        "lat": -6.1451778
       }
     }
   ]

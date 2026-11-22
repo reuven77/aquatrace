@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "module": "evaluation",
-  "generated_at": "2026-11-21T08:38:10.453969+00:00",
+  "generated_at": "2026-11-22T03:46:08.123820+00:00",
   "evaluation_type": "synthetic_scenarios_known_truth (BUKAN validasi sungai nyata)",
   "n_scenarios": 200,
   "seed": 42,

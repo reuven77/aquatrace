@@ -2,7 +2,7 @@
 AQUATRACE - src/regenerate_gis_origin.py
 =========================================
 Regenerasi layer GIS berbasis origin baru proyeksi GPS sensor S1 ke alur sungai nyata.
-- S1 physical sensor GPS: lat=-6.17077, lon=106.64607 diproyeksikan ke centerline gis/river_full_stitched.geojson -> O.
+- S1 physical sensor GPS: lat=-6.175244, lon=106.629263 (Jembatan Berendeng) diproyeksikan ke centerline gis/river_full_stitched.geojson -> O.
 - Segmen studi gis/river.geojson dipotong dari O (c_rel = 0.0) s.d. c_rel = +6.0 km.
 - Layer hulu gis/river_upstream_s1.geojson dipotong dari c_rel = -5.0 s.d. c_rel = 0.0 km.
 - Profil elevasi gis/river_elevation.geojson diregenerasi sepanjang potongan baru (0..6 km).
@@ -27,8 +27,8 @@ OUT_UPSTREAM = GIS_DIR / "river_upstream_s1.geojson"
 OUT_ELEVATION = GIS_DIR / "river_elevation.geojson"
 OUT_STATIONS = GIS_DIR / "stations.geojson"
 
-S1_SENSOR_GPS_LAT = -6.17077
-S1_SENSOR_GPS_LON = 106.64607
+S1_SENSOR_GPS_LAT = -6.175244
+S1_SENSOR_GPS_LON = 106.629263
 
 DESIRED_CHAINAGES = [0.0, 1.5, 3.0, 4.5, 6.0]
 COORD_DECIMALS = 7

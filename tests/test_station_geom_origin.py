@@ -1,11 +1,11 @@
 """
 Unit test untuk geometri dan origin stasiun S1-S5 (tests/test_station_geom_origin.py).
 Memverifikasi:
-(a) geometry S1 == proyeksi (-6.17077, 106.64607) ke stitched dalam <= 30 m;
+(a) geometry S1 == proyeksi (-6.175244, 106.629263) ke stitched dalam <= 30 m;
 (b) chainage S1-S5 == [0, 1.5, 3, 4.5, 6];
 (c) tiap geometry S1-S5 <= 30 m dari stitched;
 (d) S2-S5 station_gps_lat/lon == null;
-(e) S1 station_gps == -6.17077/106.64607.
+(e) S1 station_gps == -6.175244/106.629263.
 """
 
 from __future__ import annotations
@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 STATIONS_PATH = ROOT / "gis" / "stations.geojson"
 RIVER_FULL_PATH = ROOT / "gis" / "river_full_stitched.geojson"
 
-S1_SENSOR_GPS_LAT = -6.17077
-S1_SENSOR_GPS_LON = 106.64607
+S1_SENSOR_GPS_LAT = -6.175244
+S1_SENSOR_GPS_LON = 106.629263
 
 
 def _haversine_km(lon1, lat1, lon2, lat2):

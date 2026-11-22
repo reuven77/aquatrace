@@ -1,1 +1,2 @@
 event_id,station_id,start_time,end_time,duration_minutes,n_samples,peak_tds,peak_turbidity,peak_temperature,max_abs_z,dominant_parameter,severity,related_quality_flags_summary
+E001,S1,2026-11-01 19:20:00,2026-11-01 21:50:00,150.0,16,687.32,109.53,29.14,41.90616615384616,turbidity,tinggi,VALID

@@ -65,8 +65,8 @@ class TestRiverGeomStitched(unittest.TestCase):
 
     def test_chainage_minus_1_and_minus_2_within_30m(self):
         """(a) Chainage -1 dan -2 berada <= 30 m dari polyline stitched."""
-        ref_minus_1 = (-6.17224, 106.62840)
-        ref_minus_2 = (-6.18064, 106.62909)
+        ref_minus_1 = (-6.18332, 106.63025)
+        ref_minus_2 = (-6.18961, 106.63399)
 
         lat_1, lon_1 = rg.chainage_to_latlon(-1.0)
         lat_2, lon_2 = rg.chainage_to_latlon(-2.0)
