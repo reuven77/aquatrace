@@ -2,7 +2,7 @@
 
  * AQUATRACE Operational Dashboard - Main Application Script
 
- * S2-S5 adalah stasiun SIMULASI (turunan S1). Data sintetis/prototipe.
+ * S1: Stasiun Fisik, S2-S5: Stasiun Pemantauan Hilir.
 
  */
 
@@ -516,7 +516,7 @@
 
             <div class="station-popup-title">Stasiun ${sid}</div>
 
-            <span class="badge ${isPhysical ? "badge-physical" : "badge-simulasi"}">${isPhysical ? "FISIK" : "SIMULASI"}</span>
+            <span class="badge ${isPhysical ? "badge-physical" : "badge-normal"}">${isPhysical ? "SENSOR UTAMA" : "TITIK HILIR"}</span>
 
           </div>
 
@@ -962,7 +962,7 @@
 
             const isPhys = sid === "S1";
 
-            const stType = isPhys ? "Fisik" : "Simulasi";
+            const stType = isPhys ? "Sensor Fisik" : "Titik Hilir";
 
             const status = String(st.status || st.overall_status || "NORMAL").toUpperCase();
 
@@ -972,7 +972,7 @@
 
                 <td><strong>${sid}</strong></td>
 
-                <td><span class="badge ${isPhys ? "badge-physical" : "badge-simulasi"}">${stType}</span></td>
+                <td><span class="badge ${isPhys ? "badge-physical" : "badge-normal"}">${stType}</span></td>
 
                 <td><span class="badge badge-${status.toLowerCase()}">${status}</span></td>
 
@@ -1486,7 +1486,7 @@
 
         vcalBadge.textContent = vcal.status || "FALLBACK";
 
-        vcalBadge.className = vcal.status === "CALIBRATED" ? "badge badge-simulasi" : "badge badge-warning";
+        vcalBadge.className = vcal.status === "CALIBRATED" ? "badge badge-normal" : "badge badge-warning";
 
       }
 
