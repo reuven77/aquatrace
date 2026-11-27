@@ -41,6 +41,9 @@ output/*.html
 # Data mentah yang besar (opsional, uncomment jika perlu)
 # data/raw/*.csv
 
+# Snapshot CSV hasil auto-ingest berkala (tetap simpan *_latest.csv)
+data/raw/water_quality_raw_sheets_20*.csv
+
 # File konfigurasi lokal yang sensitif
 .env
 secrets.py

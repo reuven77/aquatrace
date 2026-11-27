@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": 8,
   "module": "source_reach",
-  "generated_at": "2026-11-22T03:45:38.878548+00:00",
+  "generated_at": "2026-11-24T13:24:54.247998+00:00",
   "method": "first_anomalous_station_plus_distance_time_regression",
   "chainage_km": {
     "S1": 0.0,
@@ -22,77 +22,49 @@
   "latest_status": {
     "record_type": "latest",
     "event_id": "",
-    "first_detected_station": "",
-    "candidate_reach": "tidak ada anomali",
-    "propagation_velocity_m_per_s": null,
-    "velocity_r_squared": null,
-    "confidence_percent": 0,
-    "station_detection_times": "{}",
-    "notes": "Tidak ada stasiun berstatus ANOMALI pada timestamp terakhir.",
-    "latest_timestamp": "2026-11-02T15:10:00",
+    "first_detected_station": "S2",
+    "candidate_reach": "S1-S2",
+    "propagation_velocity_m_per_s": -1.2500000000000013,
+    "velocity_r_squared": 0.3999999999999999,
+    "confidence_percent": 70,
+    "station_detection_times": "{\"S2\": \"2026-08-22T11:40:00\", \"S3\": \"2026-08-22T11:20:00\", \"S4\": \"2026-08-22T11:00:00\", \"S5\": \"2026-08-22T11:20:00\"}",
+    "notes": "Estimasi berdasarkan status terkini dan waktu deteksi anomali global.",
+    "latest_timestamp": "2030-11-22T11:30:00",
     "station_statuses": {
       "S1": "NORMAL",
-      "S2": "NORMAL",
-      "S3": "NORMAL",
-      "S4": "NORMAL",
-      "S5": "NORMAL"
+      "S2": "ANOMALI",
+      "S3": "WARNING",
+      "S4": "ANOMALI",
+      "S5": "WARNING"
     }
   },
-  "events": [
-    {
-      "record_type": "event",
-      "event_id": "E001",
-      "first_detected_station": "S1",
-      "candidate_reach": "hulu S1",
-      "propagation_velocity_m_per_s": 0.5199306759098785,
-      "velocity_r_squared": 0.9982668977469671,
-      "confidence_percent": 80,
-      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T20:10:00\", \"S3\": \"2026-11-01T21:00:00\", \"S4\": \"2026-11-01T21:50:00\", \"S5\": \"2026-11-01T22:30:00\"}",
-      "notes": "Estimasi berdasarkan waktu deteksi pertama stasiun dalam jendela event.",
-      "event_start_time": "2026-11-01T19:20:00",
-      "event_end_time": "2026-11-01T21:50:00"
-    }
-  ],
+  "events": [],
   "records": [
     {
       "record_type": "latest",
       "event_id": "",
-      "first_detected_station": "",
-      "candidate_reach": "tidak ada anomali",
-      "propagation_velocity_m_per_s": null,
-      "velocity_r_squared": null,
-      "confidence_percent": 0,
-      "station_detection_times": "{}",
-      "notes": "Tidak ada stasiun berstatus ANOMALI pada timestamp terakhir.",
-      "latest_timestamp": "2026-11-02T15:10:00",
+      "first_detected_station": "S2",
+      "candidate_reach": "S1-S2",
+      "propagation_velocity_m_per_s": -1.2500000000000013,
+      "velocity_r_squared": 0.3999999999999999,
+      "confidence_percent": 70,
+      "station_detection_times": "{\"S2\": \"2026-08-22T11:40:00\", \"S3\": \"2026-08-22T11:20:00\", \"S4\": \"2026-08-22T11:00:00\", \"S5\": \"2026-08-22T11:20:00\"}",
+      "notes": "Estimasi berdasarkan status terkini dan waktu deteksi anomali global.",
+      "latest_timestamp": "2030-11-22T11:30:00",
       "station_statuses": {
         "S1": "NORMAL",
-        "S2": "NORMAL",
-        "S3": "NORMAL",
-        "S4": "NORMAL",
-        "S5": "NORMAL"
+        "S2": "ANOMALI",
+        "S3": "WARNING",
+        "S4": "ANOMALI",
+        "S5": "WARNING"
       }
-    },
-    {
-      "record_type": "event",
-      "event_id": "E001",
-      "first_detected_station": "S1",
-      "candidate_reach": "hulu S1",
-      "propagation_velocity_m_per_s": 0.5199306759098785,
-      "velocity_r_squared": 0.9982668977469671,
-      "confidence_percent": 80,
-      "station_detection_times": "{\"S1\": \"2026-11-01T19:20:00\", \"S2\": \"2026-11-01T20:10:00\", \"S3\": \"2026-11-01T21:00:00\", \"S4\": \"2026-11-01T21:50:00\", \"S5\": \"2026-11-01T22:30:00\"}",
-      "notes": "Estimasi berdasarkan waktu deteksi pertama stasiun dalam jendela event.",
-      "event_start_time": "2026-11-01T19:20:00",
-      "event_end_time": "2026-11-01T21:50:00"
     }
   ],
   "station_detection_times_global": {
-    "S1": "2026-11-01T19:20:00",
-    "S2": "2026-11-01T20:10:00",
-    "S3": "2026-11-01T21:00:00",
-    "S4": "2026-11-01T21:50:00",
-    "S5": "2026-11-01T22:30:00"
+    "S2": "2026-08-22T11:40:00",
+    "S3": "2026-08-22T11:20:00",
+    "S4": "2026-08-22T11:00:00",
+    "S5": "2026-08-22T11:20:00"
   },
   "data_label_used": false,
   "notes": [

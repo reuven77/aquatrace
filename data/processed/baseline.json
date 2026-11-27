@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": "Phase 3 -- Statistical Baseline",
   "method": "Median + Median Absolute Deviation (MAD)",
-  "computed_at": "2026-11-22 10:45:31",
+  "computed_at": "2026-11-24 20:24:53",
   "data_source": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\water_quality_processed.csv",
   "exclusion_policy": {
     "excluded_flags": [
@@ -17,59 +17,37 @@
     "data_label_note": "Kolom data_label tidak digunakan sebagai input. Baseline dihitung murni dari nilai sensor dan quality_flags."
   },
   "row_statistics": {
-    "n_rows_total": 200,
-    "n_rows_used": 200,
+    "n_rows_total": 17,
+    "n_rows_used": 17,
     "n_rows_excluded": 0,
-    "n_rows_sensor_range_included": 0
+    "n_rows_sensor_range_included": 17
   },
   "parameters": {
     "tds": {
-      "n_rows_used": 200,
-      "median": 182.735,
-      "mad": 12.115,
+      "n_rows_used": 17,
+      "median": 68.0,
+      "mad": 9.3,
       "mad_non_negative": true,
       "mad_fallback_used": false
     },
     "turbidity": {
-      "n_rows_used": 200,
-      "median": 8.57,
-      "mad": 1.625,
+      "n_rows_used": 17,
+      "median": 3000.0,
+      "mad": 766.994714,
       "mad_non_negative": true,
-      "mad_fallback_used": false
+      "mad_fallback_used": true,
+      "mad_fallback_description": "MAD=0; fallback = std(517.330847) * 1.4826 = 766.994714"
     },
     "temperature": {
-      "n_rows_used": 200,
-      "median": 27.7,
-      "mad": 1.01,
+      "n_rows_used": 17,
+      "median": 27.97,
+      "mad": 0.03,
       "mad_non_negative": true,
       "mad_fallback_used": false
     }
   },
   "diurnal_temperature_median": {
-    "0": 25.855,
-    "1": 25.79,
-    "2": 25.96,
-    "3": 26.0,
-    "4": 25.5,
-    "5": 25.675,
-    "6": 26.825,
-    "7": 27.435,
-    "8": 27.89,
-    "9": 27.78,
-    "10": 28.48,
-    "11": 28.485,
-    "12": 28.555,
-    "13": 29.245,
-    "14": 28.865,
-    "15": 28.875,
-    "16": 28.85,
-    "17": 28.795,
-    "18": 28.305,
-    "19": 27.315,
-    "20": 27.35,
-    "21": 26.79,
-    "22": 25.935,
-    "23": 26.48
+    "11": 28.0
   },
   "diurnal_note": "Median suhu per jam (hanya jam dengan >=6 sampel). Dipakai nowcasting sebagai acuan suhu agar siklus harian normal tidak dianggap dampak."
 }
