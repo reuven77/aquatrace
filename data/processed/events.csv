@@ -1,1 +1,1 @@
-event_id,station_id,start_time,end_time,duration_minutes,n_samples,peak_tds,peak_turbidity,peak_temperature,max_abs_z,dominant_parameter,severity,related_quality_flags_summary
+event_id,station_id,start_time,end_time,duration_minutes,n_samples,peak_tds,peak_ec,peak_turbidity,peak_temperature,max_abs_z,dominant_parameter,severity,related_quality_flags_summary

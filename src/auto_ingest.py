@@ -1,20 +1,8 @@
 """
 AQUATRACE - src/auto_ingest.py
 ==============================
-Orkestrator background ingestion otomatis Google Sheets dan pembaruan pipeline AQUATRACE.
-
-Peran & Fungsionalitas:
-1. Menjalankan siklus ingestion dari Google Sheets secara berkala (default: tiap 600 detik / 10 menit).
-2. Mengecek apakah data sensor fisik stasiun S1 dalam mode commissioning (sensor belum di air / uji bangku).
-   - Jika COMMISSIONING: hanya menyimpan data mentah, melewatkan perhitungan hilir (guard aktif).
-   - Jika AKTIF/NORMAL: menjalankan seluruh pipeline terpadu secara in-process
-     (preprocessing -> baseline -> anomaly_detection -> virtual_stations ->
-      event_segmentation -> nowcasting -> source_reach -> source_point ->
-      uncertainty -> export_json -> downstream_impact).
-3. Thread background daemon mandiri dengan penanganan eksepsi total sehingga server web Flask
-   tidak akan pernah crash jika Google Sheets offline, koneksi terputus, atau network timeout.
-4. Menyediakan status real-time melalui get_status() untuk konsumsi endpoint /api/ingest_status,
-   /api/status, dan /api/validation.
+Orkestrator background ingestion otomatis Google Sheets (5 stasiun S1-S5) tiap 10 menit
+dan pembaruan pipeline AQUATRACE.
 """
 
 from __future__ import annotations
@@ -36,9 +24,8 @@ PROCESSED_DIR = ROOT / "data" / "processed"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-DEFAULT_INGEST_INTERVAL_SEC: int = 600
+DEFAULT_INGEST_INTERVAL_SEC: int = 600  # 10 menit sesuai diagram sistem
 
-# State internal modul
 _LOCK = threading.Lock()
 _THREAD: threading.Thread | None = None
 _STOP_EVENT = threading.Event()
@@ -59,8 +46,7 @@ _STATE: dict[str, Any] = {
 
 def run_pipeline_steps(input_csv: Path, verbose: bool = False) -> None:
     """
-    Menjalankan seluruh tahapan analisis hilir AQUATRACE secara in-process
-    tanpa spawn subprocess terpisah (memanfaatkan satu venv dan memori bersama).
+    Menjalankan seluruh tahapan analisis AQUATRACE untuk 5 stasiun secara in-process.
     """
     import preprocessing
     import baseline
@@ -74,61 +60,53 @@ def run_pipeline_steps(input_csv: Path, verbose: bool = False) -> None:
     import export_json
     import downstream_impact
 
-    # 1. Preprocessing data mentah S1
     preprocessing.run_preprocessing(str(input_csv), str(PROCESSED_DIR))
 
-    # 2. Baseline statistik Median + MAD
     baseline.run_baseline(
         str(PROCESSED_DIR / "water_quality_processed.csv"),
         str(PROCESSED_DIR / "baseline.json"),
     )
 
-    # 3. Deteksi anomali modified Z-Score
     anomaly_detection.main()
-
-    # 4. Simulasi propagasi virtual downstream S2-S5
     virtual_stations.main()
-
-    # 5. Segmentasi event anomali
     event_segmentation.main()
-
-    # 6. Nowcasting kualitas air (horizon 10 & 20 menit)
     nowcasting.main()
-
-    # 7. Estimasi ruas kandidat sumber pencemaran
     source_reach.main()
-
-    # 8. Estimasi titik spesifik sumber (source point)
     source_point.main()
-
-    # 9. Kuantifikasi ketidakpastian (Monte Carlo)
     uncertainty.main()
-
-    # 10. Ekspor hasil dashboard JSON
     export_json.main()
-
-    # 11. Prediksi dampak hilir (downstream impact)
     downstream_impact.main()
+
+
+def _all_active_stations_commissioning(df_raw: Any, ingest_sheet_mod: Any) -> bool:
+    """True jika seluruh stasiun yang memiliki data berada dalam mode commissioning."""
+    if df_raw is None or len(df_raw) == 0:
+        return False
+    if "station_id" not in df_raw.columns:
+        return bool(ingest_sheet_mod._detect_commissioning_mode(df_raw))
+    groups = list(df_raw.groupby("station_id"))
+    if not groups:
+        return False
+    return all(bool(ingest_sheet_mod._detect_commissioning_mode(grp)) for _, grp in groups)
 
 
 def run_ingest_cycle(
     url: str | None = None,
     local_csv_path: Path | None = None,
+    station_urls: dict[str, str] | None = None,
     verbose: bool = True,
 ) -> dict[str, Any]:
     """
-    Menjalankan satu siklus lengkap ingestion dan pembaruan pipeline:
-    1. Mengunduh data Google Sheets / membaca file CSV lokal via ingest_sheet.
-    2. Deteksi mode commissioning (sensor belum dicelupkan ke air).
-    3. Jika commissioning: lewati tahapan hilir agar baseline/anomali tidak terkontaminasi.
-    4. Jika normal: eksekusi seluruh pipeline secara terurut.
-    5. Menangani seluruh eksepsi agar server web tetap tangguh (resilient).
+    Menjalankan satu siklus lengkap ingestion (5 stasiun S1-S5) dan pembaruan pipeline:
+    1. Jika local_csv_path atau url tunggal diberikan -> panggil run_ingest_sheet.
+       Jika tidak -> panggil run_ingest_all_stations (S1-S5, lewati yang link-nya belum ada).
+    2. Jika seluruh stasiun aktif masih commissioning -> tahan perhitungan hilir.
+    3. Jika minimal satu stasiun aktif normal -> jalankan pipeline 5 stasiun.
     """
     global _STATE
     import ingest_sheet
     import pandas as pd
 
-    target_url = url or ingest_sheet.DEFAULT_SHEET_URL
     t0 = time.time()
 
     with _LOCK:
@@ -136,18 +114,22 @@ def run_ingest_cycle(
         _STATE["last_ingest_error"] = None
 
     try:
-        # 1. Jalankan fungsi ingestion utama
-        stats = ingest_sheet.run_ingest_sheet(
-            url=target_url,
-            local_csv_path=local_csv_path,
-            verbose=verbose,
-        )
+        if local_csv_path is not None or url is not None:
+            target_url = url or ingest_sheet.DEFAULT_SHEET_URL
+            stats = ingest_sheet.run_ingest_sheet(
+                url=target_url,
+                local_csv_path=local_csv_path,
+                verbose=verbose,
+            )
+        else:
+            stats = ingest_sheet.run_ingest_all_stations(
+                station_urls=station_urls,
+                verbose=verbose,
+            )
 
         latest_csv = Path(stats["latest_file"])
-
-        # 2. Cek apakah mayoritas data berstatus commissioning (sensor belum di air)
         df_raw = pd.read_csv(latest_csv)
-        is_comm = ingest_sheet._detect_commissioning_mode(df_raw)
+        is_comm = _all_active_stations_commissioning(df_raw, ingest_sheet)
 
         if is_comm:
             msg = "Commissioning mode: hilir dilewati (sensor belum di air)."
@@ -162,9 +144,8 @@ def run_ingest_cycle(
                 _STATE["note"] = msg
                 _STATE["stats"] = stats
         else:
-            # 3. Jalankan pipeline analisis lengkap
             if verbose:
-                print("[Auto Ingest] Memperbarui pipeline analisis...")
+                print("[Auto Ingest] Memperbarui pipeline analisis 5 stasiun...")
             run_pipeline_steps(latest_csv, verbose=verbose)
             with _LOCK:
                 _STATE["last_ingest_at"] = datetime.now().isoformat()
@@ -175,7 +156,7 @@ def run_ingest_cycle(
                 _STATE["note"] = "Pipeline berhasil diperbarui dari sheet."
                 _STATE["stats"] = stats
 
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         err_msg = str(exc)
         print(f"[Auto Ingest ERROR] Gagal siklus ingest: {err_msg}")
         with _LOCK:
@@ -190,14 +171,13 @@ def run_ingest_cycle(
 
 
 def _loop() -> None:
-    """Loop internal thread daemon yang berjalan di latar belakang."""
+    """Loop internal thread daemon yang berjalan tiap 10 menit di latar belakang."""
     global _NEXT_TARGET_TS, _IS_AUTO_RUNNING
 
     while not _STOP_EVENT.is_set():
         with _LOCK:
             _NEXT_TARGET_TS = time.time() + _INTERVAL_SEC
 
-        # Tunggu dalam interval 1 detik agar responsif saat thread dihentikan
         while time.time() < _NEXT_TARGET_TS:
             if _STOP_EVENT.wait(timeout=1.0):
                 break
@@ -207,7 +187,7 @@ def _loop() -> None:
 
         try:
             run_ingest_cycle(verbose=False)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             print(f"[Auto Ingest] Eksepsi tidak tertangani di background loop: {exc}")
             with _LOCK:
                 _STATE["last_ingest_status"] = "ERROR"
@@ -219,10 +199,7 @@ def _loop() -> None:
 
 
 def start_background(interval_sec: int | None = None) -> bool:
-    """
-    Memulai thread background daemon untuk auto-ingest periodik.
-    Mengembalikan True jika thread berhasil dimulai atau sudah berjalan.
-    """
+    """Memulai thread background daemon untuk auto-ingest periodik (default 10 menit)."""
     global _THREAD, _INTERVAL_SEC, _IS_AUTO_RUNNING, _NEXT_TARGET_TS
 
     if interval_sec is not None and interval_sec > 0:
@@ -265,9 +242,7 @@ def stop_background(timeout: float = 5.0) -> None:
 
 
 def get_status() -> dict[str, Any]:
-    """
-    Mengambil salinan status operasional ingestion saat ini untuk API web.
-    """
+    """Mengambil salinan status operasional ingestion saat ini untuk API web."""
     with _LOCK:
         now = time.time()
         if _IS_AUTO_RUNNING and _NEXT_TARGET_TS > 0:

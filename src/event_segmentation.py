@@ -10,6 +10,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 
+ALL_STATIONS_CSV = ROOT / "data" / "processed" / "all_stations_processed.csv"
 INPUT_CSV = ROOT / "data" / "processed" / "anomaly_detected.csv"
 OUTPUT_CSV = ROOT / "data" / "processed" / "events.csv"
 OUTPUT_JSON = ROOT / "data" / "processed" / "events.json"
@@ -24,6 +25,7 @@ EVENT_COLUMNS = [
     "duration_minutes",
     "n_samples",
     "peak_tds",
+    "peak_ec",
     "peak_turbidity",
     "peak_temperature",
     "max_abs_z",
@@ -148,6 +150,13 @@ def _extract_station_events(
         n_samples = int(len(anomaly_rows))
 
         peak_tds = _safe_float(anomaly_rows["tds"].max())
+        if "ec" in anomaly_rows.columns:
+            peak_ec = _safe_float(pd.to_numeric(anomaly_rows["ec"], errors="coerce").max())
+        else:
+            ec_derived = (pd.to_numeric(anomaly_rows["tds"], errors="coerce") / 0.5) * (
+                1.0 + 0.02 * (pd.to_numeric(anomaly_rows["temperature"], errors="coerce").fillna(25.0) - 25.0)
+            )
+            peak_ec = _safe_float(ec_derived.max())
         peak_turbidity = _safe_float(anomaly_rows["turbidity"].max())
         peak_temperature = _safe_float(anomaly_rows["temperature"].max())
 
@@ -176,6 +185,7 @@ def _extract_station_events(
                 "duration_minutes": duration_minutes,
                 "n_samples": n_samples,
                 "peak_tds": peak_tds,
+                "peak_ec": peak_ec,
                 "peak_turbidity": peak_turbidity,
                 "peak_temperature": peak_temperature,
                 "max_abs_z": max_abs_z,
@@ -297,10 +307,11 @@ def save_outputs(events_df: pd.DataFrame, report: dict[str, Any]) -> None:
 
 
 def main() -> None:
-    if not INPUT_CSV.exists():
-        raise FileNotFoundError(f"File input tidak ada: {INPUT_CSV}")
+    source_csv = ALL_STATIONS_CSV if ALL_STATIONS_CSV.exists() else INPUT_CSV
+    if not source_csv.exists():
+        raise FileNotFoundError(f"File input tidak ada: {source_csv}")
 
-    df = pd.read_csv(INPUT_CSV, parse_dates=["timestamp"])
+    df = pd.read_csv(source_csv, parse_dates=["timestamp"])
 
     events_df = run_event_segmentation(df)
     report = build_event_report(events_df)

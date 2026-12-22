@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": "source_point_simple",
   "module": "source_point",
-  "generated_at": "2026-11-24T13:24:54.287412+00:00",
+  "generated_at": "2026-12-22T04:14:18.488944+00:00",
   "method": "simple_midpoint_reach_with_velocity_and_confidence",
   "max_upstream_search_km": 2.0,
   "event_window_tolerance_minutes": 40.0,

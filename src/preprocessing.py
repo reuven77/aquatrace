@@ -100,12 +100,12 @@ QF_COMMISSIONING    = "COMMISSIONING_MODE"
 # KONFIGURASI PIPELINE
 # ============================================================
 
-# Kolom yang WAJIB ada di file CSV input
+# Kolom yang WAJIB ada di file CSV input (ec otomatis diturunkan jika belum ada di CSV lama)
 REQUIRED_COLUMNS = ["timestamp", "station_id", "tds", "turbidity", "temperature"]
 # Catatan: 'data_label' adalah opsional (hanya ada di dataset sintetis)
 
-# Kolom yang harus berupa angka desimal (float)
-NUMERIC_COLUMNS = ["tds", "turbidity", "temperature"]
+# Kolom yang harus berupa angka desimal (float) — 4 parameter kualitas air
+NUMERIC_COLUMNS = ["tds", "ec", "turbidity", "temperature"]
 
 # Interval sampling yang diharapkan antara dua pengukuran berturut-turut
 EXPECTED_INTERVAL_MIN = 10  # menit
@@ -143,6 +143,14 @@ PHYSICAL_BOUNDS = {
         "note": (
             "TDS tidak bisa negatif — tidak ada konsentrasi negatif. "
             "Tidak ada batas atas secara fisika absolut untuk TDS."
+        ),
+    },
+    "ec": {
+        "min": 0.0,
+        "max": float("inf"),
+        "unit": "uS/cm",
+        "note": (
+            "Electrical Conductivity (EC) tidak bisa negatif secara fisika."
         ),
     },
     "turbidity": {
@@ -198,6 +206,16 @@ SENSOR_BOUNDS = {
             "untuk air tawar. Nilai di atas batas ini mungkin mengindikasikan sensor "
             "jenuh, probe kotor, atau kerusakan elektroda. "
             "Perlu disesuaikan dengan datasheet sensor yang digunakan."
+        ),
+    },
+    "ec": {
+        "min": 0.0,
+        "max": 5000.0,
+        "unit": "uS/cm",
+        "provisional": True,
+        "note": (
+            "[PROVISIONAL] Batas atas 5000 uS/cm selaras dengan konversi EC dari sensor TDS "
+            "dan koreksi suhu sungai tropis."
         ),
     },
     "turbidity": {
@@ -413,7 +431,11 @@ def analyze_missing_values(df):
     issues = {i: set() for i in df.index}
     summary = {}
 
-    for col in REQUIRED_COLUMNS:
+    cols_to_check = list(REQUIRED_COLUMNS)
+    if "ec" in df.columns and "ec" not in cols_to_check:
+        cols_to_check.append("ec")
+
+    for col in cols_to_check:
         if col not in df.columns:
             # Kolom tidak ada sama sekali — catat tapi tidak ada row_indices
             summary[col] = {"count": 0, "row_indices": [], "note": "Kolom tidak ada"}
@@ -602,6 +624,28 @@ def validate_sensor_bounds(df):
 # ============================================================
 # FUNGSI 5b: VALIDASI KOORDINAT GPS (DATA CADANGAN LOKASI)
 # ============================================================
+
+def ensure_ec_column(df):
+    """
+    Menjamin kolom parameter ke-4 ('ec' dalam uS/cm) selalu tersedia.
+    Jika CSV input belum memiliki kolom 'ec' (misal dataset sampel lama),
+    nilai EC dihitung dari TDS dan suhu menggunakan rumus yang sama dengan transmiter.ino:
+      ec25 = tds / 0.5
+      ec   = ec25 * (1.0 + 0.02 * (temperature - 25.0))
+    """
+    df = df.copy()
+    if "ec" not in df.columns:
+        tds_num = pd.to_numeric(df["tds"], errors="coerce") if "tds" in df.columns else pd.Series(np.nan, index=df.index)
+        temp_num = (
+            pd.to_numeric(df["temperature"], errors="coerce").fillna(25.0)
+            if "temperature" in df.columns
+            else pd.Series(25.0, index=df.index)
+        )
+        ec_vals = (tds_num / 0.5) * (1.0 + 0.02 * (temp_num - 25.0))
+        ec_vals = ec_vals.where(tds_num >= 0.0, np.nan)
+        df["ec"] = ec_vals.round(3)
+    return df
+
 
 def ensure_gps_columns(df):
     """
@@ -1131,10 +1175,11 @@ def run_preprocessing(input_path, output_dir):
     print()
 
     # ----------------------------------------------------------
-    # LANGKAH 3: Analisis missing values
+    # LANGKAH 3: Analisis missing values & pastikan kolom EC ada
     # ----------------------------------------------------------
     print("[3/6] Analisis missing values...")
     missing_summary, issues_missing = analyze_missing_values(df)
+    df = ensure_ec_column(df)
     for col, data in missing_summary.items():
         status = "[OK]" if data["count"] == 0 else "[!]"
         print(f"      {col:<18}: {data['count']} kosong  {status}")

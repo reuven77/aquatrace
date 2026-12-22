@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AQUATRACE Operational Dashboard - BMKG / INA-SIAM Style Theme
+   AQUATRACE Operational Dashboard Theme
    ========================================================================== */
 
 :root {
@@ -9,26 +9,22 @@
   --accent-cyan: #00b4d8;
   --accent-cyan-light: #90e0ef;
 
-  /* BMKG Alert Warning System */
-  --bmkg-normal: #10b981;
-  --bmkg-normal-bg: #ecfdf5;
-  --bmkg-normal-border: #6ee7b7;
+  /* AQUATRACE Danger Line System */
+  --aquatrace-normal: #10b981;
+  --aquatrace-normal-bg: #ecfdf5;
+  --aquatrace-normal-border: #6ee7b7;
 
-  --bmkg-waspada: #eab308;
-  --bmkg-waspada-bg: #fefce8;
-  --bmkg-waspada-border: #fde047;
+  --aquatrace-waspada: #eab308;
+  --aquatrace-waspada-bg: #fefce8;
+  --aquatrace-waspada-border: #fde047;
 
-  --bmkg-siaga: #f97316;
-  --bmkg-siaga-bg: #fff7ed;
-  --bmkg-siaga-border: #fdba74;
+  --aquatrace-awas: #dc2626;
+  --aquatrace-awas-bg: #fef2f2;
+  --aquatrace-awas-border: #fca5a5;
 
-  --bmkg-awas: #dc2626;
-  --bmkg-awas-bg: #fef2f2;
-  --bmkg-awas-border: #fca5a5;
-
-  --bmkg-nodata: #64748b;
-  --bmkg-nodata-bg: #f8fafc;
-  --bmkg-nodata-border: #cbd5e1;
+  --aquatrace-nodata: #64748b;
+  --aquatrace-nodata-bg: #f8fafc;
+  --aquatrace-nodata-border: #cbd5e1;
 
   /* Neutrals */
   --bg-main: #f1f5f9;
@@ -179,7 +175,7 @@ html, body {
 }
 
 /* --------------------------------------------------------------------------
-   Status Ribbon (BMKG Alert Warning Level)
+   Status Ribbon (AQUATRACE Danger Line Level)
    -------------------------------------------------------------------------- */
 .status-ribbon {
   height: var(--strip-height);
@@ -196,29 +192,24 @@ html, body {
 }
 
 .status-ribbon.status-normal {
-  background-color: var(--bmkg-normal-bg);
+  background-color: var(--aquatrace-normal-bg);
   color: #065f46;
-  border-color: var(--bmkg-normal-border);
+  border-color: var(--aquatrace-normal-border);
 }
 .status-ribbon.status-waspada {
-  background-color: var(--bmkg-waspada-bg);
+  background-color: var(--aquatrace-waspada-bg);
   color: #854d0e;
-  border-color: var(--bmkg-waspada-border);
-}
-.status-ribbon.status-siaga {
-  background-color: var(--bmkg-siaga-bg);
-  color: #9a3412;
-  border-color: var(--bmkg-siaga-border);
+  border-color: var(--aquatrace-waspada-border);
 }
 .status-ribbon.status-awas {
-  background-color: var(--bmkg-awas-bg);
+  background-color: var(--aquatrace-awas-bg);
   color: #991b1b;
-  border-color: var(--bmkg-awas-border);
+  border-color: var(--aquatrace-awas-border);
 }
 .status-ribbon.status-nodata {
-  background-color: var(--bmkg-nodata-bg);
+  background-color: var(--aquatrace-nodata-bg);
   color: #334155;
-  border-color: var(--bmkg-nodata-border);
+  border-color: var(--aquatrace-nodata-border);
 }
 
 .status-items {
@@ -240,11 +231,10 @@ html, body {
   display: inline-block;
 }
 
-.status-normal .status-dot { background-color: var(--bmkg-normal); }
-.status-waspada .status-dot { background-color: var(--bmkg-waspada); }
-.status-siaga .status-dot { background-color: var(--bmkg-siaga); }
-.status-awas .status-dot { background-color: var(--bmkg-awas); }
-.status-nodata .status-dot { background-color: var(--bmkg-nodata); }
+.status-normal .status-dot { background-color: var(--aquatrace-normal); }
+.status-waspada .status-dot { background-color: var(--aquatrace-waspada); }
+.status-awas .status-dot { background-color: var(--aquatrace-awas); }
+.status-nodata .status-dot { background-color: var(--aquatrace-nodata); }
 
 .consistency-pill {
   font-size: 0.72rem;
@@ -508,11 +498,6 @@ html, body {
   background: #fef9c3;
   color: #a16207;
   border: 1px solid #fef08a;
-}
-.badge-siaga {
-  background: #ffedd5;
-  color: #c2410c;
-  border: 1px solid #fed7aa;
 }
 .badge-anomali, .badge-awas, .badge-tinggi {
   background: #fee2e2;

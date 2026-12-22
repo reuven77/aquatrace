@@ -1,2 +1,2 @@
 record_type,event_id,first_detected_station,candidate_reach,propagation_velocity_m_per_s,velocity_r_squared,confidence_percent,station_detection_times,notes
-latest,,S2,S1-S2,-1.2500000000000013,0.3999999999999999,70,"{""S2"": ""2026-08-22T11:40:00"", ""S3"": ""2026-08-22T11:20:00"", ""S4"": ""2026-08-22T11:00:00"", ""S5"": ""2026-08-22T11:20:00""}",Estimasi berdasarkan status terkini dan waktu deteksi anomali global.
+latest,,,tidak ada anomali,,,0,{},Tidak ada stasiun berstatus ANOMALI pada timestamp terakhir.

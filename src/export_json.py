@@ -32,7 +32,15 @@ DASH_EVENTS_JSON = OUTPUT_DIR / "events.json"
 META_JSON = OUTPUT_DIR / "meta.json"
 
 
-from aq_config import STATIONS_ORDER, CHAINAGE_KM as DEFAULT_CHAINAGE_KM  # noqa: E402
+from aq_config import (  # noqa: E402
+    ANOMALY_ABS_Z,
+    CHAINAGE_KM as DEFAULT_CHAINAGE_KM,
+    PHYSICAL_STATIONS,
+    STATIONS_ORDER,
+    WARNING_ABS_Z,
+    compute_ec_from_tds_temp,
+    get_station_sheet_urls,
+)
 
 
 def _now_iso() -> str:
@@ -114,24 +122,41 @@ def _latest_rows_per_station(df: pd.DataFrame) -> pd.DataFrame:
     return work.groupby("station_id", as_index=False).tail(1)
 
 
+def _danger_label(status: str) -> str:
+    s = str(status).upper()
+    if s in ("ANOMALI", "AWAS"):
+        return "AWAS"
+    if s in ("WARNING", "WASPADA", "ANOMALI_CANDIDATE"):
+        return "WASPADA"
+    if s == "NORMAL":
+        return "NORMAL"
+    return s
+
+
 def _build_station_status(
     latest_df: pd.DataFrame,
     station_coords: dict[str, dict[str, Any]],
 ) -> list[dict[str, Any]]:
     statuses: list[dict[str, Any]] = []
+    sheet_urls = get_station_sheet_urls()
 
     for station in STATIONS_ORDER:
         row = latest_df[latest_df["station_id"].astype(str) == station]
+        has_sheet_url = bool(sheet_urls.get(station))
 
         if row.empty:
             statuses.append({
                 "station_id": station,
-                "station_type": "unknown",
+                "station_type": "physical" if station in PHYSICAL_STATIONS else "unknown",
+                "sheet_configured": has_sheet_url,
                 "lat": station_coords.get(station, {}).get("lat"),
                 "lon": station_coords.get(station, {}).get("lon"),
                 "chainage_km": station_coords.get(station, {}).get("chainage_km"),
                 "status": "NO_DATA",
+                "danger_level": "NO_DATA",
+                "status_note": "Menunggu link Google Sheet" if not has_sheet_url else "Belum ada data",
                 "tds": None,
+                "ec": None,
                 "turbidity": None,
                 "temperature": None,
                 "max_abs_z": None,
@@ -142,20 +167,30 @@ def _build_station_status(
             continue
 
         r = row.iloc[0]
+        tds_val = _safe_float(r.get("tds"))
+        temp_val = _safe_float(r.get("temperature"))
+        ec_raw = _safe_float(r.get("ec")) if "ec" in r else float("nan")
+        if not math.isfinite(ec_raw) and math.isfinite(tds_val):
+            ec_raw = compute_ec_from_tds_temp(tds_val, temp_val if math.isfinite(temp_val) else 25.0)
+
+        st_status = str(r.get("overall_status", "NORMAL")).upper()
 
         statuses.append({
             "station_id": station,
-            "station_type": str(r.get("station_type", "unknown")),
+            "station_type": str(r.get("station_type", "physical")),
+            "sheet_configured": has_sheet_url,
             "lat": station_coords.get(station, {}).get("lat"),
             "lon": station_coords.get(station, {}).get("lon"),
             "chainage_km": station_coords.get(station, {}).get("chainage_km"),
-            "status": str(r.get("overall_status", "NORMAL")).upper(),
-            "tds": _safe_float(r.get("tds")),
+            "status": st_status,
+            "danger_level": _danger_label(st_status),
+            "tds": tds_val,
+            "ec": ec_raw,
             "turbidity": _safe_float(r.get("turbidity")),
-            "temperature": _safe_float(r.get("temperature")),
+            "temperature": temp_val,
             "max_abs_z": _safe_float(r.get("max_abs_z")),
             "dominant_parameter": r.get("dominant_parameter"),
-            "overall_status": str(r.get("overall_status", "NORMAL")).upper(),
+            "overall_status": st_status,
             "anomaly_final_flag": bool(r.get("anomaly_final_flag", False)),
         })
 
@@ -188,6 +223,17 @@ def _build_latest(
 
     active_anomaly = latest_source.get("candidate_reach") not in {None, "", "tidak ada anomali"}
 
+    has_virtual = (
+        "station_type" in all_df.columns
+        and not all_df.empty
+        and (all_df["station_type"].astype(str).str.lower() == "virtual").any()
+    )
+    data_origin_str = (
+        "SIMULATED stations S2-S5; synthetic/virtual input"
+        if has_virtual
+        else "MULTI_STATION_PHYSICAL (5 Stasiun S1-S5, 4 Parameter: TDS, EC, Turbidity, Suhu)"
+    )
+
     return {
         "generated_at": _now_iso(),
         "system_status": _system_status(station_statuses),
@@ -198,21 +244,25 @@ def _build_latest(
         "consistency_score_percent": (uncertainty or {}).get("reach_confidence_percent"),
         "consistency_score_note": (
             "Skor konsistensi = frekuensi ruas kandidat terpilih pada simulasi Monte Carlo "
-            "(jitter waktu deteksi dan variasi atenuasi). Ini BUKAN probabilitas terverifikasi. "
-            "Gunakan skor ini sebagai satu-satunya indikator keyakinan di UI; "
-            "confidence_percent dipertahankan hanya demi kompatibilitas."
+            "(jitter waktu deteksi dan variasi atenuasi). Ini BUKAN probabilitas terverifikasi."
         ),
-        "data_origin": "SIMULATED stations S2-S5; synthetic input",
+        "danger_line": {
+            "normal": f"|Z| <= {WARNING_ABS_Z}",
+            "waspada": f"{WARNING_ABS_Z} < |Z| < {ANOMALY_ABS_Z}",
+            "awas": f"|Z| >= {ANOMALY_ABS_Z}",
+        },
+        "data_origin": data_origin_str,
         "propagation_velocity_m_per_s": latest_source.get("propagation_velocity_m_per_s"),
         "velocity_r_squared": latest_source.get("velocity_r_squared"),
         "uncertainty": uncertainty or {},
         "station_status": station_statuses,
         "latest_forecast_by_station": latest_forecast,
         "baseline": baseline.get("parameters", {}) if baseline else {},
+        "baseline_by_station": baseline.get("by_station", {}) if baseline else {},
         "notes": [
-            "Dashboard output ini tidak memakai data_label sebagai input model.",
-            "Koordinat stasiun dapat null jika GIS belum disiapkan.",
-            "Status sistem adalah agregasi status stasiun terkini.",
+            "Sistem beroperasi dengan arsitektur 5 stasiun (S1-S5) dan 4 parameter (TDS, EC, Turbidity, Suhu).",
+            "Baseline dihitung dari 30 menit pertama masing-masing stasiun.",
+            "Danger line: Normal |Z|<=2, Waspada 2<|Z|<3, Awas |Z|>=3.",
         ],
     }
 
@@ -231,6 +281,7 @@ def _build_forecast(forecast_report: dict[str, Any]) -> dict[str, Any]:
         "horizons_minutes": forecast_report.get("horizons_minutes", []),
         "forecasts": forecast_report.get("forecasts", []),
         "latest_by_station": forecast_report.get("latest_by_station", {}),
+        "latest_horizons_by_station": forecast_report.get("latest_horizons_by_station", {}),
         "impact_thresholds": forecast_report.get("impact_thresholds", {}),
         "temperature_delta_thresholds": forecast_report.get("temperature_delta_thresholds", {}),
         "notes": forecast_report.get("notes", []),

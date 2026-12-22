@@ -1,9 +1,18 @@
 {
-  "schema_version": "1.0",
-  "phase": "Phase 3 -- Statistical Baseline",
-  "method": "Median + Median Absolute Deviation (MAD)",
-  "computed_at": "2026-11-24 20:24:53",
+  "schema_version": "2.0",
+  "phase": "Phase 3 -- Multi-Station 30-Minute Statistical Baseline",
+  "method": "First 30 Minutes per Station: Median + Median Absolute Deviation (MAD)",
+  "baseline_window_minutes": 30.0,
+  "computed_at": "2026-12-22 11:14:18",
   "data_source": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\water_quality_processed.csv",
+  "stations_ready": [],
+  "stations_no_data": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
   "exclusion_policy": {
     "excluded_flags": [
       "COMMISSIONING_MODE",
@@ -12,42 +21,104 @@
       "MISSING",
       "PHYSICALLY_INVALID"
     ],
-    "sensor_range_note": "Baris dengan SENSOR_RANGE_EXCEEDED TETAP dipakai karena nilai tersebut secara fisika mungkin terjadi. Namun hasilnya bersifat PROVISIONAL selama batas sensor belum dikalibrasi.",
+    "sensor_range_note": "Baris dengan SENSOR_RANGE_EXCEEDED TETAP dipakai karena nilai tersebut secara fisika mungkin terjadi.",
     "data_label_used": false,
-    "data_label_note": "Kolom data_label tidak digunakan sebagai input. Baseline dihitung murni dari nilai sensor dan quality_flags."
+    "data_label_note": "Kolom data_label tidak digunakan sebagai input. Baseline dihitung murni dari 30 menit pertama nilai sensor valid per stasiun."
   },
   "row_statistics": {
-    "n_rows_total": 17,
-    "n_rows_used": 17,
-    "n_rows_excluded": 0,
-    "n_rows_sensor_range_included": 17
+    "n_rows_total": 1,
+    "n_rows_used": 0,
+    "n_rows_baseline_window_used": 0,
+    "n_rows_excluded": 1,
+    "n_rows_sensor_range_included": 0
   },
   "parameters": {
     "tds": {
-      "n_rows_used": 17,
-      "median": 68.0,
-      "mad": 9.3,
-      "mad_non_negative": true,
+      "n_rows_used": 0,
+      "median": null,
+      "mad": null,
+      "mad_non_negative": null,
+      "mad_fallback_used": false
+    },
+    "ec": {
+      "n_rows_used": 0,
+      "median": null,
+      "mad": null,
+      "mad_non_negative": null,
       "mad_fallback_used": false
     },
     "turbidity": {
-      "n_rows_used": 17,
-      "median": 3000.0,
-      "mad": 766.994714,
-      "mad_non_negative": true,
-      "mad_fallback_used": true,
-      "mad_fallback_description": "MAD=0; fallback = std(517.330847) * 1.4826 = 766.994714"
+      "n_rows_used": 0,
+      "median": null,
+      "mad": null,
+      "mad_non_negative": null,
+      "mad_fallback_used": false
     },
     "temperature": {
-      "n_rows_used": 17,
-      "median": 27.97,
-      "mad": 0.03,
-      "mad_non_negative": true,
+      "n_rows_used": 0,
+      "median": null,
+      "mad": null,
+      "mad_non_negative": null,
       "mad_fallback_used": false
     }
   },
-  "diurnal_temperature_median": {
-    "11": 28.0
+  "by_station": {
+    "S1": {
+      "station_id": "S1",
+      "status": "NO_DATA",
+      "baseline_window_minutes": 30.0,
+      "n_rows_valid_total": 0,
+      "n_rows_window_used": 0,
+      "window_start": null,
+      "window_end": null,
+      "parameters": {},
+      "diurnal_temperature_median": {}
+    },
+    "S2": {
+      "station_id": "S2",
+      "status": "NO_DATA",
+      "baseline_window_minutes": 30.0,
+      "n_rows_valid_total": 0,
+      "n_rows_window_used": 0,
+      "window_start": null,
+      "window_end": null,
+      "parameters": {},
+      "diurnal_temperature_median": {}
+    },
+    "S3": {
+      "station_id": "S3",
+      "status": "NO_DATA",
+      "baseline_window_minutes": 30.0,
+      "n_rows_valid_total": 0,
+      "n_rows_window_used": 0,
+      "window_start": null,
+      "window_end": null,
+      "parameters": {},
+      "diurnal_temperature_median": {}
+    },
+    "S4": {
+      "station_id": "S4",
+      "status": "NO_DATA",
+      "baseline_window_minutes": 30.0,
+      "n_rows_valid_total": 0,
+      "n_rows_window_used": 0,
+      "window_start": null,
+      "window_end": null,
+      "parameters": {},
+      "diurnal_temperature_median": {}
+    },
+    "S5": {
+      "station_id": "S5",
+      "status": "NO_DATA",
+      "baseline_window_minutes": 30.0,
+      "n_rows_valid_total": 0,
+      "n_rows_window_used": 0,
+      "window_start": null,
+      "window_end": null,
+      "parameters": {},
+      "diurnal_temperature_median": {}
+    }
   },
+  "diurnal_temperature_median": {},
   "diurnal_note": "Median suhu per jam (hanya jam dengan >=6 sampel). Dipakai nowcasting sebagai acuan suhu agar siklus harian normal tidak dianggap dampak."
 }

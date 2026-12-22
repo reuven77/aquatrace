@@ -43,7 +43,7 @@ ALL_STATIONS_CSV = PROCESSED / "all_stations_processed.csv"
 OUTPUT_CSV = PROCESSED / "downstream_impact.csv"
 OUTPUT_JSON = PROCESSED / "downstream_impact.json"
 
-PARAMS = ["tds", "turbidity", "temperature"]
+PARAMS = ["tds", "ec", "turbidity", "temperature"]
 
 
 def _finite_or_none(x: Any) -> Any:
@@ -91,13 +91,21 @@ def predict_downstream(
         }
         levels = []
         for p in PARAMS:
-            med = float(baseline_params[p]["median"])
+            if p not in baseline_params:
+                if p == "ec" and "tds" in baseline_params:
+                    t_med = float(baseline_params.get("temperature", {}).get("median", 25.0))
+                    med = aq_config.compute_ec_from_tds_temp(float(baseline_params["tds"]["median"]), t_med)
+                else:
+                    row[f"predicted_peak_{p}"] = None
+                    continue
+            else:
+                med = float(baseline_params[p]["median"])
             peak_origin = _finite_or_none(event.get(f"peak_{p}"))
             if peak_origin is None:
                 row[f"predicted_peak_{p}"] = None
                 continue
             predicted = med + (peak_origin - med) * ratio
-            if p in ("tds", "turbidity"):
+            if p in ("tds", "ec", "turbidity"):
                 predicted = max(predicted, 0.0)
             row[f"predicted_peak_{p}"] = round(predicted, 3)
             levels.append(_parameter_impact_level(p, predicted, med))
@@ -124,9 +132,14 @@ def compare_with_observed(
         ]
         hits = win[win["anomaly_final_flag"].astype(bool)]
         merged = dict(row)
+        is_phys_obs = (
+            "station_type" in sub.columns
+            and not sub.empty
+            and (sub["station_type"].astype(str).str.lower() == "physical").any()
+        )
         merged["evaluation_type"] = (
             "validation_physical_station"
-            if st in aq_config.PHYSICAL_STATIONS
+            if is_phys_obs
             else "closure_test_on_simulated_data"
         )
         if hits.empty:

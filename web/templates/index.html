@@ -13,16 +13,16 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <!-- AQUATRACE App CSS -->
-  <link rel="stylesheet" href="/static/css/app.css?v=20261121_03">
+  <link rel="stylesheet" href="/static/css/app.css?v=20261222_01">
 </head>
 <body>
 
   <!-- ======================================================================
-       1. Top Navbar (BMKG Operational Header Style)
+       1. Top Navbar
        ====================================================================== -->
   <header class="navbar" id="topNavbar">
     <div class="nav-brand">
-      <!-- Custom SVG Logo: Tetes Air & Alur Sungai (bukan merek BMKG) -->
+      <!-- Custom SVG Logo: Tetes Air & Alur Sungai -->
       <svg class="brand-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo AQUATRACE">
         <circle cx="24" cy="24" r="22" fill="#0d3b7a" stroke="#00b4d8" stroke-width="2"/>
         <!-- Water drop -->
@@ -66,7 +66,7 @@
   </header>
 
   <!-- ======================================================================
-       2. Pita Status Operasional (BMKG Alert Warning Ribbon)
+       2. Pita Status Danger Line
        ====================================================================== -->
   <div class="status-ribbon status-normal" id="statusRibbon">
     <div class="status-items">
@@ -151,9 +151,9 @@
           <label class="layer-toggle">
             <span class="layer-label">
               <span class="layer-icon-swatch" style="border-top:2px dashed #dc2626; background:transparent;"></span>
-              Rute Dampak Hilir
+              Rute Dampak Hilir (Opsional)
             </span>
-            <input type="checkbox" id="toggleDownstream" checked>
+            <input type="checkbox" id="toggleDownstream">
           </label>
         </div>
 
@@ -167,18 +167,13 @@
         </div>
 
         <div class="section-group">
-          <div class="section-subtitle">Legenda Status BMKG</div>
+          <div class="section-subtitle">Legenda Danger Line (Z-Score)</div>
           <div class="legend-list">
-            <div class="legend-item"><span class="legend-badge" style="background:var(--bmkg-normal);"></span> Normal (Aman)</div>
-            <div class="legend-item"><span class="legend-badge" style="background:var(--bmkg-waspada);"></span> Waspada (Warning Z &gt; 2)</div>
-            <div class="legend-item"><span class="legend-badge" style="background:var(--bmkg-siaga);"></span> Siaga (Anomali Ringan/Sedang)</div>
-            <div class="legend-item"><span class="legend-badge" style="background:var(--bmkg-awas);"></span> Awas (Anomali Tinggi Z &gt; 3)</div>
+            <div class="legend-item"><span class="legend-badge" style="background:var(--aquatrace-normal);"></span> Normal (|Z| &le; 2)</div>
+            <div class="legend-item"><span class="legend-badge" style="background:var(--aquatrace-waspada);"></span> Waspada (2 &lt; |Z| &lt; 3)</div>
+            <div class="legend-item"><span class="legend-badge" style="background:var(--aquatrace-awas);"></span> Awas (|Z| &ge; 3)</div>
+            <div class="legend-item"><span class="legend-badge" style="background:#64748b;"></span> Menunggu Link / No Data</div>
           </div>
-        </div>
-
-        <div style="font-size:0.65rem; color:#64748b; line-height:1.3; margin-top:0.75rem; border-top:1px solid var(--card-border); padding-top:0.5rem;">
-          * S1: Stasiun Fisik Utama (Sungai Cisadane).<br>
-          * S2–S5: Stasiun Pemantauan Hilir.
         </div>
 </div>
     </aside>
@@ -200,29 +195,31 @@
           <div class="summary-grid">
             <div class="summary-card">
               <div class="summary-card-label">Stasiun Aktif</div>
-              <div class="summary-card-val" id="summaryStationsCount">5 / 5</div>
-              <div class="summary-card-sub">1 Utama (S1), 4 Hilir</div>
+              <div class="summary-card-val" id="summaryStationsCount">1 / 5</div>
+              <div class="summary-card-sub">5 Stasiun Fisik (S1–S5)</div>
             </div>
             <div class="summary-card">
-              <div class="summary-card-label">Anomali Terdeteksi</div>
+              <div class="summary-card-label">Status Awas</div>
               <div class="summary-card-val" id="summaryAnomalyCount">0</div>
-              <div class="summary-card-sub">Modified Z-Score &ge; 3.0</div>
+              <div class="summary-card-sub">Danger Line |Z| &ge; 3.0</div>
             </div>
             <div class="summary-card">
-              <div class="summary-card-label">Max Absolute Z</div>
+              <div class="summary-card-label">Max |Z|</div>
               <div class="summary-card-val" id="summaryMaxZ">-</div>
-              <div class="summary-card-sub">Deviasi thdp baseline</div>
+              <div class="summary-card-sub">Deviasi thdp baseline 30m</div>
             </div>
             <div class="summary-card">
               <div class="summary-card-label">Kecepatan Rambat</div>
               <div class="summary-card-val" id="summaryVelocity">- m/s</div>
-              <div class="summary-card-sub">Estimasi time-lag regresi</div>
+              <div class="summary-card-sub">Estimasi antar stasiun</div>
             </div>
           </div>
 
           <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.65rem; font-size:0.72rem; line-height:1.45; color:var(--text-muted);">
-            <strong style="color:var(--text-main);">Catatan Pemantauan AQUATRACE:</strong><br>
-            • TDS dan Turbidity mendeteksi anomali fisik-kimia air secara makro, namun tidak dapat mengidentifikasi jenis spesifik zat polutan tanpa uji laboratorium lanjut.
+            <strong style="color:var(--text-main);">Ringkasan Sistem AQUATRACE:</strong><br>
+            • 4 Parameter: <strong>TDS</strong> (ppm), <strong>EC</strong> (µS/cm), <strong>Turbidity</strong> (NTU), dan <strong>Suhu</strong> (°C).<br>
+            • Baseline dihitung dari <strong>30 menit pertama</strong> masing-masing stasiun (Median + MAD).<br>
+            • Danger Line: <strong>Normal</strong> (|Z| &le; 2), <strong>Waspada</strong> (2 &lt; |Z| &lt; 3), <strong>Awas</strong> (|Z| &ge; 3).
           </div>
         </div>
 
@@ -231,11 +228,11 @@
           <table class="ops-table">
             <thead>
               <tr>
-                <th>Stasiun</th>
-                <th>Tipe</th>
+                <th>Stn</th>
                 <th>Status</th>
                 <th>TDS</th>
-                <th>Turbidity</th>
+                <th>EC</th>
+                <th>Turb</th>
                 <th>Suhu</th>
                 <th>Max Z</th>
               </tr>
@@ -251,20 +248,21 @@
           <table class="ops-table">
             <thead>
               <tr>
-                <th>Stasiun</th>
+                <th>Stn</th>
                 <th>Horizon</th>
-                <th>Prediksi TDS</th>
-                <th>Prediksi Turb</th>
-                <th>Prediksi Suhu</th>
-                <th>Level Dampak</th>
+                <th>TDS</th>
+                <th>EC</th>
+                <th>Turb</th>
+                <th>Suhu</th>
+                <th>Dampak</th>
               </tr>
             </thead>
             <tbody id="forecastTableBody">
-              <tr><td colspan="6" style="text-align:center;">Memuat data nowcasting...</td></tr>
+              <tr><td colspan="7" style="text-align:center;">Memuat data nowcasting...</td></tr>
             </tbody>
           </table>
           <div style="font-size:0.68rem; color:#64748b; margin-top:0.5rem; font-style:italic;">
-            * Horizon 10 &amp; 20 menit ke depan berbasis pergerakan tren regresi lokal.
+            * Horizon 10 &amp; 20 menit ke depan untuk 4 parameter pada masing-masing dari 5 stasiun.
           </div>
         </div>
 
@@ -327,7 +325,7 @@
             </tbody>
           </table>
           <div style="font-size:0.68rem; color:#64748b; margin-top:0.5rem; line-height:1.4;">
-            * Prediksi waktu tiba di stasiun hilir (S2–S5) memakai asumsi kecepatan rambat gelombang anomali (2.5 m/s).
+            * Estimasi waktu tiba dan puncak parameter di stasiun hilir (S2–S5).
           </div>
         </div>
 
@@ -338,54 +336,37 @@
             <span class="badge badge-normal" id="validationOverallBadge" style="font-size:0.6rem;">TERVALIDASI</span>
           </div>
 
-          <!-- 3 Layer Status Cards -->
           <div style="display:flex; flex-direction:column; gap:0.45rem; margin-bottom:0.75rem;">
-            <!-- Layer 1: Baseline Operasional -->
+            <!-- Layer 1: Baseline 30 Menit Pertama -->
             <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.5rem 0.6rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
-                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">1. Layer Baseline Operasional</span>
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">1. Baseline 30 Menit Pertama (Per Stasiun)</span>
                 <span id="layerSyntheticBadge" class="badge badge-normal">ACTIVE</span>
               </div>
-              <div style="font-size:0.68rem; color:var(--text-muted);">Sumber: <code style="font-size:0.65rem;" id="layerSyntheticSource">baseline.py</code></div>
+              <div style="font-size:0.68rem; color:var(--text-muted);">Metode: <code style="font-size:0.65rem;" id="layerSyntheticSource">Median + MAD (baseline.py)</code></div>
             </div>
 
             <!-- Layer 2: Referensi Paper -->
             <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.5rem 0.6rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
-                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">2. Referensi Paper Ramadhawati (2021)</span>
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">2. Referensi Kualitas Air Cisadane</span>
                 <span id="layerPaperBadge" class="badge badge-warning">PARTIAL</span>
               </div>
-              <div style="font-size:0.68rem; color:var(--text-muted); margin-bottom:0.2rem;">St2 Pasar Baru lengkap. Field belum diekstrak:</div>
               <div id="layerPaperMissing" style="font-size:0.65rem; color:#b45309; background:#fffbeb; padding:0.3rem 0.4rem; border-radius:4px; border:1px dashed #fde68a;">
                 Memuat data referensi...
               </div>
             </div>
 
-            <!-- Layer 3: Sensor Fisik S1 -->
+            <!-- Layer 3: Sensor Fisik S1-S5 -->
             <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.5rem 0.6rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
-                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">3. Sensor Fisik S1 (Arduino)</span>
-                <span id="layerSensorBadge" class="badge badge-waspada">COMMISSIONING</span>
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-main);">3. Sensor Fisik S1–S5 (Google Sheets)</span>
+                <span id="layerSensorBadge" class="badge badge-normal">ACTIVE</span>
               </div>
               <div id="layerSensorNote" style="font-size:0.68rem; color:var(--text-muted); line-height:1.35;">
                 Memuat status sensor...
               </div>
             </div>
-          </div>
-
-          <!-- Virtual Calibration Box -->
-          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:0.55rem; margin-bottom:0.75rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
-              <strong style="font-size:0.72rem; color:#1e40af;">Model Dispersi Hilir S2–S5:</strong>
-              <span id="virtualCalibStatusBadge" class="badge badge-normal">CALIBRATED</span>
-            </div>
-            <div style="font-size:0.68rem; color:#1e3a8a; margin-bottom:0.3rem;">
-              Asumsi Kecepatan: <strong id="virtualVelocityText">0.5 m/s (dry) | 1.5 m/s (wet)</strong> &bull; Skenario: <code id="virtualScenarioText">dry_season</code>
-            </div>
-            <div style="font-weight:700; font-size:0.65rem; color:#475569; text-transform:uppercase; margin-bottom:0.2rem;">Label INFERENCE Ilmiah:</div>
-            <ul id="virtualInferenceList" style="margin:0; padding-left:1rem; font-size:0.65rem; color:#334155; line-height:1.4;">
-              <li>Memuat tag inference...</li>
-            </ul>
           </div>
 
           <!-- Tabel Perbandingan Baseline Operasional vs Paper St2 -->
@@ -436,6 +417,7 @@
           <select id="chartParamSelect">
             <option value="turbidity" selected>Turbidity (NTU)</option>
             <option value="tds">TDS (ppm)</option>
+            <option value="ec">EC (µS/cm)</option>
             <option value="temperature">Suhu (°C)</option>
           </select>
 
@@ -458,6 +440,6 @@
   </main>
 
   <!-- AQUATRACE App Script -->
-  <script src="/static/js/app.js?v=20261122_05"></script>
+  <script src="/static/js/app.js?v=20261222_01"></script>
 </body>
 </html>

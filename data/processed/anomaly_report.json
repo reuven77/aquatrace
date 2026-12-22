@@ -1,57 +1,104 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "phase": 4,
   "module": "anomaly_detection",
-  "generated_at": "2026-11-24T13:24:53.986526+00:00",
-  "method": "modified_zscore_median_mad_with_consecutive_rule",
-  "formula": "z = 0.6745 * (x - median) / MAD",
+  "generated_at": "2026-12-22T04:14:18.455116+00:00",
+  "method": "modified_zscore_30min_baseline_danger_line",
+  "formula": "z = 0.6745 * (x - median_station_30m) / MAD_station_30m",
+  "parameters_evaluated": [
+    "tds",
+    "ec",
+    "turbidity",
+    "temperature"
+  ],
   "thresholds": {
     "warning_abs_z": 2.0,
     "anomaly_abs_z": 3.0,
-    "min_consecutive_anomaly_samples": 2
+    "min_consecutive_anomaly_samples": 2,
+    "danger_line": {
+      "NORMAL": "|Z| <= 2.0",
+      "WASPADA": "2.0 < |Z| < 3.0",
+      "AWAS": "|Z| >= 3.0"
+    }
   },
-  "exclusion_policy": {
-    "excluded_flags": [
-      "COMMISSIONING_MODE",
-      "DUPLICATE",
-      "INVALID_FORMAT",
-      "MISSING",
-      "PHYSICALLY_INVALID"
-    ],
-    "retained_flags": [
-      "IRREGULAR_INTERVAL",
-      "SENSOR_RANGE_EXCEEDED"
-    ],
-    "note": "SENSOR_RANGE_EXCEEDED dan IRREGULAR_INTERVAL tetap dipakai tetapi dicatat."
-  },
+  "exclusion_flags": [
+    "COMMISSIONING_MODE",
+    "DUPLICATE",
+    "INVALID_FORMAT",
+    "MISSING",
+    "PHYSICALLY_INVALID"
+  ],
+  "retained_flags": [
+    "IRREGULAR_INTERVAL",
+    "SENSOR_RANGE_EXCEEDED"
+  ],
+  "data_label_used": false,
   "row_statistics": {
-    "input_rows": 17,
-    "output_rows": 17,
-    "excluded_rows": 0,
+    "input_rows": 1,
+    "output_rows": 1,
+    "excluded_rows": 1,
     "candidate_rows": 0,
     "suspected_rows": 0,
     "final_anomaly_rows": 0
   },
   "status_counts": {
-    "NORMAL": 13,
-    "WARNING": 4
+    "EXCLUDED": 1
   },
   "per_station": {
     "S1": {
-      "rows": 17,
-      "excluded_rows": 0,
+      "total_rows": 1,
+      "excluded_rows": 1,
       "candidate_rows": 0,
-      "final_anomaly_rows": 0,
       "suspected_rows": 0,
-      "max_abs_z": 2.2483333333332856,
-      "dominant_parameter": "temperature"
+      "final_anomaly_rows": 0,
+      "max_abs_z": null,
+      "status_counts": {
+        "EXCLUDED": 1
+      }
     }
   },
-  "data_label_used": false,
+  "per_parameter": {
+    "tds": {
+      "baseline_median": null,
+      "baseline_mad": null,
+      "effective_mad_used": 1e-06,
+      "max_abs_z": null,
+      "status_counts": {
+        "EXCLUDED": 1
+      }
+    },
+    "ec": {
+      "baseline_median": null,
+      "baseline_mad": null,
+      "effective_mad_used": 1e-06,
+      "max_abs_z": null,
+      "status_counts": {
+        "EXCLUDED": 1
+      }
+    },
+    "turbidity": {
+      "baseline_median": null,
+      "baseline_mad": null,
+      "effective_mad_used": 1e-06,
+      "max_abs_z": null,
+      "status_counts": {
+        "EXCLUDED": 1
+      }
+    },
+    "temperature": {
+      "baseline_median": null,
+      "baseline_mad": null,
+      "effective_mad_used": 1e-06,
+      "max_abs_z": null,
+      "status_counts": {
+        "EXCLUDED": 1
+      }
+    }
+  },
   "notes": [
-    "data_label tidak dipakai sebagai input deteksi anomali.",
-    "Nilai sensor asli tidak diubah.",
-    "Anomali final membutuhkan minimal beberapa sampel berturut-turut.",
-    "Spike tunggal ditandai sebagai candidate/suspected, bukan anomali final."
+    "Modified Z-Score dihitung per stasiun memakai baseline 30 menit pertama stasiun tersebut.",
+    "Danger line: Normal (|Z| <= 2), Waspada (2 < |Z| < 3), Awas (|Z| >= 3).",
+    "4 parameter dievaluasi: tds, ec, turbidity, temperature.",
+    "data_label tidak pernah dipakai sebagai input model."
   ]
 }

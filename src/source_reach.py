@@ -98,8 +98,14 @@ def _reach_from_first_station(first_station: str | None) -> str:
 
 
 def _first_station_from_statuses(statuses: dict[str, str]) -> str | None:
+    # Prioritas 1: stasiun paling hulu yang berstatus AWAS / ANOMALI (|Z| >= 3)
     for station in STATIONS_ORDER:
-        if _normalize_status(statuses.get(station)) == "ANOMALI":
+        if _normalize_status(statuses.get(station)) in {"ANOMALI", "AWAS"}:
+            return station
+
+    # Prioritas 2: stasiun paling hulu yang berstatus WASPADA / WARNING (2 < |Z| < 3)
+    for station in STATIONS_ORDER:
+        if _normalize_status(statuses.get(station)) in {"WARNING", "WASPADA"}:
             return station
 
     return None
@@ -127,14 +133,20 @@ def _latest_statuses(df: pd.DataFrame) -> tuple[pd.Timestamp | None, dict[str, s
     if df.empty:
         return None, {}
 
-    max_time = df["timestamp"].max()
-    latest_rows = df[df["timestamp"] == max_time]
+    work = df.copy()
+    work["timestamp"] = pd.to_datetime(work["timestamp"], errors="coerce")
+    max_time = work["timestamp"].max()
+    # Ambil pembacaan paling mutakhir per stasiun (mendukung 5 Google Sheets dengan jam sedikit berbeda)
+    latest_rows = work.sort_values(["station_id", "timestamp"], kind="mergesort").groupby("station_id", as_index=False).tail(1)
 
     statuses: dict[str, str] = {}
 
     for _, row in latest_rows.iterrows():
-        station = str(row["station_id"])
+        station = str(row["station_id"]).upper()
         statuses[station] = _normalize_status(row.get("overall_status"))
+
+    for st in STATIONS_ORDER:
+        statuses.setdefault(st, "NO_DATA")
 
     return max_time, statuses
 

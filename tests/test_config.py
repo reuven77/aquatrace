@@ -43,7 +43,9 @@ class TestConfig(unittest.TestCase):
     def test_consistency_of_station_tables(self):
         self.assertEqual(set(cfg.CHAINAGE_KM), set(cfg.STATIONS_ORDER))
         self.assertEqual(set(cfg.ATTENUATION), set(cfg.STATIONS_ORDER))
-        self.assertEqual(cfg.PHYSICAL_STATIONS, ["S1"])
+        self.assertEqual(cfg.PHYSICAL_STATIONS, ["S1", "S2", "S3", "S4", "S5"])
+        self.assertEqual(cfg.PARAMS, ["tds", "ec", "turbidity", "temperature"])
+        self.assertIn("gid=629271145", cfg.STATION_SHEET_URLS["S1"])
         km = [cfg.CHAINAGE_KM[s] for s in cfg.STATIONS_ORDER]
         self.assertEqual(km, sorted(km))
 

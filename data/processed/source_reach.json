@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": 8,
   "module": "source_reach",
-  "generated_at": "2026-11-24T13:24:54.247998+00:00",
+  "generated_at": "2026-12-22T04:14:18.483875+00:00",
   "method": "first_anomalous_station_plus_distance_time_regression",
   "chainage_km": {
     "S1": 0.0,
@@ -22,20 +22,20 @@
   "latest_status": {
     "record_type": "latest",
     "event_id": "",
-    "first_detected_station": "S2",
-    "candidate_reach": "S1-S2",
-    "propagation_velocity_m_per_s": -1.2500000000000013,
-    "velocity_r_squared": 0.3999999999999999,
-    "confidence_percent": 70,
-    "station_detection_times": "{\"S2\": \"2026-08-22T11:40:00\", \"S3\": \"2026-08-22T11:20:00\", \"S4\": \"2026-08-22T11:00:00\", \"S5\": \"2026-08-22T11:20:00\"}",
-    "notes": "Estimasi berdasarkan status terkini dan waktu deteksi anomali global.",
-    "latest_timestamp": "2030-11-22T11:30:00",
+    "first_detected_station": "",
+    "candidate_reach": "tidak ada anomali",
+    "propagation_velocity_m_per_s": null,
+    "velocity_r_squared": null,
+    "confidence_percent": 0,
+    "station_detection_times": "{}",
+    "notes": "Tidak ada stasiun berstatus ANOMALI pada timestamp terakhir.",
+    "latest_timestamp": "2026-12-22T08:00:00",
     "station_statuses": {
-      "S1": "NORMAL",
-      "S2": "ANOMALI",
-      "S3": "WARNING",
-      "S4": "ANOMALI",
-      "S5": "WARNING"
+      "S1": "EXCLUDED",
+      "S2": "NO_DATA",
+      "S3": "NO_DATA",
+      "S4": "NO_DATA",
+      "S5": "NO_DATA"
     }
   },
   "events": [],
@@ -43,29 +43,24 @@
     {
       "record_type": "latest",
       "event_id": "",
-      "first_detected_station": "S2",
-      "candidate_reach": "S1-S2",
-      "propagation_velocity_m_per_s": -1.2500000000000013,
-      "velocity_r_squared": 0.3999999999999999,
-      "confidence_percent": 70,
-      "station_detection_times": "{\"S2\": \"2026-08-22T11:40:00\", \"S3\": \"2026-08-22T11:20:00\", \"S4\": \"2026-08-22T11:00:00\", \"S5\": \"2026-08-22T11:20:00\"}",
-      "notes": "Estimasi berdasarkan status terkini dan waktu deteksi anomali global.",
-      "latest_timestamp": "2030-11-22T11:30:00",
+      "first_detected_station": "",
+      "candidate_reach": "tidak ada anomali",
+      "propagation_velocity_m_per_s": null,
+      "velocity_r_squared": null,
+      "confidence_percent": 0,
+      "station_detection_times": "{}",
+      "notes": "Tidak ada stasiun berstatus ANOMALI pada timestamp terakhir.",
+      "latest_timestamp": "2026-12-22T08:00:00",
       "station_statuses": {
-        "S1": "NORMAL",
-        "S2": "ANOMALI",
-        "S3": "WARNING",
-        "S4": "ANOMALI",
-        "S5": "WARNING"
+        "S1": "EXCLUDED",
+        "S2": "NO_DATA",
+        "S3": "NO_DATA",
+        "S4": "NO_DATA",
+        "S5": "NO_DATA"
       }
     }
   ],
-  "station_detection_times_global": {
-    "S2": "2026-08-22T11:40:00",
-    "S3": "2026-08-22T11:20:00",
-    "S4": "2026-08-22T11:00:00",
-    "S5": "2026-08-22T11:20:00"
-  },
+  "station_detection_times_global": {},
   "data_label_used": false,
   "notes": [
     "Output berupa ruas kandidat, bukan koordinat sumber presisi.",
