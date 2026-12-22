@@ -67,3 +67,24 @@ Saat link Google Sheets untuk `S2`–`S5` sudah tersedia, tempelkan langsung lin
 | `src/nowcasting.py` | Prediksi 10 & 20 menit ke depan untuk 4 parameter pada 5 stasiun |
 | `src/export_json.py`, `web/app.py` | Ekspor JSON & server web dashboard interaktif (Leaflet + Chart.js) |
 | `docs/DOKUMENTASI_LENGKAP_AQUATRACE.md` | Dokumentasi teknis lengkap seluruh sistem |
+
+## Jalankan Server dan Tunnel ngrok
+
+Gunakan dua shortcut desktop:
+
+1. `AQUATRACE - Run Server` menjalankan dashboard pada `http://127.0.0.1:5000`.
+2. `AQUATRACE - Run ngrok Tunnel` membuka alamat publik sementara untuk akses dari luar jaringan.
+
+Urutan menjalankan:
+
+1. Jalankan shortcut server.
+2. Tunggu server menampilkan `Running on http://127.0.0.1:5000`.
+3. Jalankan shortcut ngrok.
+4. Salin alamat `https://...ngrok-free.app` yang ditampilkan oleh ngrok.
+
+Tanpa shortcut, jalankan dari folder proyek:
+
+```powershell
+.\run_server.bat
+.\run_ngrok_tunnel.bat
+```

@@ -3,11 +3,12 @@
   "phase": "Phase 3 -- Multi-Station 30-Minute Statistical Baseline",
   "method": "First 30 Minutes per Station: Median + Median Absolute Deviation (MAD)",
   "baseline_window_minutes": 30.0,
-  "computed_at": "2026-12-22 11:14:18",
+  "computed_at": "2026-12-22 19:16:14",
   "data_source": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\water_quality_processed.csv",
-  "stations_ready": [],
+  "stations_ready": [
+    "S1"
+  ],
   "stations_no_data": [
-    "S1",
     "S2",
     "S3",
     "S4",
@@ -26,52 +27,81 @@
     "data_label_note": "Kolom data_label tidak digunakan sebagai input. Baseline dihitung murni dari 30 menit pertama nilai sensor valid per stasiun."
   },
   "row_statistics": {
-    "n_rows_total": 1,
-    "n_rows_used": 0,
-    "n_rows_baseline_window_used": 0,
-    "n_rows_excluded": 1,
+    "n_rows_total": 10,
+    "n_rows_used": 10,
+    "n_rows_baseline_window_used": 3,
+    "n_rows_excluded": 0,
     "n_rows_sensor_range_included": 0
   },
   "parameters": {
     "tds": {
-      "n_rows_used": 0,
-      "median": null,
-      "mad": null,
-      "mad_non_negative": null,
+      "n_rows_used": 3,
+      "median": 74.9,
+      "mad": 4.1,
+      "mad_non_negative": true,
       "mad_fallback_used": false
     },
     "ec": {
-      "n_rows_used": 0,
-      "median": null,
-      "mad": null,
-      "mad_non_negative": null,
+      "n_rows_used": 3,
+      "median": 156.8,
+      "mad": 9.3,
+      "mad_non_negative": true,
       "mad_fallback_used": false
     },
     "turbidity": {
-      "n_rows_used": 0,
-      "median": null,
-      "mad": null,
-      "mad_non_negative": null,
+      "n_rows_used": 3,
+      "median": 7.9,
+      "mad": 0.7,
+      "mad_non_negative": true,
       "mad_fallback_used": false
     },
     "temperature": {
-      "n_rows_used": 0,
-      "median": null,
-      "mad": null,
-      "mad_non_negative": null,
+      "n_rows_used": 3,
+      "median": 28.33,
+      "mad": 0.85,
+      "mad_non_negative": true,
       "mad_fallback_used": false
     }
   },
   "by_station": {
     "S1": {
       "station_id": "S1",
-      "status": "NO_DATA",
+      "status": "READY",
       "baseline_window_minutes": 30.0,
-      "n_rows_valid_total": 0,
-      "n_rows_window_used": 0,
-      "window_start": null,
-      "window_end": null,
-      "parameters": {},
+      "n_rows_valid_total": 10,
+      "n_rows_window_used": 3,
+      "window_start": "2026-12-22 17:00:00",
+      "window_end": "2026-12-22 17:30:00",
+      "parameters": {
+        "tds": {
+          "n_rows_used": 3,
+          "median": 74.9,
+          "mad": 4.1,
+          "mad_non_negative": true,
+          "mad_fallback_used": false
+        },
+        "ec": {
+          "n_rows_used": 3,
+          "median": 156.8,
+          "mad": 9.3,
+          "mad_non_negative": true,
+          "mad_fallback_used": false
+        },
+        "turbidity": {
+          "n_rows_used": 3,
+          "median": 7.9,
+          "mad": 0.7,
+          "mad_non_negative": true,
+          "mad_fallback_used": false
+        },
+        "temperature": {
+          "n_rows_used": 3,
+          "median": 28.33,
+          "mad": 0.85,
+          "mad_non_negative": true,
+          "mad_fallback_used": false
+        }
+      },
       "diurnal_temperature_median": {}
     },
     "S2": {

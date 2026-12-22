@@ -2,26 +2,28 @@
   "schema_version": "1.0",
   "aquatrace_preprocessing_report": true,
   "data_source_note": "DATA SINTETIS — Bukan pengukuran fisik nyata dari sensor Arduino. Kolom data_label (SYNTHETIC_NORMAL / SYNTHETIC_ANOMALY) hanya untuk evaluasi pengembangan, bukan fitur preprocessing.",
-  "processing_timestamp": "2026-12-22 11:14:18",
+  "processing_timestamp": "2026-12-22 19:16:14",
   "row_statistics": {
-    "input_rows": 1,
-    "output_rows": 1,
+    "input_rows": 10,
+    "output_rows": 10,
     "rows_preserved": true,
     "assertion": "Jumlah baris output HARUS sama dengan input (tidak ada yang dihapus)"
   },
   "quality_flag_summary": {
-    "MISSING": 1
+    "VALID": 8,
+    "IRREGULAR_INTERVAL": 2,
+    "GPS_OUT_OF_RANGE": 1
   },
   "missing_values": {
     "per_column": {
       "timestamp": 0,
       "station_id": 0,
-      "tds": 1,
+      "tds": 0,
       "turbidity": 0,
-      "temperature": 1,
-      "ec": 1
+      "temperature": 0,
+      "ec": 0
     },
-    "total_rows_affected": 1,
+    "total_rows_affected": 0,
     "note": "Missing values dilaporkan tapi tidak dihapus atau diinterpolasi secara otomatis. Keputusan penanganan memerlukan pertimbangan konteks ilmiah."
   },
   "duplicates": {
@@ -43,30 +45,34 @@
     "per_column": {
       "station_gps_lat": {
         "present": true,
-        "null": 1,
-        "valid": 0,
+        "null": 0,
+        "valid": 10,
         "out_of_range": 0
       },
       "station_gps_lon": {
         "present": true,
-        "null": 1,
-        "valid": 0,
-        "out_of_range": 0
+        "null": 0,
+        "valid": 9,
+        "out_of_range": 1
       }
     },
     "policy_note": "GPS adalah data cadangan lokasi, bukan identitas stasiun. Nilai kosong (null) tidak ditandai; stasiun virtual dan data dummy memang tidak memiliki GPS fisik. Hanya koordinat yang ada namun di luar rentang wilayah studi yang ditandai GPS_OUT_OF_RANGE. Tidak ada baris yang dihapus."
   },
   "time_series": {
-    "irregular_interval_rows": 0,
+    "irregular_interval_rows": 2,
     "interval_stats": {
-      "note": "Tidak cukup data untuk menghitung statistik interval.",
-      "expected_minutes": 10
+      "min_minutes": 10.0,
+      "max_minutes": 30.0,
+      "mean_minutes": 13.33,
+      "median_minutes": 10.0,
+      "expected_minutes": 10,
+      "total_intervals_checked": 9
     },
     "per_station_summary": {
       "S1": {
-        "total_rows": 1,
-        "pairs_checked": 0,
-        "irregular_intervals": 0
+        "total_rows": 10,
+        "pairs_checked": 9,
+        "irregular_intervals": 2
       }
     },
     "methodology_note": "Interval diperiksa terpisah per station_id. IRREGULAR_INTERVAL ditandai pada baris yang MENGIKUTI gap, bukan pada baris sebelum gap. Tidak ada data pengganti yang dibuat untuk gap yang ditemukan."

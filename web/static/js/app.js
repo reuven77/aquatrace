@@ -832,7 +832,24 @@
       if (toggleBtn) {
         toggleBtn.textContent = dock.classList.contains("collapsed") ? "Buka ▲" : "Tutup ▼";
       }
+      if (!dock.classList.contains("collapsed") && chartInstance) {
+        setTimeout(() => chartInstance.resize(), 60);
+      }
+      if (map) {
+        setTimeout(() => map.invalidateSize(), 60);
+      }
     }
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (map) map.invalidateSize();
+        if (chartInstance && dock && !dock.classList.contains("collapsed")) {
+          chartInstance.resize();
+        }
+      }, 120);
+    });
 
     if (toggleBtn)
       toggleBtn.addEventListener("click", (e) => {

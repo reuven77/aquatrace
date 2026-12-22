@@ -13,7 +13,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <!-- AQUATRACE App CSS -->
-  <link rel="stylesheet" href="/static/css/app.css?v=20261222_01">
+  <link rel="stylesheet" href="/static/css/app.css?v=20261222_02">
 </head>
 <body>
 
@@ -49,19 +49,21 @@
         <div>Pembaruan: <span id="refreshCountdown">60s</span></div>
       </div>
 
-      <button class="btn-refresh" id="btnSyncSheet" title="Tarik data live terbaru dari Google Sheets & jalankan pipeline" style="background: rgba(46, 204, 113, 0.22); border-color: #2ecc71;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242M12 12v9m-4-4 4 4 4-4"/>
-        </svg>
-        <span>Tarik Sheets</span>
-      </button>
+      <div class="nav-actions">
+        <button class="btn-refresh btn-sync" id="btnSyncSheet" title="Tarik data live terbaru dari Google Sheets & jalankan pipeline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242M12 12v9m-4-4 4 4 4-4"/>
+          </svg>
+          <span>Tarik Sheets</span>
+        </button>
 
-      <button class="btn-refresh" id="btnGlobalRefresh" title="Muat ulang seluruh data sekarang">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-        </svg>
-        <span>Perbarui</span>
-      </button>
+        <button class="btn-refresh" id="btnGlobalRefresh" title="Muat ulang seluruh data sekarang">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+          </svg>
+          <span>Perbarui</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -113,48 +115,50 @@
       <div class="panel-body">
         <div class="section-group">
           <div class="section-subtitle">Fitur Sungai &amp; Anomali</div>
-          <label class="layer-toggle">
-            <span class="layer-label">
-              <span class="layer-icon-swatch" style="background:#2563eb;"></span>
-              Sungai S1–S5
-            </span>
-            <input type="checkbox" id="toggleRiver" checked>
-          </label>
-          <label class="layer-toggle">
-            <span class="layer-label">
-              <span class="layer-icon-swatch" style="border-top:2px dashed #3b82f6; background:transparent;"></span>
-              Sungai Hulu S1 (~5 km)
-            </span>
-            <input type="checkbox" id="toggleRiverUpstream" checked>
-          </label>
-          <label class="layer-toggle">
-            <span class="layer-label">
-              <span class="layer-icon-swatch" style="background:#10b981; border-radius:50%; width:8px; height:8px;"></span>
-              Stasiun S1–S5
-            </span>
-            <input type="checkbox" id="toggleStations" checked>
-          </label>
-          <label class="layer-toggle">
-            <span class="layer-label">
-              <span class="layer-icon-swatch" style="background:#f97316;"></span>
-              Ruas Kandidat
-            </span>
-            <input type="checkbox" id="toggleReach" checked>
-          </label>
-          <label class="layer-toggle">
-            <span class="layer-label">
-              <span class="source-diamond-icon" style="width:10px; height:10px; border-width:1px; display:inline-block;"></span>
-              Titik Estimasi Sumber
-            </span>
-            <input type="checkbox" id="toggleSource" checked>
-          </label>
-          <label class="layer-toggle">
-            <span class="layer-label">
-              <span class="layer-icon-swatch" style="border-top:2px dashed #dc2626; background:transparent;"></span>
-              Rute Dampak Hilir (Opsional)
-            </span>
-            <input type="checkbox" id="toggleDownstream">
-          </label>
+          <div class="layer-list">
+            <label class="layer-toggle">
+              <span class="layer-label">
+                <span class="layer-icon-swatch" style="background:#2563eb;"></span>
+                Sungai S1–S5
+              </span>
+              <input type="checkbox" id="toggleRiver" checked>
+            </label>
+            <label class="layer-toggle">
+              <span class="layer-label">
+                <span class="layer-icon-swatch" style="border-top:2px dashed #3b82f6; background:transparent;"></span>
+                Sungai Hulu S1 (~5 km)
+              </span>
+              <input type="checkbox" id="toggleRiverUpstream" checked>
+            </label>
+            <label class="layer-toggle">
+              <span class="layer-label">
+                <span class="layer-icon-swatch" style="background:#10b981; border-radius:50%; width:10px; height:10px; margin:0 3px;"></span>
+                Stasiun S1–S5
+              </span>
+              <input type="checkbox" id="toggleStations" checked>
+            </label>
+            <label class="layer-toggle">
+              <span class="layer-label">
+                <span class="layer-icon-swatch" style="background:#f97316;"></span>
+                Ruas Kandidat
+              </span>
+              <input type="checkbox" id="toggleReach" checked>
+            </label>
+            <label class="layer-toggle">
+              <span class="layer-label">
+                <span class="source-diamond-icon" style="width:10px; height:10px; border-width:1px; display:inline-block;"></span>
+                Titik Estimasi Sumber
+              </span>
+              <input type="checkbox" id="toggleSource" checked>
+            </label>
+            <label class="layer-toggle">
+              <span class="layer-label">
+                <span class="layer-icon-swatch" style="border-top:2px dashed #dc2626; background:transparent;"></span>
+                Rute Dampak Hilir (Opsional)
+              </span>
+              <input type="checkbox" id="toggleDownstream">
+            </label>
+          </div>
         </div>
 
         <div class="section-group">
@@ -215,7 +219,7 @@
             </div>
           </div>
 
-          <div style="background:#f8fafc; border:1px solid var(--card-border); border-radius:6px; padding:0.65rem; font-size:0.72rem; line-height:1.45; color:var(--text-muted);">
+          <div class="info-box">
             <strong style="color:var(--text-main);">Ringkasan Sistem AQUATRACE:</strong><br>
             • 4 Parameter: <strong>TDS</strong> (ppm), <strong>EC</strong> (µS/cm), <strong>Turbidity</strong> (NTU), dan <strong>Suhu</strong> (°C).<br>
             • Baseline dihitung dari <strong>30 menit pertama</strong> masing-masing stasiun (Median + MAD).<br>
@@ -225,43 +229,47 @@
 
         <!-- Tab 2: Status Stasiun -->
         <div class="tab-content" id="tabStations" role="tabpanel">
-          <table class="ops-table">
-            <thead>
-              <tr>
-                <th>Stn</th>
-                <th>Status</th>
-                <th>TDS</th>
-                <th>EC</th>
-                <th>Turb</th>
-                <th>Suhu</th>
-                <th>Max Z</th>
-              </tr>
-            </thead>
-            <tbody id="stationTableBody">
-              <tr><td colspan="7" style="text-align:center;">Memuat data stasiun...</td></tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="ops-table">
+              <thead>
+                <tr>
+                  <th>Stn</th>
+                  <th>Status</th>
+                  <th>TDS</th>
+                  <th>EC</th>
+                  <th>Turb</th>
+                  <th>Suhu</th>
+                  <th>Max Z</th>
+                </tr>
+              </thead>
+              <tbody id="stationTableBody">
+                <tr><td colspan="7" style="text-align:center;">Memuat data stasiun...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- Tab 3: Nowcasting Dampak -->
         <div class="tab-content" id="tabForecast" role="tabpanel">
-          <table class="ops-table">
-            <thead>
-              <tr>
-                <th>Stn</th>
-                <th>Horizon</th>
-                <th>TDS</th>
-                <th>EC</th>
-                <th>Turb</th>
-                <th>Suhu</th>
-                <th>Dampak</th>
-              </tr>
-            </thead>
-            <tbody id="forecastTableBody">
-              <tr><td colspan="7" style="text-align:center;">Memuat data nowcasting...</td></tr>
-            </tbody>
-          </table>
-          <div style="font-size:0.68rem; color:#64748b; margin-top:0.5rem; font-style:italic;">
+          <div class="table-wrap">
+            <table class="ops-table">
+              <thead>
+                <tr>
+                  <th>Stn</th>
+                  <th>Horizon</th>
+                  <th>TDS</th>
+                  <th>EC</th>
+                  <th>Turb</th>
+                  <th>Suhu</th>
+                  <th>Dampak</th>
+                </tr>
+              </thead>
+              <tbody id="forecastTableBody">
+                <tr><td colspan="7" style="text-align:center;">Memuat data nowcasting...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ops-note" style="font-style:italic;">
             * Horizon 10 &amp; 20 menit ke depan untuk 4 parameter pada masing-masing dari 5 stasiun.
           </div>
         </div>
@@ -269,62 +277,68 @@
         <!-- Tab 4: Event & Sumber Limbah -->
         <div class="tab-content" id="tabEvents" role="tabpanel">
           <div style="font-weight:700; font-size:0.72rem; text-transform:uppercase; color:var(--text-light); margin-bottom:0.35rem;">Event Anomali</div>
-          <table class="ops-table" style="margin-bottom:0.85rem;">
-            <thead>
-              <tr>
-                <th>Event</th>
-                <th>Stn</th>
-                <th>Mulai</th>
-                <th>Durasi</th>
-                <th>Sampel</th>
-                <th>Max Z</th>
-                <th>Dominan</th>
-                <th>Severity</th>
-              </tr>
-            </thead>
-            <tbody id="eventsTableBody">
-              <tr><td colspan="8" style="text-align:center;">Memuat data event...</td></tr>
-            </tbody>
-          </table>
+          <div class="table-wrap" style="margin-bottom:0.85rem;">
+            <table class="ops-table">
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Stn</th>
+                  <th>Mulai</th>
+                  <th>Durasi</th>
+                  <th>Sampel</th>
+                  <th>Max Z</th>
+                  <th>Dominan</th>
+                  <th>Severity</th>
+                </tr>
+              </thead>
+              <tbody id="eventsTableBody">
+                <tr><td colspan="8" style="text-align:center;">Memuat data event...</td></tr>
+              </tbody>
+            </table>
+          </div>
 
           <div style="font-weight:700; font-size:0.72rem; text-transform:uppercase; color:var(--text-light); margin-bottom:0.35rem;">Titik Estimasi Sumber Limbah</div>
-          <table class="ops-table">
-            <thead>
-              <tr>
-                <th>Event</th>
-                <th>Ruas</th>
-                <th>Deteksi</th>
-                <th>Chainage</th>
-                <th>Koordinat</th>
-                <th>Kecepatan</th>
-                <th>Confidence</th>
-              </tr>
-            </thead>
-            <tbody id="sourcePointTableBody">
-              <tr><td colspan="7" style="text-align:center;">Memuat data titik sumber...</td></tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="ops-table">
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Ruas</th>
+                  <th>Deteksi</th>
+                  <th>Chainage</th>
+                  <th>Koordinat</th>
+                  <th>Kecepatan</th>
+                  <th>Confidence</th>
+                </tr>
+              </thead>
+              <tbody id="sourcePointTableBody">
+                <tr><td colspan="7" style="text-align:center;">Memuat data titik sumber...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- Tab 5: Prediksi Dampak Hilir -->
         <div class="tab-content" id="tabDownstream" role="tabpanel">
-          <table class="ops-table">
-            <thead>
-              <tr>
-                <th>Event</th>
-                <th>Rute</th>
-                <th>Perkiraan Tiba</th>
-                <th>Puncak TDS</th>
-                <th>Puncak Turb</th>
-                <th>Dampak</th>
-                <th>Selisih Obs</th>
-              </tr>
-            </thead>
-            <tbody id="downstreamTableBody">
-              <tr><td colspan="7" style="text-align:center;">Memuat data prediksi dampak hilir...</td></tr>
-            </tbody>
-          </table>
-          <div style="font-size:0.68rem; color:#64748b; margin-top:0.5rem; line-height:1.4;">
+          <div class="table-wrap">
+            <table class="ops-table">
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Rute</th>
+                  <th>Perkiraan Tiba</th>
+                  <th>Puncak TDS</th>
+                  <th>Puncak Turb</th>
+                  <th>Dampak</th>
+                  <th>Selisih Obs</th>
+                </tr>
+              </thead>
+              <tbody id="downstreamTableBody">
+                <tr><td colspan="7" style="text-align:center;">Memuat data prediksi dampak hilir...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ops-note">
             * Estimasi waktu tiba dan puncak parameter di stasiun hilir (S2–S5).
           </div>
         </div>
@@ -373,20 +387,22 @@
           <div style="font-weight:700; font-size:0.72rem; text-transform:uppercase; color:var(--text-light); margin-bottom:0.35rem;">
             Perbandingan Baseline Operasional vs St2 Pasar Baru
           </div>
-          <table class="ops-table" style="font-size:0.68rem;">
-            <thead>
-              <tr>
-                <th>Parameter</th>
-                <th>Median Sistem</th>
-                <th>Rentang St2</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="validationTableBody">
-              <tr><td colspan="4" style="text-align:center;">Memuat tabel validasi...</td></tr>
-            </tbody>
-          </table>
-          <div style="font-size:0.65rem; color:#64748b; margin-top:0.4rem; line-height:1.35; font-style:italic;">
+          <div class="table-wrap">
+            <table class="ops-table" style="font-size:0.68rem;">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Median Sistem</th>
+                  <th>Rentang St2</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="validationTableBody">
+                <tr><td colspan="4" style="text-align:center;">Memuat tabel validasi...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ops-note" style="font-size:0.65rem; font-style:italic;">
             * Evaluasi otomatis berdasar toleransi: SESUAI (dalam rentang), MELESET (selisih &le;2x rentang), REVISI (&gt;2x rentang).
           </div>
         </div>
@@ -404,29 +420,35 @@
         </div>
 
         <div class="chart-dock-controls" onclick="event.stopPropagation();">
-          <label for="chartStationSelect" style="font-size:0.7rem; color:var(--text-muted);">Stasiun:</label>
-          <select id="chartStationSelect">
-            <option value="S1">S1 (Hulu Utama)</option>
-            <option value="S2">S2 (+1.5 km)</option>
-            <option value="S3">S3 (+3.0 km)</option>
-            <option value="S4">S4 (+4.5 km)</option>
-            <option value="S5">S5 (+6.0 km)</option>
-          </select>
+          <span class="control-pair">
+            <label for="chartStationSelect">Stasiun:</label>
+            <select id="chartStationSelect">
+              <option value="S1">S1 (Hulu Utama)</option>
+              <option value="S2">S2 (+1.5 km)</option>
+              <option value="S3">S3 (+3.0 km)</option>
+              <option value="S4">S4 (+4.5 km)</option>
+              <option value="S5">S5 (+6.0 km)</option>
+            </select>
+          </span>
 
-          <label for="chartParamSelect" style="font-size:0.7rem; color:var(--text-muted);">Parameter:</label>
-          <select id="chartParamSelect">
-            <option value="turbidity" selected>Turbidity (NTU)</option>
-            <option value="tds">TDS (ppm)</option>
-            <option value="ec">EC (µS/cm)</option>
-            <option value="temperature">Suhu (°C)</option>
-          </select>
+          <span class="control-pair">
+            <label for="chartParamSelect">Parameter:</label>
+            <select id="chartParamSelect">
+              <option value="turbidity" selected>Turbidity (NTU)</option>
+              <option value="tds">TDS (ppm)</option>
+              <option value="ec">EC (µS/cm)</option>
+              <option value="temperature">Suhu (°C)</option>
+            </select>
+          </span>
 
-          <label for="chartLimitSelect" style="font-size:0.7rem; color:var(--text-muted);">Titik:</label>
-          <select id="chartLimitSelect">
-            <option value="60">60</option>
-            <option value="120" selected>120</option>
-            <option value="200">200</option>
-          </select>
+          <span class="control-pair">
+            <label for="chartLimitSelect">Titik:</label>
+            <select id="chartLimitSelect">
+              <option value="60">60</option>
+              <option value="120" selected>120</option>
+              <option value="200">200</option>
+            </select>
+          </span>
 
           <button id="btnRefreshChart" title="Segarkan data grafik">Segarkan</button>
           <button id="btnToggleDock" style="font-weight:700;">Tutup ▼</button>
@@ -440,6 +462,6 @@
   </main>
 
   <!-- AQUATRACE App Script -->
-  <script src="/static/js/app.js?v=20261222_01"></script>
+  <script src="/static/js/app.js?v=20261222_02"></script>
 </body>
 </html>

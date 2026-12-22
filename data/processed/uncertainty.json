@@ -1,15 +1,15 @@
 {
-  "reference_time": "2026-12-22T08:00:00",
+  "reference_time": "2026-12-22T19:00:00",
   "method": "monte_carlo_simple",
   "iterations": 100,
   "seed": 42,
   "interval_minutes": 10.0,
-  "base_candidate_reach": "tidak ada anomali",
+  "base_candidate_reach": "hulu S1",
   "base_velocity_m_per_s": null,
   "candidate_reach_frequency": {
-    "tidak ada anomali": 1.0
+    "hulu S1": 1.0
   },
-  "selected_candidate_reach": "tidak ada anomali",
+  "selected_candidate_reach": "hulu S1",
   "reach_confidence_percent": 100,
   "velocity_statistics": {
     "mean_m_per_s": null,

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": 6,
   "module": "virtual_stations",
-  "generated_at": "2026-12-22T04:14:18.465741+00:00",
+  "generated_at": "2026-12-22T12:16:14.191782+00:00",
   "calibration_file": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\virtual_calibration.json",
   "calibration_source": "D:\\foto2\\greenovation\\aquatrace-nowcasting\\data\\processed\\virtual_calibration.json",
   "default_scenario": "dry_season",

@@ -1,12 +1,293 @@
 {
-  "generated_at": "2026-12-22T04:14:18.475972+00:00",
+  "generated_at": "2026-12-22T12:16:14.241597+00:00",
   "horizons_minutes": [
     10,
     20
   ],
-  "forecasts": [],
-  "latest_by_station": {},
-  "latest_horizons_by_station": {},
+  "forecasts": [
+    {
+      "generated_at": "2026-12-22T17:00:00",
+      "station_id": "S1",
+      "horizon_minutes": 10,
+      "predicted_tds": 14.7,
+      "predicted_ec": 31.9,
+      "predicted_turbidity": 7.2,
+      "predicted_temperature": 29.18,
+      "impact_level": "rendah",
+      "dominant_risk_parameter": null,
+      "confidence_note": "LOW_HISTORY"
+    },
+    {
+      "generated_at": "2026-12-22T17:00:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 14.7,
+      "predicted_ec": 31.9,
+      "predicted_turbidity": 7.2,
+      "predicted_temperature": 29.18,
+      "impact_level": "rendah",
+      "dominant_risk_parameter": null,
+      "confidence_note": "LOW_HISTORY"
+    },
+    {
+      "generated_at": "2026-12-22T17:10:00",
+      "station_id": "S1",
+      "horizon_minutes": 10,
+      "predicted_tds": 79.0,
+      "predicted_ec": 166.1,
+      "predicted_turbidity": 7.9,
+      "predicted_temperature": 28.33,
+      "impact_level": "rendah",
+      "dominant_risk_parameter": null,
+      "confidence_note": "LOW_HISTORY"
+    },
+    {
+      "generated_at": "2026-12-22T17:10:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 79.0,
+      "predicted_ec": 166.1,
+      "predicted_turbidity": 7.9,
+      "predicted_temperature": 28.33,
+      "impact_level": "rendah",
+      "dominant_risk_parameter": null,
+      "confidence_note": "LOW_HISTORY"
+    },
+    {
+      "generated_at": "2026-12-22T17:20:00",
+      "station_id": "S1",
+      "horizon_minutes": 10,
+      "predicted_tds": 116.40000000000002,
+      "predicted_ec": 243.1666666666667,
+      "predicted_turbidity": 13.433333333333334,
+      "predicted_temperature": 26.403333333333325,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "SHORT_HISTORY"
+    },
+    {
+      "generated_at": "2026-12-22T17:20:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 146.50000000000003,
+      "predicted_ec": 305.61666666666673,
+      "predicted_turbidity": 15.683333333333332,
+      "predicted_temperature": 25.468333333333327,
+      "impact_level": "tinggi",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "SHORT_HISTORY"
+    },
+    {
+      "generated_at": "2026-12-22T17:50:00",
+      "station_id": "S1",
+      "horizon_minutes": 10,
+      "predicted_tds": 105.1,
+      "predicted_ec": 219.25,
+      "predicted_turbidity": 4.449999999999996,
+      "predicted_temperature": 26.334999999999987,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "SHORT_HISTORY"
+    },
+    {
+      "generated_at": "2026-12-22T17:50:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 122.78,
+      "predicted_ec": 255.78999999999996,
+      "predicted_turbidity": 3.3299999999999947,
+      "predicted_temperature": 25.659999999999982,
+      "impact_level": "tinggi",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "SHORT_HISTORY"
+    },
+    {
+      "generated_at": "2026-12-22T18:10:00",
+      "station_id": "S1",
+      "horizon_minutes": 10,
+      "predicted_tds": 98.53999999999999,
+      "predicted_ec": 205.51,
+      "predicted_turbidity": 3.2899999999999965,
+      "predicted_temperature": 26.39199999999999,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "SHORT_HISTORY"
+    },
+    {
+      "generated_at": "2026-12-22T18:10:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 110.16,
+      "predicted_ec": 229.48,
+      "predicted_turbidity": 2.159999999999995,
+      "predicted_temperature": 25.899999999999988,
+      "impact_level": "tinggi",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "SHORT_HISTORY"
+    },
+    {
+      "generated_at": "2026-12-22T18:20:00",
+      "station_id": "S1",
+      "horizon_minutes": 10,
+      "predicted_tds": 94.5333333333333,
+      "predicted_ec": 197.0733333333333,
+      "predicted_turbidity": 2.9000000000000012,
+      "predicted_temperature": 26.471999999999987,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    },
+    {
+      "generated_at": "2026-12-22T18:20:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 102.80476190476188,
+      "predicted_ec": 214.09904761904758,
+      "predicted_turbidity": 1.9285714285714297,
+      "predicted_temperature": 26.102571428571416,
+      "impact_level": "tinggi",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    },
+    {
+      "generated_at": "2026-12-22T18:30:00",
+      "station_id": "S1",
+      "horizon_minutes": 10,
+      "predicted_tds": 73.73999999999997,
+      "predicted_ec": 153.70666666666662,
+      "predicted_turbidity": 2.1133333333333324,
+      "predicted_temperature": 26.88333333333332,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    },
+    {
+      "generated_at": "2026-12-22T18:30:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 73.19428571428568,
+      "predicted_ec": 152.38952380952378,
+      "predicted_turbidity": 1.0504761904761892,
+      "predicted_temperature": 26.723333333333322,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    },
+    {
+      "generated_at": "2026-12-22T18:40:00",
+      "station_id": "S1",
+      "horizon_minutes": 10,
+      "predicted_tds": 75.15999999999995,
+      "predicted_ec": 156.91333333333336,
+      "predicted_turbidity": 2.2600000000000007,
+      "predicted_temperature": 27.227333333333323,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    },
+    {
+      "generated_at": "2026-12-22T18:40:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 75.20571428571424,
+      "predicted_ec": 156.95047619047622,
+      "predicted_turbidity": 1.4057142857142866,
+      "predicted_temperature": 27.217047619047605,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    },
+    {
+      "generated_at": "2026-12-22T18:50:00",
+      "station_id": "S1",
+      "horizon_minutes": 10,
+      "predicted_tds": 75.1733333333333,
+      "predicted_ec": 156.99999999999991,
+      "predicted_turbidity": 5.199999999999999,
+      "predicted_temperature": 27.236666666666657,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    },
+    {
+      "generated_at": "2026-12-22T18:50:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 75.21333333333331,
+      "predicted_ec": 157.05714285714276,
+      "predicted_turbidity": 5.5285714285714285,
+      "predicted_temperature": 27.23238095238094,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    },
+    {
+      "generated_at": "2026-12-22T19:00:00",
+      "station_id": "S1",
+      "horizon_minutes": 10,
+      "predicted_tds": 75.19999999999995,
+      "predicted_ec": 157.0666666666667,
+      "predicted_turbidity": 4.379999999999998,
+      "predicted_temperature": 27.238666666666653,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    },
+    {
+      "generated_at": "2026-12-22T19:00:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 75.24285714285709,
+      "predicted_ec": 157.13809523809527,
+      "predicted_turbidity": 4.374285714285712,
+      "predicted_temperature": 27.23638095238094,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    }
+  ],
+  "latest_by_station": {
+    "S1": {
+      "generated_at": "2026-12-22T19:00:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 75.24285714285709,
+      "predicted_ec": 157.13809523809527,
+      "predicted_turbidity": 4.374285714285712,
+      "predicted_temperature": 27.23638095238094,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    }
+  },
+  "latest_horizons_by_station": {
+    "S1": [
+      {
+        "generated_at": "2026-12-22T19:00:00",
+        "station_id": "S1",
+        "horizon_minutes": 10,
+        "predicted_tds": 75.19999999999995,
+        "predicted_ec": 157.0666666666667,
+        "predicted_turbidity": 4.379999999999998,
+        "predicted_temperature": 27.238666666666653,
+        "impact_level": "sedang",
+        "dominant_risk_parameter": "temperature",
+        "confidence_note": "OK"
+      },
+      {
+        "generated_at": "2026-12-22T19:00:00",
+        "station_id": "S1",
+        "horizon_minutes": 20,
+        "predicted_tds": 75.24285714285709,
+        "predicted_ec": 157.13809523809527,
+        "predicted_turbidity": 4.374285714285712,
+        "predicted_temperature": 27.23638095238094,
+        "impact_level": "sedang",
+        "dominant_risk_parameter": "temperature",
+        "confidence_note": "OK"
+      }
+    ]
+  },
   "impact_thresholds": {
     "tds": {
       "low": 300.0,
@@ -30,7 +311,6 @@
     "Memakai hanya data saat ini dan masa lalu (tanpa data leakage).",
     "TDS, EC, dan turbidity di-clamp agar tidak negatif.",
     "data_label tidak dipakai sebagai input.",
-    "Level dampak bersifat provisional dan perlu disesuaikan kalibrasi sensor nyata.",
-    "Nowcasting dilewati: status=COMMISSIONING_NO_VALID_DATA, sensor kemungkinan belum di air / commissioning."
+    "Level dampak bersifat provisional dan perlu disesuaikan kalibrasi sensor nyata."
   ]
 }

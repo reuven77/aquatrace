@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "phase": 4,
   "module": "anomaly_detection",
-  "generated_at": "2026-12-22T04:14:18.455116+00:00",
+  "generated_at": "2026-12-22T12:16:14.167327+00:00",
   "method": "modified_zscore_30min_baseline_danger_line",
   "formula": "z = 0.6745 * (x - median_station_30m) / MAD_station_30m",
   "parameters_evaluated": [
@@ -34,64 +34,71 @@
   ],
   "data_label_used": false,
   "row_statistics": {
-    "input_rows": 1,
-    "output_rows": 1,
-    "excluded_rows": 1,
-    "candidate_rows": 0,
-    "suspected_rows": 0,
-    "final_anomaly_rows": 0
+    "input_rows": 10,
+    "output_rows": 10,
+    "excluded_rows": 0,
+    "candidate_rows": 9,
+    "suspected_rows": 1,
+    "final_anomaly_rows": 8
   },
   "status_counts": {
-    "EXCLUDED": 1
+    "ANOMALI": 8,
+    "WARNING": 1,
+    "NORMAL": 1
   },
   "per_station": {
     "S1": {
-      "total_rows": 1,
-      "excluded_rows": 1,
-      "candidate_rows": 0,
-      "suspected_rows": 0,
-      "final_anomaly_rows": 0,
-      "max_abs_z": null,
+      "total_rows": 10,
+      "excluded_rows": 0,
+      "candidate_rows": 9,
+      "suspected_rows": 1,
+      "final_anomaly_rows": 8,
+      "max_abs_z": 9.9036,
       "status_counts": {
-        "EXCLUDED": 1
+        "ANOMALI": 8,
+        "WARNING": 1,
+        "NORMAL": 1
       }
     }
   },
   "per_parameter": {
     "tds": {
-      "baseline_median": null,
-      "baseline_mad": null,
-      "effective_mad_used": 1e-06,
-      "max_abs_z": null,
+      "baseline_median": 74.9,
+      "baseline_mad": 4.1,
+      "effective_mad_used": 4.1,
+      "max_abs_z": 9.9036,
       "status_counts": {
-        "EXCLUDED": 1
+        "NORMAL": 9,
+        "ANOMALI_CANDIDATE": 1
       }
     },
     "ec": {
-      "baseline_median": null,
-      "baseline_mad": null,
-      "effective_mad_used": 1e-06,
-      "max_abs_z": null,
+      "baseline_median": 156.8,
+      "baseline_mad": 9.3,
+      "effective_mad_used": 9.3,
+      "max_abs_z": 9.0586,
       "status_counts": {
-        "EXCLUDED": 1
+        "NORMAL": 9,
+        "ANOMALI_CANDIDATE": 1
       }
     },
     "turbidity": {
-      "baseline_median": null,
-      "baseline_mad": null,
-      "effective_mad_used": 1e-06,
-      "max_abs_z": null,
+      "baseline_median": 7.9,
+      "baseline_mad": 0.7,
+      "effective_mad_used": 0.7,
+      "max_abs_z": 5.4924,
       "status_counts": {
-        "EXCLUDED": 1
+        "ANOMALI_CANDIDATE": 8,
+        "NORMAL": 2
       }
     },
     "temperature": {
-      "baseline_median": null,
-      "baseline_mad": null,
-      "effective_mad_used": 1e-06,
-      "max_abs_z": null,
+      "baseline_median": 28.33,
+      "baseline_mad": 0.85,
+      "effective_mad_used": 0.85,
+      "max_abs_z": 0.8649,
       "status_counts": {
-        "EXCLUDED": 1
+        "NORMAL": 10
       }
     }
   },

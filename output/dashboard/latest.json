@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T04:14:18.530957+00:00",
-  "system_status": "normal",
-  "active_anomaly": false,
-  "first_detected_station": "",
-  "candidate_reach": "tidak ada anomali",
-  "confidence_percent": 0,
+  "generated_at": "2026-12-22T12:16:14.376639+00:00",
+  "system_status": "anomali",
+  "active_anomaly": true,
+  "first_detected_station": "S1",
+  "candidate_reach": "hulu S1",
+  "confidence_percent": 50,
   "consistency_score_percent": 100,
   "consistency_score_note": "Skor konsistensi = frekuensi ruas kandidat terpilih pada simulasi Monte Carlo (jitter waktu deteksi dan variasi atenuasi). Ini BUKAN probabilitas terverifikasi.",
   "danger_line": {
@@ -16,17 +16,17 @@
   "propagation_velocity_m_per_s": null,
   "velocity_r_squared": null,
   "uncertainty": {
-    "reference_time": "2026-12-22T08:00:00",
+    "reference_time": "2026-12-22T19:00:00",
     "method": "monte_carlo_simple",
     "iterations": 100,
     "seed": 42,
     "interval_minutes": 10.0,
-    "base_candidate_reach": "tidak ada anomali",
+    "base_candidate_reach": "hulu S1",
     "base_velocity_m_per_s": null,
     "candidate_reach_frequency": {
-      "tidak ada anomali": 1.0
+      "hulu S1": 1.0
     },
-    "selected_candidate_reach": "tidak ada anomali",
+    "selected_candidate_reach": "hulu S1",
     "reach_confidence_percent": 100,
     "velocity_statistics": {
       "mean_m_per_s": null,
@@ -51,16 +51,16 @@
       "lat": -6.1752602,
       "lon": 106.6287991,
       "chainage_km": 0.0,
-      "status": "EXCLUDED",
-      "danger_level": "EXCLUDED",
-      "tds": null,
-      "ec": null,
-      "turbidity": 0.7,
-      "temperature": null,
-      "max_abs_z": null,
-      "dominant_parameter": null,
-      "overall_status": "EXCLUDED",
-      "anomaly_final_flag": false
+      "status": "ANOMALI",
+      "danger_level": "AWAS",
+      "tds": 75.1,
+      "ec": 156.9,
+      "turbidity": 4.3,
+      "temperature": 27.24,
+      "max_abs_z": 3.4688571428571437,
+      "dominant_parameter": "turbidity",
+      "overall_status": "ANOMALI",
+      "anomaly_final_flag": true
     },
     {
       "station_id": "S2",
@@ -139,47 +139,89 @@
       "anomaly_final_flag": false
     }
   ],
-  "latest_forecast_by_station": {},
+  "latest_forecast_by_station": {
+    "S1": {
+      "generated_at": "2026-12-22T19:00:00",
+      "station_id": "S1",
+      "horizon_minutes": 20,
+      "predicted_tds": 75.24285714285709,
+      "predicted_ec": 157.13809523809527,
+      "predicted_turbidity": 4.374285714285712,
+      "predicted_temperature": 27.23638095238094,
+      "impact_level": "sedang",
+      "dominant_risk_parameter": "temperature",
+      "confidence_note": "OK"
+    }
+  },
   "baseline": {
     "tds": {
-      "n_rows_used": 0,
-      "median": null,
-      "mad": null,
-      "mad_non_negative": null,
+      "n_rows_used": 3,
+      "median": 74.9,
+      "mad": 4.1,
+      "mad_non_negative": true,
       "mad_fallback_used": false
     },
     "ec": {
-      "n_rows_used": 0,
-      "median": null,
-      "mad": null,
-      "mad_non_negative": null,
+      "n_rows_used": 3,
+      "median": 156.8,
+      "mad": 9.3,
+      "mad_non_negative": true,
       "mad_fallback_used": false
     },
     "turbidity": {
-      "n_rows_used": 0,
-      "median": null,
-      "mad": null,
-      "mad_non_negative": null,
+      "n_rows_used": 3,
+      "median": 7.9,
+      "mad": 0.7,
+      "mad_non_negative": true,
       "mad_fallback_used": false
     },
     "temperature": {
-      "n_rows_used": 0,
-      "median": null,
-      "mad": null,
-      "mad_non_negative": null,
+      "n_rows_used": 3,
+      "median": 28.33,
+      "mad": 0.85,
+      "mad_non_negative": true,
       "mad_fallback_used": false
     }
   },
   "baseline_by_station": {
     "S1": {
       "station_id": "S1",
-      "status": "NO_DATA",
+      "status": "READY",
       "baseline_window_minutes": 30.0,
-      "n_rows_valid_total": 0,
-      "n_rows_window_used": 0,
-      "window_start": null,
-      "window_end": null,
-      "parameters": {},
+      "n_rows_valid_total": 10,
+      "n_rows_window_used": 3,
+      "window_start": "2026-12-22 17:00:00",
+      "window_end": "2026-12-22 17:30:00",
+      "parameters": {
+        "tds": {
+          "n_rows_used": 3,
+          "median": 74.9,
+          "mad": 4.1,
+          "mad_non_negative": true,
+          "mad_fallback_used": false
+        },
+        "ec": {
+          "n_rows_used": 3,
+          "median": 156.8,
+          "mad": 9.3,
+          "mad_non_negative": true,
+          "mad_fallback_used": false
+        },
+        "turbidity": {
+          "n_rows_used": 3,
+          "median": 7.9,
+          "mad": 0.7,
+          "mad_non_negative": true,
+          "mad_fallback_used": false
+        },
+        "temperature": {
+          "n_rows_used": 3,
+          "median": 28.33,
+          "mad": 0.85,
+          "mad_non_negative": true,
+          "mad_fallback_used": false
+        }
+      },
       "diurnal_temperature_median": {}
     },
     "S2": {
